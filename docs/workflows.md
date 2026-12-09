@@ -8,43 +8,41 @@ Use for obvious, low-risk edits.
 
 1. Inspect the relevant code and local conventions.
 2. Make the smallest coherent change.
-3. Run a targeted check or explain why none is practical.
-4. Summarize the result and remaining uncertainty.
+3. Run the smallest meaningful check.
+4. Report the exact check and any remaining uncertainty.
 
-Do not generate a full spec or ticket breakdown by default.
+Do not generate a full spec, ticket breakdown, or review ceremony by default.
 
 ## Bug fix
 
-1. Establish a reproducible failure or clearly state what evidence is available.
-2. Trace the failure to a cause rather than patching symptoms.
-3. Make a focused fix.
-4. Add regression coverage when it protects meaningful behavior.
-5. Run relevant tests and verify the affected path.
+- Ordinary bug: reproduce if practical, isolate cause, make a focused fix, add targeted regression coverage where valuable, and verify.
+- Hard/intermittent bug: activate diagnosing-bugs and build a tight red-capable feedback loop before theorizing.
+- Use test-driven-development when changing behavior; use verification-before-completion before claiming the fix is done.
 
-## Feature
+## Normal feature
 
-For ordinary features, clarify expected behavior, inspect existing architecture, implement incrementally, test affected behavior, and review the diff.
+1. Understand the requested behavior and inspect existing architecture.
+2. Use incremental-implementation to build a coherent vertical slice.
+3. Use test-driven-development for behavior changes.
+4. Use code-review-and-quality before merging meaningful changes.
+5. Use verification-before-completion before reporting completion.
 
 ## Large or ambiguous work
 
-Use a more deliberate sequence:
-
-1. Discover the problem and constraints.
-2. Clarify assumptions and acceptance criteria.
-3. Write a specification when it reduces ambiguity.
-4. Break the work into independently verifiable tasks.
-5. Implement in small slices.
-6. Test, review, and verify against acceptance criteria.
-7. Document decisions and operational changes.
+1. Use spec-driven-development to clarify outcomes, constraints, scope, and acceptance criteria.
+2. Use planning-and-task-breakdown to create independently verifiable tasks and dependency order.
+3. Implement each slice with incremental-implementation.
+4. Apply TDD to behavior changes, then review and verify.
+5. Use shipping-and-launch when preparing a release or public launch.
 
 ## High-risk work
 
-Add threat modeling, migration/rollback planning, performance measurement, accessibility review, or stronger test coverage when the change warrants them.
+Add security, performance, migration/rollback, accessibility, and observability checks when warranted. The current catalog includes checklists within review/release guidance; dedicated security, performance, and accessibility skills are a future specialist extension.
 
 ## Product and research work
 
-Use discovery, customer research, UI/UX, copywriting, SEO, and launch capabilities on demand. Keep them out of the default coding path unless the task requires them.
+Research, UI/UX design, customer discovery, copywriting, SEO, and CRO remain optional extensions. Do not activate them in the default coding path unless the task requires them.
 
 ## Escalation rule
 
-If an initially small task reveals broad impact, unclear requirements, or elevated risk, explain the reason and propose the heavier workflow before spending substantial effort.
+If an initially small task reveals broad impact, unclear requirements, or elevated risk, explain why the heavier workflow is justified before spending substantial effort.
