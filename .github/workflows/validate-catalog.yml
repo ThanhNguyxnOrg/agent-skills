@@ -12,10 +12,15 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
+      - name: Initialize SHA-256 Git object format
+        run: git -c init.defaultObjectFormat=sha256 init "$GITHUB_WORKSPACE"
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          fetch-depth: 0
+      - name: Test upstream skill synchronization
+        run: ruby scripts/test-sync-upstream-skills.rb
       - name: Validate skill catalog
         run: ruby scripts/validate-catalog.rb
