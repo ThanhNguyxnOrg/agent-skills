@@ -80,7 +80,7 @@ class AgentSkillsSyncTest < Minitest::Test
           path: skills/example
           upstream: example-org/example
           upstream_path: skills/example/SKILL.md
-          upstream_revision: #{'0' * 40}
+          upstream_revision: '#{'0' * 40}'
           dependencies:
             - references/guide.md
     YAML
@@ -92,7 +92,7 @@ class AgentSkillsSyncTest < Minitest::Test
           license: MIT
           license_source_path: LICENSE
           license_sha256: #{@license_sha}
-          revision: #{'0' * 40}
+          revision: '#{'0' * 40}'
           selected:
             - skills/example/SKILL.md
           status: selected
