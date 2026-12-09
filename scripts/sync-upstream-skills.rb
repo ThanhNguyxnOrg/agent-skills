@@ -3,6 +3,7 @@
 
 require "digest"
 require "fileutils"
+require "find"
 require "open3"
 require "tmpdir"
 require "uri"
@@ -45,6 +46,7 @@ module AgentSkillsSync
 
   def tree_manifest(directory)
     root = File.expand_path(directory)
+    return {} unless Dir.exist?(root)
     manifest = {}
     Find.find(root) do |path|
       next if path == root
