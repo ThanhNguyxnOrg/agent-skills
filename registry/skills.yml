@@ -1,0 +1,4 @@
+# Curated skill inventory.
+# Add entries only after the skill passes the acceptance criteria.
+schema_version: 1
+skills: []
