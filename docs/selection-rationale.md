@@ -1,44 +1,39 @@
 # Selection rationale
 
-This document records why capabilities and individual skills are included, deferred, or rejected. A source repository is never adopted wholesale.
+This document records why individual skills are included, deferred, or rejected. No source repository is adopted wholesale.
 
-## Decision rules
+## Curated engineering core
 
-1. Prefer one primary skill per capability.
-2. Retain alternatives only when they have a distinct use case or demonstrated advantage.
-3. Separate test strategy and test-case design from the TDD execution method.
-4. Keep discovery, specification, and ticket breakdown optional for small tasks.
-5. Treat UI quality, accessibility, security, and performance as distinct concerns.
-6. Treat research and product growth as optional extensions to the daily engineering core.
-7. Consider token/time overhead, false activation, portability, maintenance, and license alongside capability.
+| Capability | Selected skill | Source | Why this one |
+|---|---|---|---|
+| Difficult debugging | [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) | Matt Pocock | Forces a tight, red-capable feedback loop, minimal reproduction, falsifiable hypotheses, and regression verification. Reserved for hard bugs so it does not slow routine fixes. |
+| Requirements/specification | [spec-driven-development](../skills/spec-driven-development/SKILL.md) | Addy Osmani | Explicitly excludes tiny, self-contained changes and provides a gated path from scope to acceptance criteria. |
+| Task breakdown | [planning-and-task-breakdown](../skills/planning-and-task-breakdown/SKILL.md) | Addy Osmani | Produces independently verifiable tasks with dependencies; activates after scope is agreed rather than turning every idea into tickets. |
+| Implementation | [incremental-implementation](../skills/incremental-implementation/SKILL.md) | Addy Osmani | Keeps implementation in small slices with definition-of-done guidance; complements project conventions. |
+| Test execution method | [test-driven-development](../skills/test-driven-development/SKILL.md) | Addy Osmani | Clear red-green-refactor method with explicit non-activation for docs/config-only changes. Selected as the single default TDD skill to avoid competing loops. |
+| Code review | [code-review-and-quality](../skills/code-review-and-quality/SKILL.md) | Addy Osmani | Covers correctness, readability, architecture, security, and performance without requiring a specific issue tracker or mandatory sub-agent orchestration. |
+| Completion gate | [verification-before-completion](../skills/verification-before-completion/SKILL.md) | Superpowers | Strong evidence-before-claims rule; complements TDD because it verifies the finished task, not just the test-writing method. |
+| Release | [shipping-and-launch](../skills/shipping-and-launch/SKILL.md) | Addy Osmani | Useful end-of-lifecycle specialist, kept on-demand rather than in the everyday coding path. |
 
-## Candidate source review
+## Why not stack overlapping alternatives
 
-The following are candidate sources, not blanket approvals:
+- Matt Pocock TDD / Addy TDD / Superpowers TDD: choose one primary TDD loop. Addy's version has explicit scope boundaries and avoids making TDD mandatory for non-behavioral changes.
+- Matt code-review vs Addy code-review-and-quality: Matt's flow leans on fresh parallel subagents and configured tracker context. Addy's is the more portable default across agent environments.
+- Matt to-spec / to-tickets vs Addy spec/planning: Matt's versions assume a configured issue tracker and setup/label vocabulary. The selected pair is more portable and can produce local artifacts without binding the toolkit to GitHub Projects or Linear.
+- Superpowers full workflow: do not install the whole opinionated workflow as the default. Retain its verification gate, where the distinct value is clear.
+- Impeccable: evaluated as the leading UI-specific candidate, but not vendored in this batch. Its current skill invokes a launcher binary and a broad reference/playbook tree; copying only SKILL.md would create a broken or misleading install. Keep it as an external optional install until platform-specific setup is validated.
+- PStack / Ponytail: valuable principles, but do not add multiple overlapping protocol skills. Minimal-change and subtract-before-add principles belong in repository-level guidance; orchestration-heavy patterns remain opt-in experiments.
+- Corey Haines marketingskills: copywriting, customer research, SEO, and CRO remain the next optional product-growth extension. They are not part of the daily engineering core and require a separate reference/dependency audit.
 
-| Source | Candidate strengths | Curation stance |
-|---|---|---|
-| [Matt Pocock — skills](https://github.com/mattpocock/skills) | Codebase grilling, bug diagnosis, spec/ticket workflows, research, review | Select individual workflows; avoid stacking overlapping planning and TDD skills |
-| [Addy Osmani — agent-skills](https://github.com/addyosmani/agent-skills) | Lifecycle workflows, planning, security, performance, accessibility, shipping | Evaluate specialist skills individually; distinguish skills from agent personas |
-| [Impeccable](https://github.com/pbakaus/impeccable) | UI critique, audit, polish, accessibility and interface quality | Candidate for the primary UI quality workflow; validate against actual project types |
-| [PStack](https://github.com/backnotprop/pstack) | Problem framing, architecture reasoning, decision protocols | Select only distinctive protocols; some principles may belong in repository guidance |
-| [Ponytail](https://github.com/DietrichGebert/ponytail) | Minimal-change and review/audit-oriented workflow | Evaluate for overlap and independently verify performance claims |
-| [Superpowers](https://github.com/obra/superpowers) | Structured development and verification workflows | Prefer targeted components where useful; avoid imposing the full process on tiny tasks |
-| [Corey Haines — marketingskills](https://github.com/coreyhaines31/marketingskills) | Customer research, copywriting, SEO, CRO, launch and content | Optional product-growth extension, not part of daily coding core |
-| [Last30Days](https://github.com/mvanhorn/last30days-skill) | Recent discussion and trend discovery across online sources | Research scout only; verify findings against primary sources |
+## Community and evidence caveats
 
-## Important evaluation notes
-
-- A skill's author describing it as effective is useful context, not independent proof.
-- Community reports are anecdotal and may reflect different models, tasks, and environments.
-- Workflow overhead matters. A process that helps a large feature may be wasteful for a one-line fix.
-- A persona or agent definition is not automatically an Agent Skill. Record the artifact type accurately.
-- No candidate becomes part of the catalog until its exact upstream file and license have been checked.
+- Maintainer-authored instructions are primary evidence for what a skill does, not proof that it improves every task.
+- Community anecdotes vary by model, repository, and task size. Use them to identify risks (over-planning, token cost, excessive tests), not as universal benchmarks.
+- Process overhead is part of the selection decision. If a skill causes unnecessary questions, planning, or test ceremony on a small task, do not invoke it.
+- All imported skills in this batch are copied verbatim from pinned upstream revisions. Supporting reference/script files are included where the skill requires them. MIT notices are preserved in licenses/THIRD-PARTY-MIT.txt.
 
 ## Decision log
 
 | Date | Decision | Rationale |
 |---|---|---|
-| 2026-12-10 | Establish candidate sources, not wholesale imports | Preserve choice at the individual-skill level and avoid premature commitment |
-
-Update this document when a candidate is accepted, deferred, replaced, or rejected for a reusable reason.
+| 2026-12-10 | Import first engineering batch of eight skills | Establish one clear owner per capability, keep planning/release on-demand, and avoid tracker-locked workflows |
