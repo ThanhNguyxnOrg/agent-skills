@@ -1,0 +1,13 @@
+schema_version: 1
+personas:
+  - id: test-engineer
+    type: agent-persona
+    path: agents/test-engineer.md
+    upstream: addyosmani/agent-skills
+    upstream_path: agents/test-engineer.md
+    upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+    author: Addy Osmani
+    license: MIT
+    sync: manual
+    activation: Invoke independently for test strategy, test-suite design, coverage-gap analysis, and test quality; /ship may delegate where the runtime supports persona routing.
+    notes: Persona, not a SKILL.md skill. Kept outside the 24-skill catalog and the skill-only sync allowlist.
