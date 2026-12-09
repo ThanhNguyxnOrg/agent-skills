@@ -203,6 +203,11 @@ skills:
     author: Matt Pocock
     license: MIT
     activation: Domain terminology or model changes, glossary work, or ADR decisions.
+    project_links:
+      - ./src/ordering/GLOSSARY.md
+      - ./src/billing/GLOSSARY.md
+      - ./src/fulfillment/GLOSSARY.md
+    notes: These are example paths created in the consuming project, not bundled files.
   - id: architect
     path: skills/architect
     category: architecture

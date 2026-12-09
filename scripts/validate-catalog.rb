@@ -136,6 +136,11 @@ skills.each do |skill|
     fail_with("#{id}: unknown skill dependency #{dependency_id}") unless ids.include?(dependency_id)
   end
 
+  Array(skill["project_links"]).each do |project_link|
+    safe_project_link = project_link.is_a?(String) && project_link.start_with?("./src/") && !project_link.split("/").include?("..")
+    fail_with("#{id}: unsafe project example link #{project_link.inspect}") unless safe_project_link
+  end
+
   Dir.glob(File.join(skill_dir, "**", "*.md")).each do |markdown|
     File.read(markdown).scan(/\]\(([^)]+)\)/).flatten.each do |href|
       next if href.match?(/\A(?:https?:|mailto:|#)/)
@@ -144,7 +149,8 @@ skills.each do |skill|
       resolved = File.expand_path(target, File.dirname(markdown))
       valid_internal = resolved.start_with?(skill_dir + File::SEPARATOR)
       valid_declared_skill = declared_skill_dependency_target?(resolved, skill, skills)
-      unless File.file?(resolved) && (valid_internal || valid_declared_skill)
+      valid_project_link = Array(skill["project_links"]).include?(href)
+      unless valid_project_link || (File.file?(resolved) && (valid_internal || valid_declared_skill))
         fail_with("#{id}: broken or undeclared local link #{href} in #{Pathname.new(markdown).relative_path_from(Pathname.new(skill_dir))}")
       end
     end
