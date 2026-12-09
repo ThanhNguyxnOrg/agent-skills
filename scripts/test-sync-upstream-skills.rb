@@ -5,6 +5,7 @@ require "minitest/autorun"
 require "tmpdir"
 require "fileutils"
 require "digest"
+require "stringio"
 require "open3"
 require_relative "sync-upstream-skills"
 
