@@ -45,7 +45,7 @@ sources.each do |source|
   source_id = source["id"]
   license_sha = source["license_sha256"].to_s
   license_path = File.join(ROOT, "licenses/upstream", source_id.to_s, "LICENSE")
-  fail_with("#{source_id}: license_sha256 must be a 64-character SHA-256") unless license_sha.match?(/\\A[0-9a-f]{64}\\z/)
+  fail_with("#{source_id}: license_sha256 must be a 64-character SHA-256") unless license_sha.match?(/\A[0-9a-f]{64}\z/)
   if !File.file?(license_path)
     fail_with("#{source_id}: missing preserved upstream license at licenses/upstream/#{source_id}/LICENSE")
   elsif Digest::SHA256.file(license_path).hexdigest != license_sha
