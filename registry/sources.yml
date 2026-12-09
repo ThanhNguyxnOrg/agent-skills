@@ -1,4 +1,55 @@
-# Upstream repositories reviewed as candidate sources.
-# A source entry is not an endorsement of every skill in that repository.
 schema_version: 1
-sources: []
+sources:
+  - id: mattpocock-skills
+    repository: https://github.com/mattpocock/skills
+    author: Matt Pocock
+    license: MIT
+    revision: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
+    selected:
+      - skills/engineering/diagnosing-bugs/SKILL.md
+    status: selected
+  - id: addy-osmani-agent-skills
+    repository: https://github.com/addyosmani/agent-skills
+    author: Addy Osmani
+    license: MIT
+    revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+    selected:
+      - skills/spec-driven-development/SKILL.md
+      - skills/planning-and-task-breakdown/SKILL.md
+      - skills/incremental-implementation/SKILL.md
+      - skills/test-driven-development/SKILL.md
+      - skills/code-review-and-quality/SKILL.md
+      - skills/shipping-and-launch/SKILL.md
+    status: selected
+  - id: obra-superpowers
+    repository: https://github.com/obra/superpowers
+    author: Jesse Vincent
+    license: MIT
+    revision: 22f0b463e7a5e579904dd6211a520321035526f7
+    selected:
+      - skills/verification-before-completion/SKILL.md
+    status: selected
+  - id: impeccable
+    repository: https://github.com/pbakaus/impeccable
+    author: pbakaus and contributors
+    license: Apache-2.0
+    status: evaluated-not-vendored
+    rationale: Current skill depends on a launcher binary and a large reference/playbook tree; retain as an external UI-design option until packaging and agent-specific behavior are tested.
+  - id: corey-haines-marketingskills
+    repository: https://github.com/coreyhaines31/marketingskills
+    author: Corey Haines
+    license: MIT
+    status: evaluated-not-vendored
+    rationale: Copywriting and growth skills are a separate optional extension; import only after references and claims/tool dependencies are reviewed.
+  - id: backnotprop-pstack
+    repository: https://github.com/backnotprop/pstack
+    author: Poteto; standalone mirror maintained by backnotprop
+    license: Verify per artifact
+    status: evaluated-not-vendored
+    rationale: Useful protocols, but multi-agent orchestration and model-budget assumptions are not part of the portable default core.
+  - id: ponytail
+    repository: https://github.com/DietrichGebert/ponytail
+    author: Dietrich Gebert
+    license: Verify before import
+    status: evaluated-not-vendored
+    rationale: Minimal-change principles are incorporated into repository guidance; benchmark claims need independent validation before vendoring.
