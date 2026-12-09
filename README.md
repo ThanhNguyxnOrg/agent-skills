@@ -1,121 +1,75 @@
 # Agent Skills
 
-A curated, cross-agent skills toolkit for solo software development and end-to-end product building.
+A curated, cross-agent skills toolkit for a solo software developer building and shipping software products.
 
-The goal is not to collect as many skills as possible. It is to assemble a small, coherent set of high-leverage capabilities that improve everyday engineering while supporting the wider product lifecycle when needed.
+The goal is not to collect as many skills as possible. This repository selects a small set of high-leverage workflows, keeps one clear owner per capability, and avoids making process overhead the default cost of writing code.
 
-> **Project status:** Foundation initialized. The skill catalog is intentionally not declared complete until each candidate has been reviewed for usefulness, overlap, provenance, license, portability, and behavior.
+> **Status:** First engineering batch curated and vendored. Agent runtime compatibility is not yet tested; see the registries for exact status.
 
-## Purpose
+## What is included
 
-This repository is a personal engineering toolkit designed to support work from initial problem discovery to production delivery.
+### Everyday engineering
 
-1. **Everyday software engineering** — codebase understanding, implementation, debugging, refactoring, and code review.
-2. **Testing and verification** — test strategy, test-case design, regression coverage, and evidence that a change works.
-3. **Product development** — discovery, requirements, specifications, architecture, and task breakdown for work that warrants them.
-4. **Engineering quality** — security, performance, accessibility, and maintainability.
-5. **Product presentation and growth** — UI/UX, documentation, copywriting, SEO, and launch support as optional capabilities.
-
-Daily coding is the center of gravity. Research, planning, design, and marketing capabilities should be available without becoming mandatory overhead for routine engineering.
-
-## Design principles
-
-### Curate, do not collect
-A source repository's popularity is not sufficient reason to include its skills. Each candidate must solve a distinct problem and demonstrate practical value.
-
-### One clear owner per capability
-Avoid multiple skills competing to handle the same task. Keep alternatives only when they offer a meaningful, documented difference.
-
-### Match process to task size and risk
-A one-line fix should not trigger a full specification process. A complex feature, security-sensitive change, or architectural migration may justify more structure.
-
-### Portable core, explicit adapters
-Keep skill instructions independent of a specific coding agent wherever possible. Document agent-specific installation or behavior separately, and never imply compatibility that has not been tested.
-
-### Evidence before preference
-Evaluate source quality, maintenance, documentation, community feedback, and practical behavior. Distinguish maintainer claims from independently observed evidence.
-
-### Preserve upstream obligations
-Record original authors, exact source locations, revisions, and licenses. Do not assume that public availability means permission to relicense or redistribute.
-
-### Verify outcomes, not ceremony
-A skill should help produce an observable result. More steps, more tokens, and longer plans are not automatically better.
-
-## Scope
-
-| Capability | Intended responsibility | Priority |
+| Skill | Purpose | When to activate |
 |---|---|---|
-| Codebase understanding | Navigate unfamiliar projects and identify relevant context | Core |
-| Implementation | Make focused, maintainable changes | Core |
-| Debugging | Reproduce, isolate, and resolve defects | Core |
-| Testing | Select test levels and design meaningful cases | Core |
-| Verification | Confirm behavior and report evidence before completion | Core |
-| Code review | Find correctness, regression, and maintainability issues | Core |
-| Architecture | Reason about boundaries, interfaces, and trade-offs | Core |
-| Specification and planning | Structure larger or ambiguous work | On demand |
-| Security and performance | Address risks and measured bottlenecks | On demand |
-| UI/UX and accessibility | Improve usability and interface quality | On demand |
-| Research and discovery | Investigate problems and validate opportunities | On demand |
-| Shipping and growth | Release, document, communicate, and promote products | On demand |
+| [incremental-implementation](skills/incremental-implementation/SKILL.md) | Build in small, coherent, verifiable slices. | Normal feature work. |
+| [test-driven-development](skills/test-driven-development/SKILL.md) | Red-green-refactor for behavior changes. | Logic or behavior changes, not docs-only edits. |
+| [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) | Build a tight reproduction loop, isolate difficult failures, and add regression protection. | Hard, intermittent, or performance-regression bugs. |
+| [code-review-and-quality](skills/code-review-and-quality/SKILL.md) | Review correctness, readability, architecture, security, and performance. | Before merging meaningful changes. |
+| [verification-before-completion](skills/verification-before-completion/SKILL.md) | Require fresh evidence before claiming completion. | Before completion claims, PRs, and test/build status reports. |
 
-These are capability boundaries, not a requirement to create one skill per row. Related capabilities may share a skill when that produces clearer activation and less duplication.
+### On-demand product engineering
 
-Framework- and project-specific skills belong in the relevant project or a separate extension, not in the shared core by default.
+| Skill | Purpose | When to activate |
+|---|---|---|
+| [spec-driven-development](skills/spec-driven-development/SKILL.md) | Turn ambiguous or significant work into a specification and acceptance criteria. | New, large, or unclear features; not tiny fixes. |
+| [planning-and-task-breakdown](skills/planning-and-task-breakdown/SKILL.md) | Split agreed scope into independently verifiable tasks and dependencies. | After a spec when work is too large for one slice. |
+| [shipping-and-launch](skills/shipping-and-launch/SKILL.md) | Prepare release readiness, rollout, monitoring, and rollback. | Release, deployment, or public launch. |
 
-## Task-sized workflows
+## The intended workflow
 
-The toolkit should support different levels of process rather than enforcing one universal pipeline.
+The toolkit is adaptive. It does not require every skill for every task.
 
-| Work type | Expected approach |
+| Task size | Default path |
 |---|---|
-| Tiny change | Inspect context → make the focused edit → run the smallest meaningful check |
-| Bug fix | Reproduce → isolate cause → fix → add regression coverage when warranted → verify |
-| Normal feature | Understand requirements → implement incrementally → test relevant behavior → review |
-| Large or ambiguous feature | Discover → specify acceptance criteria → plan → implement in slices → test → review → verify |
-| High-risk change | Add risk analysis, security or performance checks, and stronger evidence as appropriate |
-| Product/research task | Activate the relevant optional discovery, design, or growth capabilities |
+| Tiny fix | Inspect → focused edit → smallest meaningful check |
+| Normal feature | Incremental implementation → TDD for behavior changes → review → verification |
+| Difficult bug | Diagnose with a tight feedback loop → regression coverage → verification |
+| Large/ambiguous feature | Spec → task breakdown → incremental implementation → TDD → review → verification |
+| Release | Shipping and launch checks, in addition to the relevant engineering path |
 
-The agent should explain when it is escalating to a heavier workflow and why. Do not invoke a process merely because a matching skill exists.
+A skill is a tool, not a mandatory ceremony. Escalate only when ambiguity, scope, or risk justifies it.
 
-## Skill documentation standard
+## Why this combination
 
-Every accepted skill must have a SKILL.md with the standard metadata required by the Agent Skills format and clear operational guidance.
+- **Matt Pocock:** selected only the difficult-bug diagnosis workflow. Tracker-dependent spec/ticket/review flows were not copied.
+- **Addy Osmani:** selected spec, task breakdown, incremental implementation, TDD, review, and release skills as separate capabilities.
+- **Superpowers:** selected only the evidence-based completion gate, not the full opinionated workflow pack.
+- **Impeccable:** evaluated but not vendored. Its current skill requires a launcher binary and a substantial reference/playbook tree; copying only its SKILL.md would be incomplete.
+- **PStack and Ponytail:** evaluated for distinctive protocols. Their useful minimal-change principles are captured in repository guidance; heavier orchestration and unverified benchmark claims are not in the default core.
+- **Marketing skills:** deferred to a separate optional extension after reviewing their supporting references and tool assumptions.
 
-At minimum, document:
-- **Purpose:** the specific problem the skill solves.
-- **Activation:** when to use it, with concrete triggers.
-- **Non-activation:** when not to use it and common false positives.
-- **Inputs:** context, files, tools, or evidence required.
-- **Procedure:** concise steps and decision points.
-- **Outputs:** expected artifacts or observable outcomes.
-- **Verification:** how to assess whether the result is correct.
-- **Boundaries:** constraints, failure modes, and escalation conditions.
-- **Provenance:** original author, source repository, exact source path, and upstream revision.
-- **License:** applicable license and required attribution.
-- **Selection rationale:** why it was chosen and which alternatives were considered.
-- **Dependencies:** related skills, tools, or runtime assumptions.
+See [selection rationale](docs/selection-rationale.md) for trade-offs and rejected alternatives.
 
-Keep instructions concise enough to be followed reliably. Put extensive reference material in separate files only when it is genuinely needed.
+## Installation
 
-## Provenance and upstream updates
+Each skill is a self-contained directory with a SKILL.md and any required supporting files. Copy the complete skill directory—not only SKILL.md—into the skill discovery directory used by your agent.
 
-The registry is the source of truth for tracking selected skills and their upstream origins.
+Do not install every skill globally by default. Start with the everyday engineering skills; activate specification, planning, debugging, and release specialists only when needed. Agent-specific discovery paths and runtime behavior must be checked against the current version of each agent.
 
-For every skill, record its local path, upstream repository and path, author, license, pinned revision or version, last-reviewed date, compatibility notes, and update method.
+## Portability and compatibility
 
-Upstream changes must not be copied blindly. The maintenance process is:
-1. Check the upstream source and license.
-2. Review changes since the recorded revision.
-3. Identify instruction, dependency, and compatibility changes.
-4. Adapt deliberately and preserve attribution.
-5. Validate metadata, links, and behavior.
-6. Update the registry and changelog with the reviewed revision.
+The content follows the Agent Skills SKILL.md convention and is intended to be agent-agnostic. Expected format compatibility is not the same as a runtime test.
 
-Automation may detect upstream drift. It must not silently overwrite curated skill content.
+Current compatibility observations are recorded in [registry/compatibility.yml](registry/compatibility.yml). Claude Code, Codex, and OpenCode are marked expected-compatible at the format level but not runtime-tested.
+
+## Provenance and updates
+
+Every imported skill is copied verbatim from a pinned upstream commit. Its source repository, exact upstream path, revision, author, license, and dependencies are recorded in [registry/skills.yml](registry/skills.yml) and [registry/sources.yml](registry/sources.yml).
+
+Upstream updates are reviewed, never blindly synced. Check the diff, license, dependencies, behavior, and compatibility before changing a pinned revision. Preserve notices in [licenses/THIRD-PARTY-MIT.txt](licenses/THIRD-PARTY-MIT.txt).
 
 ## Repository structure
-
-The structure will grow with accepted content. Avoid empty placeholder directories and files without a defined purpose.
 
 ```text
 .
@@ -124,43 +78,35 @@ The structure will grow with accepted content. Avoid empty placeholder directori
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
 ├── skills/
+│   ├── diagnosing-bugs/
+│   ├── spec-driven-development/
+│   ├── planning-and-task-breakdown/
+│   ├── incremental-implementation/
+│   ├── test-driven-development/
+│   ├── code-review-and-quality/
+│   ├── verification-before-completion/
+│   └── shipping-and-launch/
 ├── registry/
 │   ├── skills.yml
 │   ├── sources.yml
 │   └── compatibility.yml
 ├── docs/
 │   ├── selection-rationale.md
-│   ├── workflows.md
-│   ├── installation.md
-│   ├── compatibility.md
-│   └── maintenance.md
-├── sources/
-│   └── SOURCES.md
-└── .github/
-    └── workflows/
+│   └── workflows.md
+├── licenses/
+└── .github/workflows/
 ```
-
-## Compatibility
-
-The repository targets coding agents that support the Agent Skills convention or a compatible skill-loading mechanism.
-
-Compatibility is tracked per agent and per skill where behavior differs. Installation instructions must distinguish native support, manual adaptation, and unverified compatibility.
 
 ## Quality bar
 
 A skill is accepted only when it:
-- Has a distinct capability and clear activation boundaries.
-- Adds practical value beyond a well-written general instruction.
-- Does not duplicate an existing skill without a documented reason.
-- Uses proportionate workflows and avoids unnecessary tool or token overhead.
-- Has traceable provenance and a reviewed license.
-- Has been checked for portability and conflicting instructions.
-- Defines a useful result and a way to verify it.
-
-A skill may be rejected, deferred, or removed if it is redundant, unmaintained, poorly scoped, incompatible, or not worth its operational cost.
+- Has one distinct responsibility and clear activation boundaries.
+- Adds practical value beyond general agent instructions.
+- Has traceable provenance, a pinned revision, and a reviewed license.
+- Includes all required references/scripts.
+- Avoids duplicate workflows and disproportionate overhead.
+- Has a useful output and a way to verify it.
 
 ## License and attribution
 
-No blanket license is granted to third-party skill content by this repository. Each imported or adapted skill remains subject to its original license and attribution requirements.
-
-A repository-wide license will be added only after the licensing of included and original content has been reviewed.
+The imported MIT-licensed skill content remains subject to its upstream license and attribution terms. The combined MIT notice is retained in licenses/THIRD-PARTY-MIT.txt. No blanket license is granted to third-party content by this repository. A repository-wide license will be added only after all future imported and original content has been reviewed.
