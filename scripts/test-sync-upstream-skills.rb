@@ -130,7 +130,7 @@ class AgentSkillsSyncTest < Minitest::Test
     write_upstream("skills/example/SKILL.md", "---\nname: example\ndescription: Example skill.\n---\n\nVersion two.\n")
     write_upstream("LICENSE", MIT_LICENSE + "\nAdditional terms.\n")
     git("add", ".", chdir: @repo)
-    git("commit", "-q", "-m", "change license")
+    git("commit", "-q", "-m", "change license", chdir: @repo)
     error = assert_raises(AgentSkillsSync::SyncError) do
       AgentSkillsSync.sync_catalog(root: @root, repository_url_resolver: method(:resolver), logger: StringIO.new)
     end
