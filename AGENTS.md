@@ -14,7 +14,7 @@ Maintain a small, high-signal, cross-agent skill toolkit for solo software devel
 
 ## Skill authoring rules
 
-- Follow the Agent Skills format and keep the required frontmatter valid.
+- Follow the Agent Skills format and keep required frontmatter valid.
 - Give each skill one clear responsibility and specific activation triggers.
 - State when the skill must not activate.
 - Keep instructions actionable, concise, and agent-agnostic.
@@ -23,6 +23,7 @@ Maintain a small, high-signal, cross-agent skill toolkit for solo software devel
 - Do not hard-code a framework, repository, user, or vendor into a shared skill unless that is its explicit scope.
 - Do not add duplicate skills without documenting a material advantage.
 - Do not copy upstream content until redistribution and adaptation rights are understood.
+- When importing a skill, include every referenced local file needed for its operation; never leave broken relative paths.
 
 ## Provenance
 
@@ -32,7 +33,8 @@ For every imported or adapted skill, record the author, canonical upstream URL, 
 
 - Keep changes focused and explain why they improve the toolkit.
 - Update registry metadata and the changelog when catalog content changes.
-- Validate frontmatter, links, registry consistency, and any relevant behavior.
+- Run scripts/validate-catalog.rb and check all reported failures before opening a PR.
+- Validate frontmatter, local links, dependencies, registry consistency, and any relevant behavior.
 - Never claim a skill or agent integration is tested unless it was actually tested.
 - Do not silently sync upstream changes or overwrite local adaptations.
 
