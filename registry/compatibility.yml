@@ -1,0 +1,3 @@
+# Record observed compatibility; never infer support from format similarity alone.
+schema_version: 1
+agents: []
