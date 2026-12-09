@@ -1,3 +1,17 @@
-# Record observed compatibility; never infer support from format similarity alone.
 schema_version: 1
-agents: []
+agents:
+  - id: claude-code
+    skill_format: agentskills
+    format_status: expected-compatible
+    runtime_status: not-tested
+    notes: Standard SKILL.md layout; verify activation and nested references in a real project.
+  - id: codex
+    skill_format: agentskills
+    format_status: expected-compatible
+    runtime_status: not-tested
+    notes: Standard SKILL.md layout; verify skill discovery and activation in the installed Codex version.
+  - id: opencode
+    skill_format: agentskills
+    format_status: expected-compatible
+    runtime_status: not-tested
+    notes: Standard SKILL.md layout; verify discovery paths and activation in the installed OpenCode version.
