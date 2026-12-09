@@ -46,3 +46,16 @@ Research, UI/UX design, customer discovery, copywriting, SEO, and CRO remain opt
 ## Escalation rule
 
 If an initially small task reveals broad impact, unclear requirements, or elevated risk, explain why the heavier workflow is justified before spending substantial effort.
+
+## Upstream skill maintenance
+
+The daily caller in `.github/workflows/sync-upstream-skills.yml` invokes the central reusable workflow `sync-curated-agent-skills.yml@agent-v1` from `ThanhNguyxnOrg/.github`.
+
+- `registry/skills.yml` and each source's `selected` list form a strict two-way allowlist. A source repository is never scanned for additional skills.
+- The sync checks the upstream default branch and copies only the exact selected skill directories, including their local references and scripts.
+- Each changed skill records the upstream commit SHA from which it was copied.
+- Upstream license files are preserved separately and pinned by SHA-256. A changed license stops the sync before skill content is replaced.
+- The job uses the organization GitHub App token and Agent Git identity, pushes only to `automation/sync-upstream-skills`, and opens or updates a PR against `main`.
+- No auto-merge is enabled. Review upstream diffs, changed references, license status, and catalog validation before merging.
+
+To change the selection, update both `registry/skills.yml` and the matching source `selected` array. The validator and sync script reject mismatches.

@@ -3,6 +3,7 @@
 
 require "yaml"
 require "uri"
+require "digest"
 require "pathname"
 
 ROOT = File.expand_path("..", __dir__)
@@ -30,10 +31,25 @@ fail_with("registry/sources.yml: sources must be an array") unless sources.is_a?
 
 source_repos = sources.filter_map do |source|
   begin
-    URI.parse(source.fetch("repository")).path.delete_prefix("/")
+    URI.parse(source.fetch("repository")).path.delete_prefix("/").delete_suffix(".git")
   rescue StandardError
     fail_with("registry/sources.yml: invalid repository URL for #{source["id"]}")
     nil
+  end
+end
+
+
+sources.each do |source|
+  next unless source["status"] == "selected"
+
+  source_id = source["id"]
+  license_sha = source["license_sha256"].to_s
+  license_path = File.join(ROOT, "licenses/upstream", source_id.to_s, "LICENSE")
+  fail_with("#{source_id}: license_sha256 must be a 64-character SHA-256") unless license_sha.match?(/\A[0-9a-f]{64}\z/)
+  if !File.file?(license_path)
+    fail_with("#{source_id}: missing preserved upstream license at licenses/upstream/#{source_id}/LICENSE")
+  elsif Digest::SHA256.file(license_path).hexdigest != license_sha
+    fail_with("#{source_id}: preserved upstream license does not match registry/ license_sha256")
   end
 end
 
@@ -85,6 +101,18 @@ skills.each do |skill|
 
   upstream = skill["upstream"]
   fail_with("#{id}: upstream #{upstream.inspect} not present in source registry") unless source_repos.include?(upstream)
+  source = sources.find do |candidate|
+    begin
+      URI.parse(candidate.fetch("repository")).path.delete_prefix("/").delete_suffix(".git") == upstream
+    rescue StandardError
+      false
+    end
+  end
+  upstream_path = skill["upstream_path"]
+  fail_with("#{id}: missing upstream_path") unless upstream_path.is_a?(String) && !upstream_path.empty?
+  if source && !Array(source["selected"]).include?(upstream_path)
+    fail_with("#{id}: upstream_path is not in its source's selected allowlist")
+  end
   revision = skill["upstream_revision"].to_s
   fail_with("#{id}: upstream_revision must be a 40-character commit SHA") unless revision.match?(/\A[0-9a-f]{40}\z/)
 end
