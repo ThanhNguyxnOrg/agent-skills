@@ -67,7 +67,7 @@ Current compatibility observations are recorded in [registry/compatibility.yml](
 
 Every imported skill is copied verbatim from a pinned upstream commit. Its source repository, exact upstream path, revision, author, license, and dependencies are recorded in [registry/skills.yml](registry/skills.yml) and [registry/sources.yml](registry/sources.yml).
 
-Upstream updates are reviewed, never blindly synced. Check the diff, license, dependencies, behavior, and compatibility before changing a pinned revision. Preserve notices in [licenses/THIRD-PARTY-MIT.txt](licenses/THIRD-PARTY-MIT.txt).
+Upstream updates are checked daily by a thin caller workflow that inherits the organization-level reusable workflow from `ThanhNguyxnOrg/.github` through the moving `agent-v1` tag. The registry is the only allowlist: only the eight selected skill directories are eligible for copying. A change opens or updates an automation PR; it never writes directly to `main` or auto-merges.\n\nThe sync records the exact commit used for each changed skill and preserves each upstream MIT license under `licenses/upstream/`. License text is SHA-256 pinned; if an upstream license changes, synchronization fails closed and requires human review. Run `ruby scripts/sync-upstream-skills.rb` locally to preview the same sync behavior. See [the sync workflow](.github/workflows/sync-upstream-skills.yml) and [workflow model](docs/workflows.md).
 
 ## Repository structure
 
