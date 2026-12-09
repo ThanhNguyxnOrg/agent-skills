@@ -43,7 +43,7 @@ class AgentSkillsSyncTest < Minitest::Test
     write_upstream("skills/not-selected/SKILL.md", "---\nname: not-selected\ndescription: Must not be copied.\n---\n")
     write_upstream("LICENSE", MIT_LICENSE)
     git("add", ".", chdir: @repo)
-    git("commit", "-q", "-m", "fixture")
+    git("commit", "-q", "-m", "fixture", chdir: @repo)
     @upstream_sha = git("rev-parse", "HEAD", chdir: @repo)
     @license_sha = Digest::SHA256.hexdigest(MIT_LICENSE)
     build_target
