@@ -31,7 +31,9 @@ test("list reports the installed skill catalog as JSON", async () => {
 
   const skills = JSON.parse(result.stdout);
   const registry = await readFile(path.join(ROOT, "registry", "skills.yml"), "utf8");
-  const registryIds = [...registry.matchAll(/^  - id: ([a-z0-9-]+)$/gm)].map((match) => match[1]);
+  const registryIds = [...registry.matchAll(/^(?:  )?- id: ["']?([a-z0-9-]+)["']?\s*$/gm)].map(
+    (match) => match[1]
+  );
 
   assert.equal(skills.length, registryIds.length);
   assert.deepEqual(skills.map((skill) => skill.id).sort(), registryIds.sort());
@@ -127,7 +129,7 @@ test("install preserves an existing unmanaged skill directory by default", async
   });
 });
 
-test("unknown skill names fail with a useful error", () => {
+test("unknown skill names fail with a useful error", async () => {
   const result = runCli(["install", "../outside"]);
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Unknown skill/);

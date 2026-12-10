@@ -4,7 +4,7 @@ The Git repository and its registries are the source of truth. npm is the instal
 
 ## Release ownership and sequence
 
-1. The daily upstream sync reads only the selected paths in `registry/skills.yml` and `registry/sources.yml`. It copies complete selected skill folders, updates pinned upstream revisions and opens or updates a reviewable sync PR.
+1. The weekly upstream sync reads only the selected paths in `registry/skills.yml` and `registry/sources.yml`. It copies complete selected skill folders, updates pinned upstream revisions and opens or updates a reviewable sync PR.
 2. A maintainer reviews and merges the sync PR into `main`. The sync branch never publishes packages or creates release tags.
 3. The central Release Controller detects eligible core changes using the repository's entry in the central `release-policy.json`. It requires the `validate` check from the central `ci-policy.json`.
 4. The controller opens or updates a PR on `thanhnguyxnagent/release` with the calculated semantic version, updated `package.json`, and a versioned changelog section. Merge that release-preparation PR to approve the release.

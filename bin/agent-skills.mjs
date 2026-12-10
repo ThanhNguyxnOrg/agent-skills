@@ -281,26 +281,47 @@ async function loadSkillDependencies(catalog) {
   const knownSkills = new Set(catalog.map((skill) => skill.id));
   const dependencies = new Map();
 
-  for (const section of registry.split(/^  - id: /m).slice(1)) {
-    const id = section.split(/\r?\n/, 1)[0].trim();
+  for (const section of registry.split(/^(?:  )?- id: /m).slice(1)) {
+    const id = section.split(/\r?\n/, 1)[0].trim().replace(/^["']|["']$/g, "");
     if (!id || !knownSkills.has(id)) {
       continue;
     }
 
-    const declaration = section.match(/^    skill_dependencies:\s*(.*)$/m);
+    const declaration = section.match(/^( +)skill_dependencies:\s*(.*)$/m);
     if (!declaration) {
       dependencies.set(id, []);
       continue;
     }
 
-    const value = declaration[1].trim();
-    let dependencyIds;
+    const keyIndent = declaration[1].length;
+    const value = declaration[2].trim();
+    let dependencyIds = [];
 
     if (value.startsWith("[") && value.endsWith("]")) {
-      dependencyIds = value.slice(1, -1).split(",").map((item) => item.trim()).filter(Boolean);
+      dependencyIds = value
+        .slice(1, -1)
+        .split(",")
+        .map((item) => item.trim().replace(/^["']|["']$/g, ""))
+        .filter(Boolean);
     } else if (value === "") {
-      const tail = section.slice(declaration.index + declaration[0].length);
-      dependencyIds = [...tail.matchAll(/^      - ([a-z0-9-]+)\s*$/gm)].map((match) => match[1]);
+      const tailLines = section
+        .slice(declaration.index + declaration[0].length)
+        .split(/\r?\n/)
+        .slice(1);
+      for (const line of tailLines) {
+        if (!line.trim()) {
+          continue;
+        }
+        const itemMatch = line.match(/^( *)- (.+?)\s*$/);
+        if (itemMatch && itemMatch[1].length >= keyIndent) {
+          dependencyIds.push(itemMatch[2].trim().replace(/^["']|["']$/g, ""));
+          continue;
+        }
+        const indent = line.match(/^( *)/)[1].length;
+        if (indent <= keyIndent) {
+          break;
+        }
+      }
     } else {
       throw new Error("Unsupported skill_dependencies format for " + id + ".");
     }

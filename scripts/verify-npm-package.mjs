@@ -13,7 +13,7 @@ const skillDirectories = (await readdir(skillsRoot, { withFileTypes: true }))
   .map((entry) => entry.name)
   .sort();
 const registry = await readFile(path.join(ROOT, "registry", "skills.yml"), "utf8");
-const registryIds = [...registry.matchAll(/^  - id: ([a-z0-9-]+)$/gm)]
+const registryIds = [...registry.matchAll(/^(?:  )?- id: ["']?([a-z0-9-]+)["']?\s*$/gm)]
   .map((match) => match[1])
   .sort();
 
