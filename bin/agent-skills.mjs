@@ -485,17 +485,16 @@ async function updateCommand(options, catalog) {
   const requestedIds = options.positional.length > 0 ? options.positional : managedIds;
   validateSelectedSkills(requestedIds, catalog);
 
-  const dependencyMap = await loadSkillDependencies(catalog);
-  const ids = resolveSkillDependencies(requestedIds, dependencyMap);
-  for (const id of ids) {
+  for (const id of requestedIds) {
     if (!manifest.skills[id]) {
       throw new Error(
-        id + " is required by this update but is not managed here. Run 'agent-skills install " +
-        requestedIds.join(" ") + "' first."
+        id + " is not managed by this installation. Use 'agent-skills install " + id + "' first."
       );
     }
   }
 
+  const dependencyMap = await loadSkillDependencies(catalog);
+  const ids = resolveSkillDependencies(requestedIds, dependencyMap);
   const nextManifest = { ...manifest, version: PACKAGE_VERSION, skills: { ...manifest.skills } };
   let changed = 0;
   let skipped = 0;
@@ -507,8 +506,8 @@ async function updateCommand(options, catalog) {
 
     const exists = await pathExists(destination);
     const currentHash = exists ? await hashDirectory(destination) : null;
-    const expectedHash = manifest.skills[id].contentHash;
-    const locallyModified = exists && currentHash !== expectedHash;
+    const managedEntry = manifest.skills[id];
+    const locallyModified = exists && (!managedEntry || currentHash !== managedEntry.contentHash);
 
     if (locallyModified && !options.force) {
       console.log("Skipped " + id + ": local files differ from the last managed copy.");

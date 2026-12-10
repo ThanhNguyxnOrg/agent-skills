@@ -93,6 +93,26 @@ test("install includes catalog-declared skill dependencies", async () => {
   });
 });
 
+test("update restores a newly required dependency when it is missing from the manifest", async () => {
+  await withTempDirectory(async (directory) => {
+    const target = path.join(directory, "project-skills");
+    const install = runCli(["install", "grill-with-docs", "--path", target]);
+    assert.equal(install.status, 0, install.stderr);
+
+    const manifestPath = path.join(target, ".agent-skills-manifest.json");
+    const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+    delete manifest.skills.grilling;
+    await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+    await rm(path.join(target, "grilling"), { recursive: true, force: true });
+
+    const update = runCli(["update", "--path", target]);
+    assert.equal(update.status, 0, update.stderr);
+    assert.ok(await readFile(path.join(target, "grilling", "SKILL.md"), "utf8"));
+    const updatedManifest = JSON.parse(await readFile(manifestPath, "utf8"));
+    assert.ok(updatedManifest.skills.grilling);
+  });
+});
+
 test("install preserves an existing unmanaged skill directory by default", async () => {
   await withTempDirectory(async (directory) => {
     const target = path.join(directory, "project-skills");
