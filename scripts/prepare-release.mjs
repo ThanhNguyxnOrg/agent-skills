@@ -74,7 +74,7 @@ async function main() {
     throw new Error("RELEASE_BUMP must be patch, minor, or major.");
   }
 
-  git(["fetch", "origin", "main", "--tags"]);
+  git(["fetch", "origin", "+refs/heads/main:refs/remotes/origin/main", "--tags"]);
   const mainCommit = git(["rev-parse", "origin/main"]);
   if (!isAncestor(sourceSha, mainCommit)) {
     throw new Error("The triggering commit is not contained in the current main branch.");
@@ -103,17 +103,17 @@ async function main() {
     }
   }
 
+  git(["checkout", "--detach", mainCommit]);
+
   const packagePath = path.join(ROOT, "package.json");
   const packageJson = JSON.parse(await readFile(packagePath, "utf8"));
   const currentVersion = parseVersion("v" + packageJson.version);
   if (!currentVersion) {
-    throw new Error("package.json must contain a stable semantic version.");
+    throw new Error("package.json on main must contain a stable semantic version.");
   }
 
   const latestTag = tags[0] || null;
   const version = latestTag ? bumpVersion(latestTag.version, bumpKind) : packageJson.version;
-
-  git(["checkout", "--detach", mainCommit]);
   packageJson.version = version;
   await writeFile(packagePath, JSON.stringify(packageJson, null, 2) + "\n", "utf8");
   git(["add", "package.json"]);

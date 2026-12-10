@@ -76,6 +76,23 @@ test("update preserves local edits unless --force is supplied", async () => {
   });
 });
 
+test("install includes catalog-declared skill dependencies", async () => {
+  await withTempDirectory(async (directory) => {
+    const target = path.join(directory, "project-skills");
+    const result = runCli(["install", "grill-with-docs", "--path", target]);
+
+    assert.equal(result.status, 0, result.stderr);
+    const manifest = JSON.parse(
+      await readFile(path.join(target, ".agent-skills-manifest.json"), "utf8")
+    );
+
+    assert.ok(manifest.skills["grill-with-docs"]);
+    assert.ok(manifest.skills.grilling);
+    assert.ok(manifest.skills["domain-modeling"]);
+    assert.match(result.stdout, /required skill dependencies/);
+  });
+});
+
 test("install preserves an existing unmanaged skill directory by default", async () => {
   await withTempDirectory(async (directory) => {
     const target = path.join(directory, "project-skills");

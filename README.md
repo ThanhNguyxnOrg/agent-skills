@@ -19,7 +19,7 @@ npx --yes @thanhnguyxn/agent-skills@latest install --all
 npx --yes @thanhnguyxn/agent-skills@latest update
 ~~~
 
-The default destination is **.agents/skills**. Use **--global** for **~/.agents/skills**, or **--path <directory>** for a runtime-specific discovery directory. The installer records managed content hashes and protects local edits by default. See [release and installation details](docs/releasing.md).
+The default destination is **.agents/skills**. Use **--global** for **~/.agents/skills**, or **--path <directory>** for a runtime-specific discovery directory. The installer also resolves declared skill-to-skill dependencies, records managed content hashes, and protects local edits by default. See [release and installation details](docs/releasing.md).
 
 ## Everyday engineering
 

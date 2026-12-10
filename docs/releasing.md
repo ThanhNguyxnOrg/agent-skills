@@ -39,7 +39,7 @@ The CLI records installed skill IDs and content hashes in **.agent-skills-manife
 
 - **update** refreshes skills already managed by the CLI; it does not silently add newly selected skills.
 - **install <skill>** adds an individual skill; **install --all** explicitly installs the entire catalog.
-- Local edits and existing unmanaged folders are preserved by default. Use **--force** only after reviewing the local changes.
+- Declared skill-to-skill dependencies are installed with the selected skill. Local edits and existing unmanaged folders are preserved by default. Use **--force** only after reviewing the local changes.
 - Use an exact version to pin a project to a known release, for example **npx --yes @thanhnguyxn/agent-skills@0.1.0 list**.
 
 Invoking **@latest** resolves the latest stable npm dist-tag when the command runs; it does not update existing files in the background. Run the CLI's **update** command to refresh previously managed skills. Runtime discovery remains environment-specific.

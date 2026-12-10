@@ -276,6 +276,75 @@ async function writeManifest(targetRoot, manifest) {
   await rename(temporary, target);
 }
 
+async function loadSkillDependencies(catalog) {
+  const registry = await readFile(path.join(PACKAGE_ROOT, "registry", "skills.yml"), "utf8");
+  const knownSkills = new Set(catalog.map((skill) => skill.id));
+  const dependencies = new Map();
+
+  for (const section of registry.split(/^  - id: /m).slice(1)) {
+    const id = section.split(/\r?\n/, 1)[0].trim();
+    if (!id || !knownSkills.has(id)) {
+      continue;
+    }
+
+    const declaration = section.match(/^    skill_dependencies:\s*(.*)$/m);
+    if (!declaration) {
+      dependencies.set(id, []);
+      continue;
+    }
+
+    const value = declaration[1].trim();
+    let dependencyIds;
+
+    if (value.startsWith("[") && value.endsWith("]")) {
+      dependencyIds = value.slice(1, -1).split(",").map((item) => item.trim()).filter(Boolean);
+    } else if (value === "") {
+      const tail = section.slice(declaration.index + declaration[0].length);
+      dependencyIds = [...tail.matchAll(/^      - ([a-z0-9-]+)\s*$/gm)].map((match) => match[1]);
+    } else {
+      throw new Error("Unsupported skill_dependencies format for " + id + ".");
+    }
+
+    for (const dependencyId of dependencyIds) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(dependencyId) || !knownSkills.has(dependencyId)) {
+        throw new Error("Unknown skill dependency " + dependencyId + " declared by " + id + ".");
+      }
+    }
+
+    dependencies.set(id, dependencyIds);
+  }
+
+  return dependencies;
+}
+
+function resolveSkillDependencies(requestedIds, dependencyMap) {
+  const ordered = [];
+  const visiting = new Set();
+  const visited = new Set();
+
+  function visit(id) {
+    if (visited.has(id)) {
+      return;
+    }
+    if (visiting.has(id)) {
+      throw new Error("Circular skill dependency detected at " + id + ".");
+    }
+
+    visiting.add(id);
+    for (const dependencyId of dependencyMap.get(id) || []) {
+      visit(dependencyId);
+    }
+    visiting.delete(id);
+    visited.add(id);
+    ordered.push(id);
+  }
+
+  for (const id of requestedIds) {
+    visit(id);
+  }
+  return ordered;
+}
+
 function validateSelectedSkills(ids, catalog) {
   const available = new Set(catalog.map((skill) => skill.id));
   for (const id of ids) {
@@ -329,11 +398,19 @@ async function installCommand(options, catalog) {
     throw new Error("Choose either --all or explicit skill names, not both.");
   }
 
-  const ids = options.all ? catalog.map((skill) => skill.id) : options.positional;
-  if (ids.length === 0) {
+  const requestedIds = options.all ? catalog.map((skill) => skill.id) : options.positional;
+  if (requestedIds.length === 0) {
     throw new Error("Select one or more skills, or use --all.");
   }
-  validateSelectedSkills(ids, catalog);
+  validateSelectedSkills(requestedIds, catalog);
+
+  const dependencyMap = await loadSkillDependencies(catalog);
+  const ids = resolveSkillDependencies(requestedIds, dependencyMap);
+  const requestedSet = new Set(requestedIds);
+  const automaticDependencies = ids.filter((id) => !requestedSet.has(id));
+  if (automaticDependencies.length > 0) {
+    console.log("Also installing required skill dependencies: " + automaticDependencies.join(", "));
+  }
 
   const targetRoot = resolveTargetRoot(options);
   const manifest = await readManifest(targetRoot);
@@ -405,13 +482,16 @@ async function updateCommand(options, catalog) {
     throw new Error("No managed skills were found. Run 'agent-skills install' first.");
   }
 
-  const ids = options.positional.length > 0 ? options.positional : managedIds;
-  validateSelectedSkills(ids, catalog);
+  const requestedIds = options.positional.length > 0 ? options.positional : managedIds;
+  validateSelectedSkills(requestedIds, catalog);
 
+  const dependencyMap = await loadSkillDependencies(catalog);
+  const ids = resolveSkillDependencies(requestedIds, dependencyMap);
   for (const id of ids) {
     if (!manifest.skills[id]) {
       throw new Error(
-        id + " is not managed by this installation. Use 'agent-skills install " + id + "' first."
+        id + " is required by this update but is not managed here. Run 'agent-skills install " +
+        requestedIds.join(" ") + "' first."
       );
     }
   }
