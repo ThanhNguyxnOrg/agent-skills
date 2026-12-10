@@ -45,7 +45,7 @@ export function parseSkillDependencies(registry, catalog) {
         .split(/\r?\n/)
         .slice(1);
       for (const line of tailLines) {
-        if (!line.trim()) {
+        if (!line.trim() || /^\s*#/.test(line)) {
           continue;
         }
         const itemMatch = line.match(/^( *)- (.+?)\s*$/);
