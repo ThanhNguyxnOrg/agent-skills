@@ -41,6 +41,7 @@ This document records why individual skills are included, deferred, or rejected.
 - PStack orchestration and agent-budget protocols: not part of the portable default; only architect is selected.
 - Ponytail additional protocols: only ponytail and the distinct read-only ponytail-audit are selected; no redundant review/TDD owner.
 - Impeccable: remains an external optional UI-design extension. Its launcher binary and broad reference/playbook tree require agent-specific setup validation before vendoring; copying only its SKILL.md would be incomplete.
+- Last30Days: evaluated but not vendored as a global catalog skill. It is a standalone Python 3.12 research engine with its own scripts, references, provider configuration, and explicit browser-cookie consent flow. Keep it as an optional external research tool until its full runtime and setup contract are validated across the target agent hosts.
 - Framework-specific React skills: excluded from the global catalog. Project-specific framework extensions belong in a project layer.
 
 ## Community and evidence caveats
@@ -56,3 +57,4 @@ This document records why individual skills are included, deferred, or rejected.
 | Date | Decision | Rationale |
 |---|---|---|
 | 2026-12-10 | Expand the catalog to 24 skills and one persona | Cover product discovery through release while keeping a short everyday path and one owner per overlapping capability. |
+| 2026-12-10 | Record Last30Days as evaluated-not-vendored | Preserve source provenance without treating a standalone Python research engine and its provider/consent requirements as a portable skill package. |

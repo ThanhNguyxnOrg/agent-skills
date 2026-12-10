@@ -1,53 +1,47 @@
-name: Release npm package
+name: Publish Agent Skills to npm
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "skills/**"
-      - "agents/**"
-      - "registry/**"
-      - "licenses/**"
-      - "bin/**"
-      - "package.json"
-      - "README.md"
-      - "CHANGELOG.md"
-      - "docs/**"
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
-      bump:
-        description: Version increment for a deliberate manual release.
+      tag:
+        description: Existing published vX.Y.Z GitHub Release tag to publish or verify.
         required: true
-        type: choice
-        default: patch
-        options:
-          - patch
-          - minor
-          - major
+        type: string
 
 permissions:
-  contents: write
+  contents: read
   id-token: write
 
 concurrency:
-  group: agent-skills-npm-release
+  group: agent-skills-npm-publish-\${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
-  release:
-    if: github.ref == 'refs/heads/main'
+  publish:
+    if: >-
+      (github.event_name == 'release' && github.event.release.published == true) ||
+      (github.event_name == 'workflow_dispatch' && github.ref_type == 'tag' &&
+       inputs.tag != '' && inputs.tag == github.ref_name)
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RELEASE_TAG: \${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+      PACKAGE_NAME: "@thanhnguyxn/agent-skills"
     steps:
       - name: Initialize SHA-256 Git object format
         run: git -c init.defaultObjectFormat=sha256 init "$GITHUB_WORKSPACE"
 
-      - name: Check out main snapshot
+      - name: Check out the exact published release tag
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.sha }}
+          ref: \${{ github.event.release.tag_name || inputs.tag || github.ref }}
           fetch-depth: 0
-          persist-credentials: true
+          persist-credentials: false
 
       - name: Set up Node.js and npm registry
         uses: actions/setup-node@v6
@@ -62,77 +56,80 @@ jobs:
           node --version
           npm --version
 
-      - name: Validate upstream sync and curated catalog
+      - name: Verify tag, commit, and package version agree
+        run: |
+          set -euo pipefail
+
+          if [[ "$GITHUB_REF_TYPE" != "tag" || ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Publishing requires an existing vX.Y.Z tag."
+            exit 1
+          fi
+
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" && "$GITHUB_REF_NAME" != "$RELEASE_TAG" ]]; then
+            echo "::error::Manual recovery must run with 'Use workflow from' set to the same release tag."
+            exit 1
+          fi
+
+          tag_commit="$(git rev-parse "\${RELEASE_TAG}^{commit}")"
+          head_commit="$(git rev-parse HEAD)"
+          if [[ "$tag_commit" != "$head_commit" ]]; then
+            echo "::error::The checkout is not the commit referenced by \${RELEASE_TAG}."
+            exit 1
+          fi
+
+          tag_version="\${RELEASE_TAG#v}"
+          package_version="$(node -p "require('./package.json').version")"
+          if [[ "$package_version" != "$tag_version" ]]; then
+            echo "::error::Tag version \${tag_version} does not match package.json version \${package_version}."
+            exit 1
+          fi
+
+          echo "Verified \${RELEASE_TAG} at \${head_commit} for \${PACKAGE_NAME}@\${package_version}."
+
+      - name: Validate the exact tagged catalog
         run: |
           ruby scripts/test-sync-upstream-skills.rb
-          ruby scripts/validate-catalog.rb
-
-      - name: Test CLI and verify the npm tarball
-        run: |
-          npm run check
-          npm test
-          npm run verify:package
-
-      - name: Prepare the immutable release tag
-        id: prepare
-        env:
-          RELEASE_BUMP: ${{ inputs.bump || 'patch' }}
-        run: node scripts/prepare-release.mjs
-
-      - name: Check out the exact release snapshot
-        env:
-          RELEASE_TAG: ${{ steps.prepare.outputs.tag }}
-        run: git checkout --detach "$RELEASE_TAG"
-
-      - name: Re-test the tagged release snapshot
-        run: |
           ruby scripts/validate-catalog.rb
           npm run check
           npm test
           npm run verify:package
           npm pack --dry-run
 
-      - name: Publish the exact tag to npm using OIDC
-        env:
-          PACKAGE_NAME: "@thanhnguyxn/agent-skills"
-          PACKAGE_VERSION: ${{ steps.prepare.outputs.version }}
+      - name: Publish to npm using Trusted Publishing (OIDC)
+        id: publish
         run: |
-          if npm view "${PACKAGE_NAME}@${PACKAGE_VERSION}" version >/dev/null 2>&1; then
-            echo "${PACKAGE_NAME}@${PACKAGE_VERSION} is already published; skipping duplicate publish."
+          set -euo pipefail
+          package_version="\${RELEASE_TAG#v}"
+
+          if npm view "\${PACKAGE_NAME}@\${package_version}" version >/dev/null 2>&1; then
+            echo "\${PACKAGE_NAME}@\${package_version} already exists; skipping duplicate publish."
+            result="already-published"
           else
             npm publish --access public
+            result="published"
           fi
 
-          published="$(npm view "${PACKAGE_NAME}@${PACKAGE_VERSION}" version)"
-          test "$published" = "$PACKAGE_VERSION"
-          echo "Verified npm package version: $published"
-          echo "Current npm latest dist-tag: $(npm view "$PACKAGE_NAME" dist-tags.latest)"
+          published="$(npm view "\${PACKAGE_NAME}@\${package_version}" version)"
+          test "$published" = "$package_version"
 
-      - name: Create the matching GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ steps.prepare.outputs.tag }}
-        run: |
-          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "GitHub Release $RELEASE_TAG already exists."
-          else
-            gh release create "$RELEASE_TAG" \
-              --repo "$GITHUB_REPOSITORY" \
-              --title "$RELEASE_TAG" \
-              --verify-tag \
-              --generate-notes
+          latest="$(npm view "$PACKAGE_NAME" dist-tags.latest)"
+          if [[ "$result" == "published" ]]; then
+            test "$latest" = "$package_version"
           fi
 
-      - name: Summarize release
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          echo "Verified \${PACKAGE_NAME}@\${published}; npm latest is \${latest}."
+
+      - name: Summarize npm publication
+        if: always()
         env:
-          RELEASE_TAG: ${{ steps.prepare.outputs.tag }}
-          PACKAGE_VERSION: ${{ steps.prepare.outputs.version }}
+          PUBLISH_RESULT: \${{ steps.publish.outputs.result }}
         run: |
           {
-            echo "## Agent Skills release"
+            echo "## Agent Skills npm publication"
             echo
-            echo "- Git tag: ${RELEASE_TAG}"
-            echo "- npm package: @thanhnguyxn/agent-skills@${PACKAGE_VERSION}"
-            echo "- npm dist-tag: latest (set by stable npm publish)"
-            echo "- Source: validated main snapshot represented by the release tag."
+            echo "- GitHub Release tag: \${RELEASE_TAG}"
+            echo "- npm package: \${PACKAGE_NAME}@\${RELEASE_TAG#v}"
+            echo "- Result: \${PUBLISH_RESULT:-not published}"
+            echo "- Authentication: npm Trusted Publishing via GitHub Actions OIDC"
           } >> "$GITHUB_STEP_SUMMARY"

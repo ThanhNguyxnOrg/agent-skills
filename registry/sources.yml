@@ -84,3 +84,11 @@ sources:
     license: Apache-2.0
     status: evaluated-not-vendored
     rationale: Optional UI-design extension; launcher binary and large reference/playbook tree require agent-specific setup validation before vendoring.
+  - id: mvanhorn-last30days
+    repository: https://github.com/mvanhorn/last30days-skill
+    author: Matt Van Horn
+    license: MIT
+    license_source_path: LICENSE
+    revision: 7b4eb89f74979945734c6c8601ef25f78e5ce476
+    status: evaluated-not-vendored
+    rationale: Standalone research engine with a Python 3.12 runtime, bundled scripts and references, optional provider credentials, and explicit browser-cookie consent; validate host setup and runtime integration before vendoring.

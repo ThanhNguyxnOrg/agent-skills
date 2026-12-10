@@ -61,16 +61,17 @@ For every imported or adapted skill, record the author, canonical upstream URL, 
 - Keep changes focused and explain why they improve the toolkit.
 - Update registry metadata and the changelog when catalog content changes.
 - Run scripts/validate-catalog.rb and check all reported failures before opening a PR.
-- For npm distribution changes, also run npm run check, npm test, and npm run verify:package; verify the generated tarball contains every registered skill and required support file.
+- For npm distribution changes, also run npm run check, npm test, and npm run verify:package with the repository's pinned npm CLI; keep the verifier compatible with npm pack output across supported npm versions.
 - Validate frontmatter, local links, dependencies, registry consistency, and any relevant behavior.
 - Never claim a skill or agent integration is tested unless it was actually tested.
 - Do not silently sync upstream changes or overwrite local adaptations.
 
 ## Release discipline
 
-- Upstream sync changes are reviewed and merged to main before they can trigger a release.
-- Keep npm version and GitHub vX.Y.Z tag aligned; publish only the immutable tagged snapshot.
-- Use npm trusted publishing (OIDC) rather than long-lived publish tokens. Do not publish sync branches or bypass catalog validation.
+- Upstream sync changes are reviewed and merged to main before the central Release Controller can prepare a version PR.
+- Let the central controller own semantic versions, changelogs, immutable Git tags, and published GitHub Releases; this repository's workflow only publishes an already-published tag to npm.
+- Keep npm version equal to the central Git vX.Y.Z tag and publish only the immutable tagged snapshot.
+- Use npm Trusted Publishing (OIDC) rather than long-lived publish tokens. Do not publish sync branches or bypass catalog validation.
 - Follow docs/releasing.md for first-time npm bootstrap and trusted-publisher configuration.
 
 ## Workflow discipline

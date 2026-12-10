@@ -18,16 +18,20 @@ const registryIds = [...registry.matchAll(/^  - id: ([a-z0-9-]+)$/gm)]
 
 assert.deepEqual(skillDirectories, registryIds, "Skill folders and registry IDs must agree.");
 
-const packed = JSON.parse(
+const packOutput = JSON.parse(
   execFileSync("npm", ["pack", "--dry-run", "--json"], {
     cwd: ROOT,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"]
   })
 );
-assert.equal(packed.length, 1, "npm pack should produce exactly one package.");
-const files = new Set(packed[0].files.map((entry) => entry.path));
 
+// npm 11 returns an array; npm 12 returns the single package object directly.
+const packages = Array.isArray(packOutput) ? packOutput : [packOutput];
+assert.equal(packages.length, 1, "npm pack should describe exactly one package.");
+assert.ok(Array.isArray(packages[0]?.files), "npm pack output must contain a files array.");
+
+const files = new Set(packages[0].files.map((entry) => entry.path));
 for (const id of skillDirectories) {
   assert.ok(files.has("skills/" + id + "/SKILL.md"), "Package is missing skills/" + id + "/SKILL.md");
 }
@@ -49,6 +53,4 @@ for (const required of [
 
 assert.equal(packageJson.bin["agent-skills"], "./bin/agent-skills.mjs");
 assert.ok(packageJson.files.includes("skills/"));
-console.log(
-  "npm package verified: " + skillDirectories.length + " skill packages, " + files.size + " files."
-);
+console.log("npm package verified: " + skillDirectories.length + " skill packages, " + files.size + " files.");

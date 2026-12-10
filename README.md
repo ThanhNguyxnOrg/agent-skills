@@ -99,6 +99,7 @@ The test-engineer persona is stored separately in agents/test-engineer.md, not i
 - Superpowers: selected only the evidence-based completion gate, not the full opinionated workflow pack.
 - Corey Haines: customer research, copywriting, SEO, and CRO are product/growth specialists, not part of the everyday coding path.
 - Impeccable: remains an external optional UI-design extension. Its launcher binary and large reference/playbook tree need agent-specific setup validation before vendoring.
+- [Last30Days](https://github.com/mvanhorn/last30days-skill): evaluated as a standalone research engine, not vendored as a portable instruction-only skill. Its Python 3.12 engine, bundled scripts/references, provider credentials, and explicit browser-cookie consent need host-specific validation first.
 
 See docs/selection-rationale.md for trade-offs and rejected alternatives.
 
@@ -114,7 +115,7 @@ The content follows the Agent Skills SKILL.md convention and is intended to be a
 
 Every imported skill is copied verbatim from a pinned upstream commit. Its source repository, exact upstream path, revision, author, license, and dependencies are recorded in registry/skills.yml and registry/sources.yml. The separate persona pin is recorded in registry/personas.yml.
 
-Upstream updates are checked daily by a thin caller workflow that inherits the organization-level reusable workflow from ThanhNguyxnOrg/.github through the moving agent-v1 tag. The registry is the only allowlist: only the 24 selected skill directories are eligible for copying. A change opens or updates a PR; it never writes directly to main or auto-merges. The test-engineer persona is tracked separately because it is an agent definition, not a skill.
+Upstream updates are checked daily by a thin caller workflow that inherits the organization-level reusable workflow from ThanhNguyxnOrg/.github through the moving agent-v1 tag. The registry is the only allowlist: only the 24 selected skill directories are eligible for copying. Evaluated-but-not-vendored sources such as Impeccable and Last30Days are recorded for transparency but are never copied. A change opens or updates a PR; it never writes directly to main or auto-merges. The test-engineer persona is tracked separately because it is an agent definition, not a skill.
 
 The sync records exact upstream commits and preserves each upstream license under licenses/upstream/. License text is SHA-256 pinned; if an upstream license changes, synchronization fails closed and requires human review. See .github/workflows/sync-upstream-skills.yml and docs/workflows.md.
 
