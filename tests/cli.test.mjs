@@ -18,7 +18,7 @@ function runCli(args, cwd = ROOT) {
 }
 
 
-test("dependency parser accepts Ruby YAML.dump block lists without leaking into the next skill", () => {
+test("dependency parser accepts Ruby YAML.dump block lists without leaking into sibling fields or the next skill", () => {
   const rubyYaml = [
     "skills:",
     "- id: parent-skill",
@@ -26,10 +26,12 @@ test("dependency parser accepts Ruby YAML.dump block lists without leaking into 
     "  skill_dependencies:",
     "  - first-dependency",
     "  - second-dependency",
+    "  dependencies:",
+    "  - references/shared.md",
+    "  notes: Sibling fields must terminate the skill_dependencies block",
     "- id: next-skill",
     "  purpose: Next skill",
-    "  skill_dependencies:",
-    "  - third-dependency",
+    "  skill_dependencies:\t[third-dependency]",
     "- id: no-dependencies",
     "  purpose: Plain skill"
   ].join("\n");
@@ -55,6 +57,7 @@ test("dependency parser continues to accept two-space YAML indentation", () => {
     "    skill_dependencies:",
     "      - first-dependency",
     "      - second-dependency",
+    "    notes: Sibling field after block list",
     "  - id: next-skill"
   ].join("\n");
 

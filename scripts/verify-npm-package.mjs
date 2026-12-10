@@ -62,6 +62,7 @@ try {
     "licenses/THIRD-PARTY-MIT.txt",
     "docs/catalog-guide.md",
     "docs/workflows.md",
+    "docs/optional-extensions.md",
     "docs/agents.md",
     "agents/test-engineer.md"
   ]) {
