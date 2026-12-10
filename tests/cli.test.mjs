@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { parseSkillDependencies } from "../scripts/skill-dependencies.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CLI = path.join(ROOT, "bin", "agent-skills.mjs");
@@ -15,6 +16,52 @@ function runCli(args, cwd = ROOT) {
     encoding: "utf8"
   });
 }
+
+
+test("dependency parser accepts Ruby YAML.dump block lists without leaking into the next skill", () => {
+  const rubyYaml = [
+    "skills:",
+    "- id: parent-skill",
+    "  purpose: Parent skill",
+    "  skill_dependencies:",
+    "  - first-dependency",
+    "  - second-dependency",
+    "- id: next-skill",
+    "  purpose: Next skill",
+    "  skill_dependencies:",
+    "  - third-dependency",
+    "- id: no-dependencies",
+    "  purpose: Plain skill"
+  ].join("\\n");
+
+  const dependencies = parseSkillDependencies(rubyYaml, [
+    "parent-skill",
+    "next-skill",
+    "no-dependencies",
+    "first-dependency",
+    "second-dependency",
+    "third-dependency"
+  ]);
+
+  assert.deepEqual(dependencies.get("parent-skill"), ["first-dependency", "second-dependency"]);
+  assert.deepEqual(dependencies.get("next-skill"), ["third-dependency"]);
+  assert.deepEqual(dependencies.get("no-dependencies"), []);
+});
+
+test("dependency parser continues to accept two-space YAML indentation", () => {
+  const yaml = [
+    "skills:",
+    "  - id: parent-skill",
+    "    skill_dependencies:",
+    "      - first-dependency",
+    "      - second-dependency",
+    "  - id: next-skill"
+  ].join("\\n");
+
+  const dependencies = parseSkillDependencies(yaml, ["parent-skill", "next-skill", "first-dependency", "second-dependency"]);
+  assert.deepEqual(dependencies.get("parent-skill"), ["first-dependency", "second-dependency"]);
+  assert.deepEqual(dependencies.get("next-skill"), []);
+});
 
 async function withTempDirectory(callback) {
   const directory = await mkdtemp(path.join(os.tmpdir(), "agent-skills-cli-"));

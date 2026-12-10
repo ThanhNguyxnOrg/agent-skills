@@ -61,6 +61,15 @@ The registry distinguishes supporting files from relationships between skills:
 
 Do not remove or rename referenced paths without updating the registry and validating the affected package.
 
+## Optional extensions (installed separately)
+
+The optional tools below are curated recommendations, not part of the 24-skill npm package. They are **not** installed by `agent-skills install --all` and are not updated by `agent-skills update`. Use their upstream installers and lifecycle so their runtime-specific files, hooks, and dependencies are handled by the original projects.
+
+- **Impeccable** is an optional UI-design extension for visual direction, critique, audit, and polish. Install from the project root with `npx impeccable install`; update an existing installation with `npx impeccable update`. Its installer detects supported coding tools and can configure a design hook. Review the hook permissions before enabling it. Keep `frontend-ui-engineering` for implementation architecture; Impeccable complements it.
+- **Last30Days** is an optional recent-community research engine, not a persona or a lightweight prompt. Install with `npx skills add mvanhorn/last30days-skill` (add `-g` for a user-level installation). It requires Node and Python 3.12+. Additional sources may require provider credentials; browser-cookie/session access is optional and must be explicitly approved. Start with cookie-free sources when those permissions are not needed.
+
+See the [optional-extension installation guide](optional-extensions.md) for setup boundaries and upstream documentation.
+
 ## The 24 selected skills
 
 The tables below describe the intended responsibility and activation boundary of each package. The authoritative, current metadata remains in `registry/skills.yml`; the complete operating procedure remains in each linked `SKILL.md`.
@@ -111,7 +120,7 @@ The tables below describe the intended responsibility and activation boundary of
 
 ## A specialist persona, not a twenty-fifth skill
 
-[`test-engineer`](../agents/test-engineer.md) is an agent persona stored under `agents/`, not a package in the 24-skill catalog.
+[`test-engineer`](../agents/test-engineer.md) is an agent persona stored under `agents/`, not a package in the 24-skill catalog. The file is copied from Addy Osmani's `addyosmani/agent-skills/agents/test-engineer.md` at the pinned revision in `registry/personas.yml`; the upstream persona is not authored from scratch in this repository.
 
 Its job is to answer **what deserves testing**: inspect the changed system, identify risk, propose a concise test matrix, and prioritize coverage gaps. The `test-driven-development` skill answers **how to implement behavior test-first** through RED → GREEN → REFACTOR. They are complementary responsibilities, not interchangeable tools.
 
@@ -162,7 +171,7 @@ The registry is the source of truth for the selected set and its metadata:
 
 - `registry/skills.yml` records each selected skill and its pinned upstream revision.
 - `registry/sources.yml` lists the upstream repositories and exact selected path allowlists. Discovering a new upstream skill does not automatically add it to this catalog.
-- Sources marked `evaluated-not-vendored` are research candidates only. Impeccable needs runtime validation for its launcher and supporting playbooks; [Last30Days](https://github.com/mvanhorn/last30days-skill) is a separate Python research engine with provider and consent requirements. Neither is copied into the npm package or updated by the sync workflow.
+- Sources marked `evaluated-not-vendored` are optional external extensions, not part of the core catalog. [Impeccable](https://github.com/pbakaus/impeccable) is installed through its own installer; [Last30Days](https://github.com/mvanhorn/last30days-skill) is a separate Python research engine installed through the Skills CLI. Neither is copied into the npm package or updated by this repository's sync workflow; see [optional-extension installation](optional-extensions.md).
 - `registry/personas.yml` tracks the persona separately from the skill-only sync.
 - Upstream license notices are retained under `licenses/`; this repository does not grant a blanket license over third-party content.
 - The sync workflow opens or updates a reviewable PR rather than writing directly to `main`.
