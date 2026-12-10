@@ -2,6 +2,8 @@
 
 The Git repository and its registries are the source of truth. npm is the installation and distribution channel. Release versioning, changelog preparation, tags, and GitHub Releases are owned by the organization-level **ThanhNguyxnAgent Release Controller** in [ThanhNguyxnOrg/.github](https://github.com/ThanhNguyxnOrg/.github).
 
+For consumer setup across Claude Code, Codex, and OpenCode—including the separate Impeccable and Last30Days extensions—see the [complete installation guide](installation.md).
+
 ## Release ownership and sequence
 
 1. The weekly upstream sync reads only the selected paths in `registry/skills.yml` and `registry/sources.yml`. It copies complete selected skill folders, updates pinned upstream revisions and opens or updates a reviewable sync PR.
@@ -13,11 +15,11 @@ The Git repository and its registries are the source of truth. npm is the instal
 
 The repository workflow does **not** create or move tags, bump versions, update changelogs, or create GitHub Releases. Do not add a second local release controller: keep those responsibilities centralized. Documentation-only changes do not create a product release under the current central release policy. Selected upstream syncs update registry provenance as well as the vendored files, so the controller can detect the catalog change.
 
-The initial central release policy uses the pre-distribution baseline and an initial version of `0.0.0`. The merged distribution feature is a conventional `feat`, so the intended first package/tag version is `0.1.0`. The controller remains the authority for the actual calculated version.
+The initial public npm package bootstrap has already been completed. The controller remains the authority for subsequent version calculations; do not create a product release solely to publish a documentation-only change under the current release policy.
 
 ## Use the npm CLI
 
-After the first npm package version has been published:
+The package is publicly available; consumers do not need an npm account, login, or publish token to install it:
 
 ~~~sh
 # Inspect the latest release's curated skills
@@ -47,31 +49,22 @@ Invoking **@latest** resolves the latest stable npm `latest` dist-tag when the c
 
 The npm CLI installs the 24 **SKILL.md** packages. The **test-engineer** persona is included as reference material but is not installed as a skill because it is an agent definition rather than a skill package.
 
-## First-time npm bootstrap
+## npm Trusted Publishing
 
-npm Trusted Publishing requires the package to exist before a trusted publisher can be configured. The first publication is a one-time manual bootstrap:
+The one-time package-name bootstrap is complete. Do not repeat the manual first publication when installing the package; consumers use the public npm registry through `npx`.
 
-1. Merge the repository integration and central release-policy PRs in the order documented in the PRs. The central controller will prepare the initial release PR, expected to be **0.1.0**.
-2. After the central controller has created and published GitHub Release **v0.1.0**, check out that exact tag and publish it once using an npm account that owns the **@thanhnguyxn** scope:
+For future stable releases, this repository's workflow is configured to publish the versioned Git tag through npm Trusted Publishing (GitHub Actions OIDC), without a long-lived `NPM_TOKEN`. The npm package's trusted publisher must match:
 
-   ~~~sh
-   git fetch --tags
-   git checkout v0.1.0
-   npm login
-   npm publish --access public
-   ~~~
+- Provider: GitHub Actions
+- Owner: `ThanhNguyxnOrg`
+- Repository: `agent-skills`
+- Workflow filename: `release.yml`
+- Environment: blank (the workflow does not use a GitHub Environment)
+- Publish permission: direct `npm publish`, because the repository workflow invokes `npm publish` rather than `npm stage publish`
 
-3. On npmjs.com, open the settings for **@thanhnguyxn/agent-skills** and add a **GitHub Actions trusted publisher**:
-   - Owner: **ThanhNguyxnOrg**
-   - Repository: **agent-skills**
-   - Workflow filename: **release.yml** (filename only)
-   - Environment: leave empty; this workflow does not use a GitHub Environment.
-   - Explicitly allow direct **npm publish**. Newly created publisher entries allow staged publishing by default; direct publishing is a separate permission.
-4. The original `v0.1.0` publish run can be re-run to verify the already-published artifact and finish its summary. Since that version already exists, this retry skips the publish operation and does not itself prove OIDC.
-5. The newly configured publisher must complete its **first successful OIDC publish within two days**. Keep the next genuine central-controller release close to the publisher setup, so its new version reaches this workflow while that configuration is valid.
+The workflow uses Node.js 24, npm 12.2.3, and `id-token: write`. If the trusted-publish configuration is changed to staged publishing only, the workflow and verification steps must be deliberately updated together; do not change only one side.
 
-The publish workflow uses a GitHub-hosted runner, Node.js 24, npm 12.2.3, and **id-token: write**. npm requires npm CLI 11.5.1+ and Node 22.14.0+ for trusted publishing; GitHub Actions trusted publishing automatically produces provenance for a public package published from this public repository. No long-lived `NPM_TOKEN` is used.
-
+The npm package page uses the README from the version most recently published. Changes to this repository's `README.md` do not rewrite the README of an already published npm version. A docs-only PR therefore updates the source repository now; the npm page receives the new README with the next legitimate package release.
 ## Recovery and version alignment
 
 - GitHub tag: **vX.Y.Z**. npm package version: **X.Y.Z**. The central controller writes the package version before creating the tag.
