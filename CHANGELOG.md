@@ -5,6 +5,8 @@ All notable catalog changes are recorded here.
 ## Unreleased
 
 ### Added
+- Added an npm package and zero-dependency CLI for listing, installing, and updating selected skill packages.
+- Added npm tarball verification, CLI tests, and a GitHub Actions release pipeline that aligns immutable vX.Y.Z tags with npm versions.
 - Added a complete catalog guide covering all 24 skills, package and registry structure, persona boundaries, runtime caveats, and practical skill combinations.
 - Expanded the curated catalog from 8 to 24 vendored skills across engineering, testing, architecture, security, performance, accessibility, UI, product research, marketing, and release.
 - Added the Addy Osmani test-engineer agent persona separately from the skill registry, with explicit test-strategy vs TDD ownership.

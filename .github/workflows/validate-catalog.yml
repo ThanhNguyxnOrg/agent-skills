@@ -20,7 +20,18 @@ jobs:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
           fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
       - name: Test upstream skill synchronization
         run: ruby scripts/test-sync-upstream-skills.rb
       - name: Validate skill catalog
         run: ruby scripts/validate-catalog.rb
+      - name: Check CLI syntax and run tests
+        run: |
+          npm run check
+          npm test
+      - name: Verify npm package contents
+        run: npm run verify:package

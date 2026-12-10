@@ -8,6 +8,19 @@ The goal is not to collect as many skills as possible. This repository selects a
 
 Start with the [catalog guide](docs/catalog-guide.md) for the purpose and activation boundaries of every skill, the repository structure, and practical combinations. See [workflow recipes](docs/workflows.md) for task-oriented paths.
 
+## Install with npm / npx
+
+The versioned npm package ships the curated skill directories and a small installer CLI. After the first release is published:
+
+~~~sh
+npx --yes @thanhnguyxn/agent-skills@latest list
+npx --yes @thanhnguyxn/agent-skills@latest install ponytail test-driven-development
+npx --yes @thanhnguyxn/agent-skills@latest install --all
+npx --yes @thanhnguyxn/agent-skills@latest update
+~~~
+
+The default destination is **.agents/skills**. Use **--global** for **~/.agents/skills**, or **--path <directory>** for a runtime-specific discovery directory. The installer also resolves declared skill-to-skill dependencies, records managed content hashes, and protects local edits by default. See [release and installation details](docs/releasing.md).
+
 ## Everyday engineering
 
 | Skill | Purpose | When to activate |

@@ -167,3 +167,21 @@ The registry is the source of truth for the selected set and its metadata:
 - The sync workflow opens or updates a reviewable PR rather than writing directly to `main`.
 
 The collection is a reasoned curation, not a benchmark claim. Maintainer instructions describe intended use; community reports can surface trade-offs, but they do not prove that a skill improves every model, repository, or task. Re-evaluate choices through real tasks and record material changes in the selection rationale.
+
+
+## npm distribution
+
+The repository also distributes the curated skill packages through **@thanhnguyxn/agent-skills**. The package contains the complete skill directories, registries, preserved upstream license notices, persona reference, and documentation.
+
+~~~sh
+npx --yes @thanhnguyxn/agent-skills@latest list
+npx --yes @thanhnguyxn/agent-skills@latest install ponytail
+npx --yes @thanhnguyxn/agent-skills@latest install --all
+npx --yes @thanhnguyxn/agent-skills@latest update
+~~~
+
+The installer defaults to project-local **.agents/skills**. It can target another directory with **--path** or the user-level **~/.agents/skills** directory with **--global**. Its manifest tracks installed IDs and content hashes so local edits are preserved unless **--force** is explicit.
+
+The CLI installs **SKILL.md** packages only. The **test-engineer** persona remains a distinct agent definition under **agents/**; it is included for manual reference and is not copied into the skill discovery directory. See [the persona guide](agents.md).
+
+See [releasing.md](releasing.md) for the relationship between upstream sync PRs, main, immutable Git tags, npm versions, and GitHub Releases.

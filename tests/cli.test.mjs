@@ -1,0 +1,134 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const CLI = path.join(ROOT, "bin", "agent-skills.mjs");
+
+function runCli(args, cwd = ROOT) {
+  return spawnSync(process.execPath, [CLI, ...args], {
+    cwd,
+    encoding: "utf8"
+  });
+}
+
+async function withTempDirectory(callback) {
+  const directory = await mkdtemp(path.join(os.tmpdir(), "agent-skills-cli-"));
+  try {
+    await callback(directory);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
+test("list reports the installed skill catalog as JSON", async () => {
+  const result = runCli(["list", "--json"]);
+  assert.equal(result.status, 0, result.stderr);
+
+  const skills = JSON.parse(result.stdout);
+  const registry = await readFile(path.join(ROOT, "registry", "skills.yml"), "utf8");
+  const registryIds = [...registry.matchAll(/^  - id: ([a-z0-9-]+)$/gm)].map((match) => match[1]);
+
+  assert.equal(skills.length, registryIds.length);
+  assert.deepEqual(skills.map((skill) => skill.id).sort(), registryIds.sort());
+  assert.ok(skills.every((skill) => skill.path === "skills/" + skill.id));
+});
+
+test("install copies a selected skill package and records a content hash", async () => {
+  await withTempDirectory(async (directory) => {
+    const target = path.join(directory, "project-skills");
+    const result = runCli(["install", "ponytail", "--path", target]);
+
+    assert.equal(result.status, 0, result.stderr);
+    const copied = await readFile(path.join(target, "ponytail", "SKILL.md"), "utf8");
+    assert.match(copied, /^---\r?\nname: ponytail/m);
+
+    const manifest = JSON.parse(
+      await readFile(path.join(target, ".agent-skills-manifest.json"), "utf8")
+    );
+    assert.match(manifest.skills.ponytail.contentHash, /^[0-9a-f]{64}$/);
+    assert.equal(manifest.package, "@thanhnguyxn/agent-skills");
+  });
+});
+
+test("update preserves local edits unless --force is supplied", async () => {
+  await withTempDirectory(async (directory) => {
+    const target = path.join(directory, "project-skills");
+    const install = runCli(["install", "ponytail", "--path", target]);
+    assert.equal(install.status, 0, install.stderr);
+
+    const skillFile = path.join(target, "ponytail", "SKILL.md");
+    const original = await readFile(skillFile, "utf8");
+    await writeFile(skillFile, original + "\n<!-- local edit -->\n", "utf8");
+
+    const safeUpdate = runCli(["update", "--path", target]);
+    assert.equal(safeUpdate.status, 0, safeUpdate.stderr);
+    assert.match(await readFile(skillFile, "utf8"), /local edit/);
+    assert.match(safeUpdate.stdout, /Skipped ponytail/);
+
+    const forcedUpdate = runCli(["update", "--path", target, "--force"]);
+    assert.equal(forcedUpdate.status, 0, forcedUpdate.stderr);
+    assert.doesNotMatch(await readFile(skillFile, "utf8"), /local edit/);
+  });
+});
+
+test("install includes catalog-declared skill dependencies", async () => {
+  await withTempDirectory(async (directory) => {
+    const target = path.join(directory, "project-skills");
+    const result = runCli(["install", "grill-with-docs", "--path", target]);
+
+    assert.equal(result.status, 0, result.stderr);
+    const manifest = JSON.parse(
+      await readFile(path.join(target, ".agent-skills-manifest.json"), "utf8")
+    );
+
+    assert.ok(manifest.skills["grill-with-docs"]);
+    assert.ok(manifest.skills.grilling);
+    assert.ok(manifest.skills["domain-modeling"]);
+    assert.match(result.stdout, /required skill dependencies/);
+  });
+});
+
+test("update restores a newly required dependency when it is missing from the manifest", async () => {
+  await withTempDirectory(async (directory) => {
+    const target = path.join(directory, "project-skills");
+    const install = runCli(["install", "grill-with-docs", "--path", target]);
+    assert.equal(install.status, 0, install.stderr);
+
+    const manifestPath = path.join(target, ".agent-skills-manifest.json");
+    const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+    delete manifest.skills.grilling;
+    await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+    await rm(path.join(target, "grilling"), { recursive: true, force: true });
+
+    const update = runCli(["update", "--path", target]);
+    assert.equal(update.status, 0, update.stderr);
+    assert.ok(await readFile(path.join(target, "grilling", "SKILL.md"), "utf8"));
+    const updatedManifest = JSON.parse(await readFile(manifestPath, "utf8"));
+    assert.ok(updatedManifest.skills.grilling);
+  });
+});
+
+test("install preserves an existing unmanaged skill directory by default", async () => {
+  await withTempDirectory(async (directory) => {
+    const target = path.join(directory, "project-skills");
+    const existing = path.join(target, "ponytail");
+    await mkdir(existing, { recursive: true });
+    await writeFile(path.join(existing, "local.txt"), "keep this file", "utf8");
+
+    const result = runCli(["install", "ponytail", "--path", target]);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(await readFile(path.join(existing, "local.txt"), "utf8"), "keep this file");
+    assert.match(result.stdout, /Skipped ponytail/);
+  });
+});
+
+test("unknown skill names fail with a useful error", () => {
+  const result = runCli(["install", "../outside"]);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Unknown skill/);
+});
