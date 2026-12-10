@@ -21,7 +21,8 @@ concurrency:
 jobs:
   publish:
     if: >-
-      (github.event_name == 'release' && github.event.release.published == true) ||
+      (github.event_name == 'release' && github.event.action == 'published' &&
+      github.event.release.draft == false && github.event.release.prerelease == false) ||
       (github.event_name == 'workflow_dispatch' && github.ref_type == 'tag' &&
        inputs.tag != '' && inputs.tag == github.ref_name)
     runs-on: ubuntu-latest

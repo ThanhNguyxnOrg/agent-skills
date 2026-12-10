@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { parseSkillDependencies } from "../bin/skill-dependencies.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CLI = path.join(ROOT, "bin", "agent-skills.mjs");
@@ -15,6 +16,56 @@ function runCli(args, cwd = ROOT) {
     encoding: "utf8"
   });
 }
+
+
+test("dependency parser accepts Ruby YAML.dump block lists without leaking into sibling fields or the next skill", () => {
+  const rubyYaml = [
+    "skills:",
+    "- id: parent-skill",
+    "  purpose: Parent skill",
+    "  skill_dependencies:",
+    "  - first-dependency",
+    "  - second-dependency",
+    "  dependencies:",
+    "  - references/shared.md",
+    "  notes: Sibling fields must terminate the skill_dependencies block",
+    "- id: next-skill",
+    "  purpose: Next skill",
+    "  skill_dependencies:\t[third-dependency]",
+    "- id: no-dependencies",
+    "  purpose: Plain skill"
+  ].join("\n");
+
+  const dependencies = parseSkillDependencies(rubyYaml, [
+    "parent-skill",
+    "next-skill",
+    "no-dependencies",
+    "first-dependency",
+    "second-dependency",
+    "third-dependency"
+  ].map((id) => ({ id })));
+
+  assert.deepEqual(dependencies.get("parent-skill"), ["first-dependency", "second-dependency"]);
+  assert.deepEqual(dependencies.get("next-skill"), ["third-dependency"]);
+  assert.deepEqual(dependencies.get("no-dependencies"), []);
+});
+
+test("dependency parser continues to accept two-space YAML indentation", () => {
+  const yaml = [
+    "skills:",
+    "  - id: parent-skill",
+    "    skill_dependencies:",
+    "    # Required implementation skill",
+    "      - first-dependency",
+    "      - second-dependency",
+    "    notes: Sibling field after block list",
+    "  - id: next-skill"
+  ].join("\n");
+
+  const dependencies = parseSkillDependencies(yaml, ["parent-skill", "next-skill", "first-dependency", "second-dependency"].map((id) => ({ id })));
+  assert.deepEqual(dependencies.get("parent-skill"), ["first-dependency", "second-dependency"]);
+  assert.deepEqual(dependencies.get("next-skill"), []);
+});
 
 async function withTempDirectory(callback) {
   const directory = await mkdtemp(path.join(os.tmpdir(), "agent-skills-cli-"));
@@ -31,7 +82,9 @@ test("list reports the installed skill catalog as JSON", async () => {
 
   const skills = JSON.parse(result.stdout);
   const registry = await readFile(path.join(ROOT, "registry", "skills.yml"), "utf8");
-  const registryIds = [...registry.matchAll(/^  - id: ([a-z0-9-]+)$/gm)].map((match) => match[1]);
+  const registryIds = [...registry.matchAll(/^(?:  )?- id: ["']?([a-z0-9-]+)["']?\s*$/gm)].map(
+    (match) => match[1]
+  );
 
   assert.equal(skills.length, registryIds.length);
   assert.deepEqual(skills.map((skill) => skill.id).sort(), registryIds.sort());
@@ -127,7 +180,7 @@ test("install preserves an existing unmanaged skill directory by default", async
   });
 });
 
-test("unknown skill names fail with a useful error", () => {
+test("unknown skill names fail with a useful error", async () => {
   const result = runCli(["install", "../outside"]);
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Unknown skill/);

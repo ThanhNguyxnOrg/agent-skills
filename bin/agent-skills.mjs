@@ -14,6 +14,7 @@ import {
 import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseSkillDependencies } from "./skill-dependencies.mjs";
 
 const PACKAGE_NAME = "@thanhnguyxn/agent-skills";
 const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -278,43 +279,7 @@ async function writeManifest(targetRoot, manifest) {
 
 async function loadSkillDependencies(catalog) {
   const registry = await readFile(path.join(PACKAGE_ROOT, "registry", "skills.yml"), "utf8");
-  const knownSkills = new Set(catalog.map((skill) => skill.id));
-  const dependencies = new Map();
-
-  for (const section of registry.split(/^  - id: /m).slice(1)) {
-    const id = section.split(/\r?\n/, 1)[0].trim();
-    if (!id || !knownSkills.has(id)) {
-      continue;
-    }
-
-    const declaration = section.match(/^    skill_dependencies:\s*(.*)$/m);
-    if (!declaration) {
-      dependencies.set(id, []);
-      continue;
-    }
-
-    const value = declaration[1].trim();
-    let dependencyIds;
-
-    if (value.startsWith("[") && value.endsWith("]")) {
-      dependencyIds = value.slice(1, -1).split(",").map((item) => item.trim()).filter(Boolean);
-    } else if (value === "") {
-      const tail = section.slice(declaration.index + declaration[0].length);
-      dependencyIds = [...tail.matchAll(/^      - ([a-z0-9-]+)\s*$/gm)].map((match) => match[1]);
-    } else {
-      throw new Error("Unsupported skill_dependencies format for " + id + ".");
-    }
-
-    for (const dependencyId of dependencyIds) {
-      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(dependencyId) || !knownSkills.has(dependencyId)) {
-        throw new Error("Unknown skill dependency " + dependencyId + " declared by " + id + ".");
-      }
-    }
-
-    dependencies.set(id, dependencyIds);
-  }
-
-  return dependencies;
+  return parseSkillDependencies(registry, catalog);
 }
 
 function resolveSkillDependencies(requestedIds, dependencyMap) {
