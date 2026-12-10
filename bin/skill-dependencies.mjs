@@ -18,12 +18,12 @@ export function parseSkillDependencies(registry, catalog) {
   const dependencies = new Map();
 
   for (const section of registry.split(/^(?:  )?- id: /m).slice(1)) {
-    const id = section.split(/\\r?\\n/, 1)[0].trim().replace(/^["']|["']$/g, "");
+    const id = section.split(/\r?\n/, 1)[0].trim().replace(/^["']|["']$/g, "");
     if (!id || !knownSkills.has(id)) {
       continue;
     }
 
-    const declaration = section.match(/^( +)skill_dependencies:\\s*(.*)$/m);
+    const declaration = section.match(/^( +)skill_dependencies:\s*(.*)$/m);
     if (!declaration) {
       dependencies.set(id, []);
       continue;
@@ -42,13 +42,13 @@ export function parseSkillDependencies(registry, catalog) {
     } else if (value === "") {
       const tailLines = section
         .slice(declaration.index + declaration[0].length)
-        .split(/\\r?\\n/)
+        .split(/\r?\n/)
         .slice(1);
       for (const line of tailLines) {
         if (!line.trim()) {
           continue;
         }
-        const itemMatch = line.match(/^( *)- (.+?)\\s*$/);
+        const itemMatch = line.match(/^( *)- (.+?)\s*$/);
         if (itemMatch && itemMatch[1].length >= keyIndent) {
           dependencyIds.push(itemMatch[2].trim().replace(/^["']|["']$/g, ""));
           continue;

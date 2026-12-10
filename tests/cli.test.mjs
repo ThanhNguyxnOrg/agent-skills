@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { parseSkillDependencies } from "../scripts/skill-dependencies.mjs";
+import { parseSkillDependencies } from "../bin/skill-dependencies.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CLI = path.join(ROOT, "bin", "agent-skills.mjs");
@@ -32,7 +32,7 @@ test("dependency parser accepts Ruby YAML.dump block lists without leaking into 
     "  - third-dependency",
     "- id: no-dependencies",
     "  purpose: Plain skill"
-  ].join("\\n");
+  ].join("\n");
 
   const dependencies = parseSkillDependencies(rubyYaml, [
     "parent-skill",
@@ -56,7 +56,7 @@ test("dependency parser continues to accept two-space YAML indentation", () => {
     "      - first-dependency",
     "      - second-dependency",
     "  - id: next-skill"
-  ].join("\\n");
+  ].join("\n");
 
   const dependencies = parseSkillDependencies(yaml, ["parent-skill", "next-skill", "first-dependency", "second-dependency"]);
   assert.deepEqual(dependencies.get("parent-skill"), ["first-dependency", "second-dependency"]);

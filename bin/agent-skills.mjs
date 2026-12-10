@@ -14,7 +14,7 @@ import {
 import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseSkillDependencies } from "../scripts/skill-dependencies.mjs";
+import { parseSkillDependencies } from "./skill-dependencies.mjs";
 
 const PACKAGE_NAME = "@thanhnguyxn/agent-skills";
 const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

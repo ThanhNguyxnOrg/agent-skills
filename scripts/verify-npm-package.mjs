@@ -54,6 +54,7 @@ try {
 
   for (const required of [
     "bin/agent-skills.mjs",
+    "bin/skill-dependencies.mjs",
     "registry/skills.yml",
     "registry/sources.yml",
     "registry/compatibility.yml",
