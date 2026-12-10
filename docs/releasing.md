@@ -2,6 +2,8 @@
 
 The Git repository and its registries are the source of truth. npm is the installation and distribution channel. Release versioning, changelog preparation, tags, and GitHub Releases are owned by the organization-level **ThanhNguyxnAgent Release Controller** in [ThanhNguyxnOrg/.github](https://github.com/ThanhNguyxnOrg/.github).
 
+For consumer setup across Claude Code, Codex, and OpenCode—including the separate Impeccable and Last30Days extensions—see the [complete installation guide](installation.md).
+
 ## Release ownership and sequence
 
 1. The weekly upstream sync reads only the selected paths in `registry/skills.yml` and `registry/sources.yml`. It copies complete selected skill folders, updates pinned upstream revisions and opens or updates a reviewable sync PR.
