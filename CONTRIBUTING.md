@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is curated. A contribution must improve a real capability, not merely increase the number of skills.
+This repository is curated. A contribution must improve a real capability, not merely increase the number of skills. Read the [catalog guide](docs/catalog-guide.md) for the current capabilities, activation boundaries, package structure, and workflow combinations before proposing an addition.
 
 ## Proposing a skill
 

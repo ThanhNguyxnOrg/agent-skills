@@ -2,9 +2,11 @@
 
 ## Mission
 
-Maintain a high-signal, cross-agent skill toolkit for a solo software developer building and shipping software products. Optimize for useful outcomes, not catalog size or process ceremony.
+Maintain a carefully curated collection of Agent Skills selected from independent authors and open-source projects. Keep each capability distinct, preserve provenance, document activation boundaries, and optimize for useful outcomes rather than catalog size or process ceremony.
 
 ## Routing rules
+
+- Read [docs/catalog-guide.md](docs/catalog-guide.md) for the catalog map, individual skill responsibilities, package structure, runtime caveats, and skill-versus-persona distinction. Use [docs/workflows.md](docs/workflows.md) for practical combinations; neither document makes every skill mandatory.
 
 - Everyday coding: use ponytail for minimal-change discipline and incremental-implementation for coherent slices. Do not activate every specialist by default.
 - Idea discovery: use idea-refine while the problem or direction is still vague.
@@ -30,7 +32,7 @@ Maintain a high-signal, cross-agent skill toolkit for a solo software developer 
 
 ## Before changing the catalog
 
-1. Read the README, contribution rules, registry schema, and relevant selection rationale.
+1. Read the README, [catalog guide](docs/catalog-guide.md), contribution rules, registry schema, and relevant selection rationale.
 2. Identify the capability the proposed change serves.
 3. Check the existing catalog for overlap and conflicting activation rules.
 4. Inspect the exact upstream source and its license.

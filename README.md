@@ -1,10 +1,12 @@
 # Agent Skills
 
-A curated, cross-agent skills toolkit for a solo software developer building and shipping software products.
+A curated collection of Agent Skills selected from independent authors and open-source projects, organized by capability and maintained with traceable provenance.
 
 The goal is not to collect as many skills as possible. This repository selects a small set of high-leverage workflows, keeps one clear owner per capability, and avoids making process overhead the default cost of writing code.
 
-> Status: 24 vendored skills plus one separately tracked agent persona. Agent runtime compatibility is not yet tested; see the registries for exact status.
+> Status: 24 vendored skills plus one separately tracked agent persona. Runtime compatibility is recorded separately from format expectations; see `registry/compatibility.yml`.
+
+Start with the [catalog guide](docs/catalog-guide.md) for the purpose and activation boundaries of every skill, the repository structure, and practical combinations. See [workflow recipes](docs/workflows.md) for task-oriented paths.
 
 ## Everyday engineering
 
