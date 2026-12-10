@@ -63,13 +63,12 @@ Do not remove or rename referenced paths without updating the registry and valid
 
 ## Optional extensions (installed separately)
 
-The optional tools below are curated recommendations, not part of the 24-skill npm package. They are **not** installed by `agent-skills install --all` and are not updated by `agent-skills update`. Use their upstream installers and lifecycle so their runtime-specific files, hooks, and dependencies are handled by the original projects.
+Two evaluated projects complement the curated core but deliberately remain outside the 24-skill npm package:
 
-- **Impeccable** is an optional UI-design extension for visual direction, critique, audit, and polish. Install from the project root with `npx impeccable install`; update an existing installation with `npx impeccable update`. Its installer detects supported coding tools and can configure a design hook. Review the hook permissions before enabling it. Keep `frontend-ui-engineering` for implementation architecture; Impeccable complements it.
-- **Last30Days** is an optional recent-community research engine, not a persona or a lightweight prompt. Install with `npx skills add mvanhorn/last30days-skill` (add `-g` for a user-level installation). It requires Node and Python 3.12+. Additional sources may require provider credentials; browser-cookie/session access is optional and must be explicitly approved. Start with cookie-free sources when those permissions are not needed.
+- **Impeccable** provides UI design direction, critique, auditing, polish, and supported host hooks. It complements `frontend-ui-engineering`; install and update it with `npx impeccable install` and `npx impeccable update`.
+- **Last30Days** is a standalone multi-source research engine for recent community discussion and trends. Install it with the upstream Agent Skills CLI (`npx skills add mvanhorn/last30days-skill`) or use its native Claude Code marketplace route. Its engine requires Python 3.12+.
 
-See the [optional-extension installation guide](optional-extensions.md) for setup boundaries and upstream documentation.
-
+Neither extension is included in `agent-skills install --all` or updated by `agent-skills update`. Each has its own installation, runtime requirements, permissions, and release cycle. See the [complete installation guide](installation.md) for Windows commands, Claude Code/Codex/OpenCode paths, first-run setup, and extension-specific updates, or the shorter [optional-extension reference](optional-extensions.md).
 ## The 24 selected skills
 
 The tables below describe the intended responsibility and activation boundary of each package. The authoritative, current metadata remains in `registry/skills.yml`; the complete operating procedure remains in each linked `SKILL.md`.
@@ -155,7 +154,7 @@ The default is not “run all core skills.” It is “use the smallest set that
 
 Copy the **complete selected skill directory**, including referenced files, into the skill discovery location supported by the target agent. Discovery paths and activation behavior differ by runtime; use that runtime's current documentation and inspect the installed version.
 
-The collection follows the Agent Skills `SKILL.md` convention. In `registry/compatibility.yml`, Claude Code, Codex, and OpenCode are currently marked **expected-compatible at the format level** and **not runtime-tested**. This distinction is intentional: a standard-looking package does not prove skill discovery, invocation, nested file access, or tool integration works in a particular installation.
+The collection follows the Agent Skills `SKILL.md` convention. In `registry/compatibility.yml`, Claude Code, Codex, and OpenCode are currently marked **expected-compatible at the format level** and **not runtime-tested**. This distinction is intentional: a standard-looking package does not prove skill discovery, invocation, nested file access, or tool integration works in a particular installation. Use the [installation guide](installation.md) for documented discovery paths and host-specific commands; use each runtime's current documentation to verify behavior in the installed version.
 
 Some capabilities also have explicit environment requirements:
 
@@ -192,6 +191,6 @@ npx --yes @thanhnguyxn/agent-skills@latest update
 
 The installer defaults to project-local **.agents/skills**. It can target another directory with **--path** or the user-level **~/.agents/skills** directory with **--global**. Its manifest tracks installed IDs and content hashes so local edits are preserved unless **--force** is explicit.
 
-The CLI installs **SKILL.md** packages only. The **test-engineer** persona remains a distinct agent definition under **agents/**; it is included for manual reference and is not copied into the skill discovery directory. See [the persona guide](agents.md).
+The npm CLI installs the **24 core SKILL.md** packages only. It does not install Impeccable, Last30Days, or the **test-engineer** persona. The latter remains a separate agent definition under **agents/**; see [the persona guide](agents.md) and [complete installation guide](installation.md) for the distribution boundaries.
 
 See [releasing.md](releasing.md) for the relationship between upstream sync PRs, main, immutable Git tags, npm versions, and GitHub Releases.
