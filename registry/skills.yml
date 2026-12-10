@@ -4,24 +4,20 @@ skills:
     path: skills/diagnosing-bugs
     category: debugging
     tier: core-specialist
-    purpose: Build a tight, red-capable feedback loop to reproduce, isolate, and fix difficult or intermittent defects.
+    purpose: Reproduce, isolate, and fix difficult or intermittent defects with a tight feedback loop.
     upstream: mattpocock/skills
-    upstream_path: skills/engineering/diagnosing-bugs/SKILL.md
     upstream_path: skills/engineering/diagnosing-bugs/SKILL.md
     upstream_revision: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
     author: Matt Pocock
     license: MIT
     activation: Hard, intermittent, or performance-regression bugs; not routine obvious fixes.
-    dependencies:
-      - scripts/hitl-loop.template.sh
-    notes: Human-in-the-loop fallback is shell-based; use only where a compatible shell is available.
+    dependencies: [scripts/hitl-loop.template.sh]
   - id: spec-driven-development
     path: skills/spec-driven-development
     category: product-engineering
     tier: on-demand
     purpose: Define outcomes, constraints, scope, and acceptance criteria before significant implementation.
     upstream: addyosmani/agent-skills
-    upstream_path: skills/spec-driven-development/SKILL.md
     upstream_path: skills/spec-driven-development/SKILL.md
     upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
     author: Addy Osmani
@@ -34,27 +30,23 @@ skills:
     purpose: Break approved scope into small, verifiable tasks with explicit dependencies and completion criteria.
     upstream: addyosmani/agent-skills
     upstream_path: skills/planning-and-task-breakdown/SKILL.md
-    upstream_path: skills/planning-and-task-breakdown/SKILL.md
     upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
     author: Addy Osmani
     license: MIT
     activation: After scope/spec is agreed and work is too large for one coherent implementation slice.
-    dependencies:
-      - references/shared/definition-of-done.md
+    dependencies: [references/shared/definition-of-done.md]
   - id: incremental-implementation
     path: skills/incremental-implementation
     category: implementation
     tier: core
-    purpose: Implement in small, coherent, verifiable slices instead of broad speculative changes.
+    purpose: Implement in small, coherent, verifiable slices.
     upstream: addyosmani/agent-skills
-    upstream_path: skills/incremental-implementation/SKILL.md
     upstream_path: skills/incremental-implementation/SKILL.md
     upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
     author: Addy Osmani
     license: MIT
     activation: Normal feature work and multi-step changes; scale slice size to risk.
-    dependencies:
-      - references/shared/definition-of-done.md
+    dependencies: [references/shared/definition-of-done.md]
   - id: test-driven-development
     path: skills/test-driven-development
     category: testing
@@ -62,20 +54,18 @@ skills:
     purpose: Use a red-green-refactor loop for behavior changes and meaningful bug fixes.
     upstream: addyosmani/agent-skills
     upstream_path: skills/test-driven-development/SKILL.md
-    upstream_path: skills/test-driven-development/SKILL.md
     upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
     author: Addy Osmani
     license: MIT
     activation: Behavior or logic changes; skip docs-only and static configuration changes without behavior.
-    dependencies:
-      - references/shared/testing-patterns.md
+    dependencies: [references/shared/testing-patterns.md]
+    notes: Apply the local proportional-testing policy; do not optimize for test count or coverage percentage.
   - id: code-review-and-quality
     path: skills/code-review-and-quality
     category: review
     tier: core
     purpose: Review correctness, readability, architecture, security, and performance before merge.
     upstream: addyosmani/agent-skills
-    upstream_path: skills/code-review-and-quality/SKILL.md
     upstream_path: skills/code-review-and-quality/SKILL.md
     upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
     author: Addy Osmani
@@ -92,7 +82,6 @@ skills:
     purpose: Require fresh command output and requirement checks before claiming work is complete.
     upstream: obra/superpowers
     upstream_path: skills/verification-before-completion/SKILL.md
-    upstream_path: skills/verification-before-completion/SKILL.md
     upstream_revision: 22f0b463e7a5e579904dd6211a520321035526f7
     author: Jesse Vincent
     license: MIT
@@ -104,7 +93,6 @@ skills:
     purpose: Prepare a release with readiness checks, rollout, monitoring, and rollback considerations.
     upstream: addyosmani/agent-skills
     upstream_path: skills/shipping-and-launch/SKILL.md
-    upstream_path: skills/shipping-and-launch/SKILL.md
     upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
     author: Addy Osmani
     license: MIT
@@ -114,3 +102,186 @@ skills:
       - references/shared/definition-of-done.md
       - references/shared/performance-checklist.md
       - references/shared/security-checklist.md
+  - id: idea-refine
+    path: skills/idea-refine
+    category: product-discovery
+    tier: on-demand
+    purpose: Refine a vague idea through divergent exploration, assumption testing, and convergence.
+    upstream: addyosmani/agent-skills
+    upstream_path: skills/idea-refine/SKILL.md
+    upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+    author: Addy Osmani
+    license: MIT
+    activation: Early product ideation or when a chosen direction needs stress-testing.
+  - id: browser-testing-with-devtools
+    path: skills/browser-testing-with-devtools
+    category: testing
+    tier: project-specialist
+    purpose: Verify browser behavior using live DOM, console, network, screenshots, and performance data.
+    upstream: addyosmani/agent-skills
+    upstream_path: skills/browser-testing-with-devtools/SKILL.md
+    upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+    author: Addy Osmani
+    license: MIT
+    activation: Browser UI changes, browser bugs, or runtime verification; requires Chrome DevTools MCP.
+  - id: security-and-hardening
+    path: skills/security-and-hardening
+    category: security
+    tier: risk-specialist
+    purpose: Threat-model and harden untrusted input, authentication, authorization, storage, integrations, and dependencies.
+    upstream: addyosmani/agent-skills
+    upstream_path: skills/security-and-hardening/SKILL.md
+    upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+    author: Addy Osmani
+    license: MIT
+    activation: Auth, user input, sessions, files, webhooks, external services, PII, or security review.
+  - id: performance-optimization
+    path: skills/performance-optimization
+    category: performance
+    tier: risk-specialist
+    purpose: Measure, identify, fix, and re-measure real performance bottlenecks.
+    upstream: addyosmani/agent-skills
+    upstream_path: skills/performance-optimization/SKILL.md
+    upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+    author: Addy Osmani
+    license: MIT
+    activation: Measured regression, explicit performance budget, slow path, or reported latency.
+  - id: accessibility-engineering
+    path: skills/accessibility-engineering
+    category: accessibility
+    tier: project-specialist
+    purpose: Audit existing user interfaces against WCAG 2.2 AA and remediate verified violations.
+    upstream: addyosmani/agent-skills
+    upstream_path: skills/accessibility-engineering/SKILL.md
+    upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+    author: Addy Osmani
+    license: MIT
+    activation: User-facing UI audits or a11y remediation; use frontend-ui-engineering for component construction.
+    skill_dependencies: [frontend-ui-engineering]
+  - id: frontend-ui-engineering
+    path: skills/frontend-ui-engineering
+    category: ui-engineering
+    tier: project-specialist
+    purpose: Build responsive, accessible, production-quality interfaces following the project's design system.
+    upstream: addyosmani/agent-skills
+    upstream_path: skills/frontend-ui-engineering/SKILL.md
+    upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+    author: Addy Osmani
+    license: MIT
+    activation: User-facing UI implementation; framework-neutral guidance with React examples, not a framework-specific core skill.
+  - id: grill-with-docs
+    path: skills/grill-with-docs
+    category: requirements-discovery
+    tier: on-demand
+    purpose: Interview the user to sharpen plans and designs while recording decisions and domain language.
+    upstream: mattpocock/skills
+    upstream_path: skills/engineering/grill-with-docs/SKILL.md
+    upstream_revision: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
+    author: Matt Pocock
+    license: MIT
+    activation: Explicit grilling or substantial ambiguous design work; explicit invocation because upstream disables model invocation.
+    skill_dependencies: [grilling, domain-modeling]
+  - id: grilling
+    path: skills/grilling
+    category: requirements-discovery
+    tier: on-demand
+    purpose: Ask focused, adversarial questions to expose assumptions and resolve ambiguity before implementation.
+    upstream: mattpocock/skills
+    upstream_path: skills/productivity/grilling/SKILL.md
+    upstream_revision: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
+    author: Matt Pocock
+    license: MIT
+    activation: Ambiguous requirements or user-requested grilling; stop once decisions are clear.
+  - id: domain-modeling
+    path: skills/domain-modeling
+    category: domain-design
+    tier: on-demand
+    purpose: Sharpen domain terms, bounded contexts, glossaries, and architectural decisions.
+    upstream: mattpocock/skills
+    upstream_path: skills/engineering/domain-modeling/SKILL.md
+    upstream_revision: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
+    author: Matt Pocock
+    license: MIT
+    activation: Domain terminology or model changes, glossary work, or ADR decisions.
+    project_links:
+      - ./src/ordering/GLOSSARY.md
+      - ./src/billing/GLOSSARY.md
+      - ./src/fulfillment/GLOSSARY.md
+    notes: These are example paths created in the consuming project, not bundled files.
+  - id: architect
+    path: skills/architect
+    category: architecture
+    tier: on-demand
+    purpose: Sketch alternative types, signatures, and module boundaries before non-trivial implementation.
+    upstream: backnotprop/pstack
+    upstream_path: skills/architect/SKILL.md
+    upstream_revision: e50509e965eba58aa59e04d09b065a942b79226d
+    author: Lauren Tan (Poteto); mirror maintained by backnotprop
+    license: MIT
+    activation: Non-trivial or contested design where code-first decisions could create expensive coupling.
+  - id: ponytail
+    path: skills/ponytail
+    category: implementation-discipline
+    tier: core
+    purpose: Prefer the smallest complete change and avoid unnecessary abstraction, dependencies, and boilerplate.
+    upstream: DietrichGebert/ponytail
+    upstream_path: skills/ponytail/SKILL.md
+    upstream_revision: ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10
+    author: Dietrich Gebert
+    license: MIT
+    activation: Coding, fixing, refactoring, dependency choice, or review; session-wide until explicitly disabled.
+  - id: ponytail-audit
+    path: skills/ponytail-audit
+    category: audit
+    tier: on-demand
+    purpose: Produce a ranked, read-only repository audit covering correctness, security, load, tests, performance, and bloat.
+    upstream: DietrichGebert/ponytail
+    upstream_path: skills/ponytail-audit/SKILL.md
+    upstream_revision: ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10
+    author: Dietrich Gebert
+    license: MIT
+    activation: Explicit whole-repository or scoped audit request; report only, no changes.
+  - id: customer-research
+    path: skills/customer-research
+    category: product-research
+    tier: product-specialist
+    purpose: Synthesize customer interviews, reviews, and community signal without overstating conclusions.
+    upstream: coreyhaines31/marketingskills
+    upstream_path: skills/customer-research/SKILL.md
+    upstream_revision: 911ac974ec2f6891e99622f6fa4b5233fde86878
+    author: Corey Haines
+    license: MIT
+    activation: Customer discovery, voice-of-customer analysis, interviews, surveys, or review mining.
+  - id: copywriting
+    path: skills/copywriting
+    category: product-marketing
+    tier: product-specialist
+    purpose: Write evidence-backed product and landing-page copy with a diagnosis-first editing approach.
+    upstream: coreyhaines31/marketingskills
+    upstream_path: skills/copywriting/SKILL.md
+    upstream_revision: 911ac974ec2f6891e99622f6fa4b5233fde86878
+    author: Corey Haines
+    license: MIT
+    activation: Homepage, landing, pricing, feature-page messaging, or headline and positioning work.
+  - id: seo-audit
+    path: skills/seo-audit
+    category: growth
+    tier: product-specialist
+    purpose: Diagnose technical, on-page, local, and indexing problems and prioritize evidence-based SEO fixes.
+    upstream: coreyhaines31/marketingskills
+    upstream_path: skills/seo-audit/SKILL.md
+    upstream_revision: 911ac974ec2f6891e99622f6fa4b5233fde86878
+    author: Corey Haines
+    license: MIT
+    activation: SEO audits, organic traffic drops, indexing issues, metadata, canonicals, or redirects.
+  - id: cro
+    path: skills/cro
+    category: growth
+    tier: product-specialist
+    purpose: Diagnose conversion friction and propose measurable page or form improvements.
+    upstream: coreyhaines31/marketingskills
+    upstream_path: skills/cro/SKILL.md
+    upstream_revision: 911ac974ec2f6891e99622f6fa4b5233fde86878
+    author: Corey Haines
+    license: MIT
+    activation: Landing, pricing, signup, or lead-form conversion problems; experiment execution uses the project's own testing stack.

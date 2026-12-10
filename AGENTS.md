@@ -2,7 +2,31 @@
 
 ## Mission
 
-Maintain a small, high-signal, cross-agent skill toolkit for solo software development. Optimize for useful engineering outcomes, not catalog size or process ceremony.
+Maintain a high-signal, cross-agent skill toolkit for a solo software developer building and shipping software products. Optimize for useful outcomes, not catalog size or process ceremony.
+
+## Routing rules
+
+- Everyday coding: use ponytail for minimal-change discipline and incremental-implementation for coherent slices. Do not activate every specialist by default.
+- Idea discovery: use idea-refine while the problem or direction is still vague.
+- Requirements discovery: use grill-with-docs / grilling for substantial ambiguity; use domain-modeling when terms, entities, or boundaries are changing.
+- Planning: use spec-driven-development and planning-and-task-breakdown only when scope warrants them.
+- Architecture: use architect before non-trivial changes that could lock in expensive coupling.
+- Testing: invoke the test-engineer persona to decide what to test and prioritize gaps; use Addy's test-driven-development for the red-green-refactor implementation loop.
+- Browser runtime: use browser-testing-with-devtools only for browser-rendered behavior and only when Chrome DevTools MCP is available.
+- Quality specialists: invoke security, performance, accessibility, and ponytail-audit only when the change's risk or user request warrants them.
+- Product/growth: use customer-research, copywriting, SEO, and CRO only for product discovery or marketing tasks.
+- Release: use shipping-and-launch for deployment or public launch readiness.
+- Completion: use verification-before-completion before claiming a meaningful task is complete.
+
+## Test proportionality
+
+- Design tests around changed behavior, risk, and system boundaries, not a target test count or coverage percentage.
+- Prefer the lowest level that proves the behavior: unit for pure logic, integration at boundaries, E2E for critical user journeys.
+- For a small isolated change, add only the smallest meaningful regression or behavior test; do not generate boilerplate or duplicate assertions.
+- Cover negative, empty, boundary, and error cases when they are plausible failure modes, not as a mechanical checklist for every function.
+- Test concurrency only when shared state, parallel requests, ordering, or race conditions are relevant.
+- Test browser runtime when the change affects rendered behavior; a passing unit suite is not a substitute for that check.
+- Coverage is a diagnostic signal. It is not proof of correctness and must not be optimized independently of test value.
 
 ## Before changing the catalog
 
@@ -24,6 +48,7 @@ Maintain a small, high-signal, cross-agent skill toolkit for solo software devel
 - Do not add duplicate skills without documenting a material advantage.
 - Do not copy upstream content until redistribution and adaptation rights are understood.
 - When importing a skill, include every referenced local file needed for its operation; never leave broken relative paths.
+- Keep agent personas outside the skill registry; they are not SKILL.md entries.
 
 ## Provenance
 

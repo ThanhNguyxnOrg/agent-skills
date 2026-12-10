@@ -1,39 +1,58 @@
 # Selection rationale
 
-This document records why individual skills are included, deferred, or rejected. No source repository is adopted wholesale.
+This document records why individual skills are included, deferred, or rejected. No source repository is adopted wholesale. The current catalog contains 24 vendored skills and one separately tracked agent persona.
 
-## Curated engineering core
+## Capability owners
 
-| Capability | Selected skill | Source | Why this one |
-|---|---|---|---|
-| Difficult debugging | [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) | Matt Pocock | Forces a tight, red-capable feedback loop, minimal reproduction, falsifiable hypotheses, and regression verification. Reserved for hard bugs so it does not slow routine fixes. |
-| Requirements/specification | [spec-driven-development](../skills/spec-driven-development/SKILL.md) | Addy Osmani | Explicitly excludes tiny, self-contained changes and provides a gated path from scope to acceptance criteria. |
-| Task breakdown | [planning-and-task-breakdown](../skills/planning-and-task-breakdown/SKILL.md) | Addy Osmani | Produces independently verifiable tasks with dependencies; activates after scope is agreed rather than turning every idea into tickets. |
-| Implementation | [incremental-implementation](../skills/incremental-implementation/SKILL.md) | Addy Osmani | Keeps implementation in small slices with definition-of-done guidance; complements project conventions. |
-| Test execution method | [test-driven-development](../skills/test-driven-development/SKILL.md) | Addy Osmani | Clear red-green-refactor method with explicit non-activation for docs/config-only changes. Selected as the single default TDD skill to avoid competing loops. |
-| Code review | [code-review-and-quality](../skills/code-review-and-quality/SKILL.md) | Addy Osmani | Covers correctness, readability, architecture, security, and performance without requiring a specific issue tracker or mandatory sub-agent orchestration. |
-| Completion gate | [verification-before-completion](../skills/verification-before-completion/SKILL.md) | Superpowers | Strong evidence-before-claims rule; complements TDD because it verifies the finished task, not just the test-writing method. |
-| Release | [shipping-and-launch](../skills/shipping-and-launch/SKILL.md) | Addy Osmani | Useful end-of-lifecycle specialist, kept on-demand rather than in the everyday coding path. |
+| Capability | Selected owner | Why it earns a place |
+|---|---|---|
+| Minimal-change implementation | Ponytail ponytail | A concise default discipline against unnecessary code, dependencies, and abstractions. |
+| Difficult debugging | Matt Pocock diagnosing-bugs | Tight reproduction, isolation, falsifiable hypotheses, and regression verification; reserved for hard bugs. |
+| Requirements discovery | Matt grilling + grill-with-docs | Focused questioning plus documentation; dependencies are imported together rather than leaving a wrapper that calls missing skills. |
+| Domain language | Matt domain-modeling | Explicit glossary, bounded-context, and ADR discipline when the model actually changes. |
+| Idea shaping | Addy idea-refine | Divergent exploration followed by assumption testing and convergence before committing to a spec. |
+| Architecture | PStack architect | A narrow protocol for sketching alternatives and assigning one owner to each piece of state; no orchestration pack imported. |
+| Specification and planning | Addy spec-driven-development + planning-and-task-breakdown | One owner for spec and task breakdown; do not duplicate Matt's tracker-oriented to-spec / to-tickets. |
+| Implementation | Addy incremental-implementation | Small, coherent, verifiable slices that fit normal feature work. |
+| Test strategy | Addy test-engineer persona | Separately defines test scope, risk, and coverage gaps. It is an agent persona, not a skill. |
+| TDD | Addy test-driven-development | Single primary RED → GREEN → REFACTOR owner. Matt TDD and Superpowers TDD are not installed in parallel. |
+| Browser runtime | Addy browser-testing-with-devtools | Tests actual DOM, console, network, and runtime behavior; requires Chrome DevTools MCP. |
+| Code review | Addy code-review-and-quality | Portable quality review without tracker-specific or mandatory subagent assumptions. |
+| Final verification | Superpowers verification-before-completion | Evidence-before-claims gate complements TDD by checking the completed result. |
+| Security, performance, accessibility | Addy specialists | Dedicated only when risk or scope warrants them; not mandatory for every task. |
+| UI implementation | Addy frontend-ui-engineering | Broad UI engineering guidance; framework-neutral in scope, with React examples. It is project-specialist, not global core. |
+| Repo-wide audit | Ponytail ponytail-audit | Read-only ranked audit; separate from ordinary code review and does not modify the repository. |
+| Product and growth | Corey customer-research, copywriting, seo-audit, cro | A coherent optional product-growth layer with its references and eval fixtures, not part of daily engineering. |
+| Release | Addy shipping-and-launch | On-demand release readiness, rollout, monitoring, and rollback guidance. |
+
+## Test-engineering decision
+
+- test-engineer is sourced from Addy's agents/test-engineer.md and stored under agents/, not under skills/. It can be invoked independently; a /ship flow may delegate to it where the agent runtime supports persona routing.
+- test-driven-development remains the only installed TDD skill. The persona decides what to test; TDD defines how to write tests and implementation.
+- Local policy requires proportional testing: choose the lowest useful test level, prioritize meaningful failure modes, and avoid test-count or coverage-percentage goals.
+- A passing test suite is not proof that the product behaves correctly at runtime. Browser changes need browser verification; backend-only changes do not need browser tooling.
 
 ## Why not stack overlapping alternatives
 
-- Matt Pocock TDD / Addy TDD / Superpowers TDD: choose one primary TDD loop. Addy's version has explicit scope boundaries and avoids making TDD mandatory for non-behavioral changes.
-- Matt code-review vs Addy code-review-and-quality: Matt's flow leans on fresh parallel subagents and configured tracker context. Addy's is the more portable default across agent environments.
-- Matt to-spec / to-tickets vs Addy spec/planning: Matt's versions assume a configured issue tracker and setup/label vocabulary. The selected pair is more portable and can produce local artifacts without binding the toolkit to GitHub Projects or Linear.
-- Superpowers full workflow: do not install the whole opinionated workflow as the default. Retain its verification gate, where the distinct value is clear.
-- Impeccable: evaluated as the leading UI-specific candidate, but not vendored in this batch. Its current skill invokes a launcher binary and a broad reference/playbook tree; copying only SKILL.md would create a broken or misleading install. Keep it as an external optional install until platform-specific setup is validated.
-- PStack / Ponytail: valuable principles, but do not add multiple overlapping protocol skills. Minimal-change and subtract-before-add principles belong in repository-level guidance; orchestration-heavy patterns remain opt-in experiments.
-- Corey Haines marketingskills: copywriting, customer research, SEO, and CRO remain the next optional product-growth extension. They are not part of the daily engineering core and require a separate reference/dependency audit.
+- Matt TDD, Addy TDD, and Superpowers TDD: one TDD owner is enough. The selected Addy skill has explicit non-activation boundaries; proportionality guardrails address the risk of excessive unit tests and boilerplate.
+- Matt to-spec / to-tickets: not selected because Addy owns portable specification and task breakdown without requiring tracker setup.
+- Matt's code-review flow: not selected as a second review owner; Addy's quality review is more portable.
+- Superpowers full workflow pack: not installed wholesale. Retain only the distinct evidence-based verification gate.
+- PStack orchestration and agent-budget protocols: not part of the portable default; only architect is selected.
+- Ponytail additional protocols: only ponytail and the distinct read-only ponytail-audit are selected; no redundant review/TDD owner.
+- Impeccable: remains an external optional UI-design extension. Its launcher binary and broad reference/playbook tree require agent-specific setup validation before vendoring; copying only its SKILL.md would be incomplete.
+- Framework-specific React skills: excluded from the global catalog. Project-specific framework extensions belong in a project layer.
 
 ## Community and evidence caveats
 
 - Maintainer-authored instructions are primary evidence for what a skill does, not proof that it improves every task.
 - Community anecdotes vary by model, repository, and task size. Use them to identify risks (over-planning, token cost, excessive tests), not as universal benchmarks.
+- The catalog has not been benchmarked across all candidates on the same codebase. Selection is a reasoned curation, not a claim that one skill universally outperforms alternatives.
 - Process overhead is part of the selection decision. If a skill causes unnecessary questions, planning, or test ceremony on a small task, do not invoke it.
-- All imported skills in this batch are copied verbatim from pinned upstream revisions. Supporting reference/script files are included where the skill requires them. MIT notices are preserved in licenses/THIRD-PARTY-MIT.txt.
+- Imported skill directories are copied from pinned upstream revisions with their required references, scripts, and eval fixtures. Per-source license notices are preserved.
 
 ## Decision log
 
 | Date | Decision | Rationale |
 |---|---|---|
-| 2026-12-10 | Import first engineering batch of eight skills | Establish one clear owner per capability, keep planning/release on-demand, and avoid tracker-locked workflows |
+| 2026-12-10 | Expand the catalog to 24 skills and one persona | Cover product discovery through release while keeping a short everyday path and one owner per overlapping capability. |

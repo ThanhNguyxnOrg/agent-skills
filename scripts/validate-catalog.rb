@@ -20,14 +20,53 @@ rescue StandardError => e
   {}
 end
 
+def check_duplicate_yaml_keys(path)
+  full_path = File.join(ROOT, path)
+  return unless File.file?(full_path)
+
+  stream = Psych.parse_file(full_path)
+  visit = lambda do |node|
+    case node
+    when Psych::Nodes::Stream
+      node.children.each { |child| visit.call(child) }
+    when Psych::Nodes::Document
+      visit.call(node.root)
+    when Psych::Nodes::Mapping
+      seen = {}
+      node.children.each_slice(2) do |key, value|
+        if key.is_a?(Psych::Nodes::Scalar)
+          if seen.key?(key.value)
+            fail_with("#{path}: duplicate YAML key #{key.value.inspect} at line #{key.start_line + 1}")
+          else
+            seen[key.value] = true
+          end
+        end
+        visit.call(value)
+      end
+    when Psych::Nodes::Sequence
+      node.children.each { |child| visit.call(child) }
+    end
+  end
+  visit.call(stream)
+rescue StandardError => e
+  fail_with("#{path}: YAML syntax check failed: #{e.message}")
+end
+
+%w[registry/skills.yml registry/sources.yml registry/compatibility.yml registry/personas.yml].each do |path|
+  check_duplicate_yaml_keys(path)
+end
+
 skills_doc = read_yaml("registry/skills.yml")
 sources_doc = read_yaml("registry/sources.yml")
 compat_doc = read_yaml("registry/compatibility.yml")
+personas_doc = read_yaml("registry/personas.yml")
 
 skills = skills_doc.fetch("skills", [])
 sources = sources_doc.fetch("sources", [])
+personas = personas_doc.fetch("personas", [])
 fail_with("registry/skills.yml: skills must be an array") unless skills.is_a?(Array)
 fail_with("registry/sources.yml: sources must be an array") unless sources.is_a?(Array)
+fail_with("registry/personas.yml: personas must be an array") unless personas.is_a?(Array)
 
 source_repos = sources.filter_map do |source|
   begin
@@ -37,7 +76,6 @@ source_repos = sources.filter_map do |source|
     nil
   end
 end
-
 
 sources.each do |source|
   next unless source["status"] == "selected"
@@ -49,12 +87,19 @@ sources.each do |source|
   if !File.file?(license_path)
     fail_with("#{source_id}: missing preserved upstream license at licenses/upstream/#{source_id}/LICENSE")
   elsif Digest::SHA256.file(license_path).hexdigest != license_sha
-    fail_with("#{source_id}: preserved upstream license does not match registry/ license_sha256")
+    fail_with("#{source_id}: preserved upstream license does not match registry license_sha256")
   end
 end
 
 ids = skills.map { |skill| skill["id"] }
 fail_with("registry/skills.yml: duplicate skill ids") unless ids.uniq.length == ids.length
+
+def declared_skill_dependency_target?(resolved, skill, skills)
+  Array(skill["skill_dependencies"]).any? do |dependency_id|
+    target = skills.find { |candidate| candidate["id"] == dependency_id }
+    target && File.expand_path(File.join(ROOT, target["path"], "SKILL.md")) == resolved
+  end
+end
 
 skills.each do |skill|
   id = skill["id"]
@@ -87,14 +132,26 @@ skills.each do |skill|
     fail_with("#{id}: missing dependency #{dependency}") unless full.start_with?(skill_dir + File::SEPARATOR) && File.file?(full)
   end
 
+  Array(skill["skill_dependencies"]).each do |dependency_id|
+    fail_with("#{id}: unknown skill dependency #{dependency_id}") unless ids.include?(dependency_id)
+  end
+
+  Array(skill["project_links"]).each do |project_link|
+    safe_project_link = project_link.is_a?(String) && project_link.start_with?("./src/") && !project_link.split("/").include?("..")
+    fail_with("#{id}: unsafe project example link #{project_link.inspect}") unless safe_project_link
+  end
+
   Dir.glob(File.join(skill_dir, "**", "*.md")).each do |markdown|
     File.read(markdown).scan(/\]\(([^)]+)\)/).flatten.each do |href|
       next if href.match?(/\A(?:https?:|mailto:|#)/)
       target = href.split("#", 2).first
       next if target.nil? || target.empty?
       resolved = File.expand_path(target, File.dirname(markdown))
-      unless resolved.start_with?(skill_dir + File::SEPARATOR) && File.file?(resolved)
-        fail_with("#{id}: broken local link #{href} in #{Pathname.new(markdown).relative_path_from(Pathname.new(skill_dir))}")
+      valid_internal = resolved.start_with?(skill_dir + File::SEPARATOR)
+      valid_declared_skill = declared_skill_dependency_target?(resolved, skill, skills)
+      valid_project_link = Array(skill["project_links"]).include?(href)
+      unless valid_project_link || (File.file?(resolved) && (valid_internal || valid_declared_skill))
+        fail_with("#{id}: broken or undeclared local link #{href} in #{Pathname.new(markdown).relative_path_from(Pathname.new(skill_dir))}")
       end
     end
   end
@@ -117,11 +174,28 @@ skills.each do |skill|
   fail_with("#{id}: upstream_revision must be a 40-character commit SHA") unless revision.match?(/\A[0-9a-f]{40}\z/)
 end
 
+persona_ids = personas.map { |persona| persona["id"] }
+fail_with("registry/personas.yml: duplicate persona ids") unless persona_ids.uniq.length == persona_ids.length
+personas.each do |persona|
+  id = persona["id"]
+  path = persona["path"]
+  fail_with("persona entry missing string id/path: #{persona.inspect}") unless id.is_a?(String) && path.is_a?(String)
+  next unless id.is_a?(String) && path.is_a?(String)
+
+  full_path = File.expand_path(path, ROOT)
+  unless full_path.start_with?(ROOT + File::SEPARATOR) && File.file?(full_path)
+    fail_with("#{id}: missing or unsafe persona path #{path}")
+  end
+  fail_with("#{id}: persona upstream #{persona["upstream"].inspect} not in source registry") unless source_repos.include?(persona["upstream"])
+  revision = persona["upstream_revision"].to_s
+  fail_with("#{id}: persona upstream_revision must be a 40-character commit SHA") unless revision.match?(/\A[0-9a-f]{40}\z/)
+end
+
 fail_with("licenses/THIRD-PARTY-MIT.txt is missing") unless File.file?(File.join(ROOT, "licenses/THIRD-PARTY-MIT.txt"))
 fail_with("registry/compatibility.yml must define agents") unless compat_doc["agents"].is_a?(Array)
 
 if ERRORS.empty?
-  puts "Catalog validation passed: #{skills.length} skills, #{sources.length} sources."
+  puts "Catalog validation passed: #{skills.length} skills, #{personas.length} personas, #{sources.length} sources."
   exit 0
 end
 
