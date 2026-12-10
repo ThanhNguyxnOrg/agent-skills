@@ -6,21 +6,29 @@ The goal is not to collect as many skills as possible. This repository selects a
 
 > Status: 24 vendored skills plus one separately tracked agent persona. Runtime compatibility is recorded separately from format expectations; see `registry/compatibility.yml`.
 
-Start with the [catalog guide](docs/catalog-guide.md) for the purpose and activation boundaries of every skill, the repository structure, and practical combinations. See [workflow recipes](docs/workflows.md) for task-oriented paths. Optional tools that are intentionally outside the core package have their own [installation guide](docs/optional-extensions.md).
+Start with the [installation guide](docs/installation.md) for a complete setup of the core catalog, Impeccable, and Last30Days across Claude Code, Codex, and OpenCode. The [catalog guide](docs/catalog-guide.md) explains every selected skill, its activation boundary, and how the collection is organized. See [workflow recipes](docs/workflows.md) for task-oriented combinations.
 
-## Install with npm / npx
+## Install the core skills
 
-The versioned npm package ships the curated skill directories and a small installer CLI. After the first release is published:
+The public npm package `@thanhnguyxn/agent-skills` distributes the 24 curated skills and their required supporting files.
 
-~~~sh
+```powershell
+# List the catalog
 npx --yes @thanhnguyxn/agent-skills@latest list
+
+# Install selected skills
 npx --yes @thanhnguyxn/agent-skills@latest install ponytail test-driven-development
+
+# Install the complete 24-skill catalog
 npx --yes @thanhnguyxn/agent-skills@latest install --all
+
+# Update skills already managed by this installer
 npx --yes @thanhnguyxn/agent-skills@latest update
-~~~
+```
 
-The default destination is **.agents/skills**. Use **--global** for **~/.agents/skills**, or **--path <directory>** for a runtime-specific discovery directory. The installer also resolves declared skill-to-skill dependencies, records managed content hashes, and protects local edits by default. See [release and installation details](docs/releasing.md).
+The default project destination is `.agents/skills` (Codex and OpenCode can discover it). Use `--path .claude/skills` for Claude Code, `--path .opencode/skills` for OpenCode's native directory, or `--global` for the user-level `~/.agents/skills` directory. The CLI resolves skill dependencies, tracks managed content hashes, and protects local edits unless `--force` is supplied.
 
+**Impeccable and Last30Days are separate optional extensions.** They are not included in `install --all` and have independent installers and update commands. The [complete installation guide](docs/installation.md) covers both, including the setup wizard, Python requirement, runtime-specific paths, and Windows examples.
 ## Everyday engineering
 
 | Skill | Purpose | When to activate |
@@ -98,8 +106,10 @@ The test-engineer persona is stored separately in agents/test-engineer.md, not i
 - Ponytail: minimal-change coding discipline plus a separate read-only repository audit.
 - Superpowers: selected only the evidence-based completion gate, not the full opinionated workflow pack.
 - Corey Haines: customer research, copywriting, SEO, and CRO are product/growth specialists, not part of the everyday coding path.
-- Impeccable: an optional external UI-design extension; install it from upstream with the instructions in [optional extensions](docs/optional-extensions.md). Keep it alongside, not instead of, `frontend-ui-engineering`.
-- [Last30Days](https://github.com/mvanhorn/last30days-skill): an optional standalone research engine, not a core coding skill. Install it separately when recent community research is needed; it requires Python 3.12+ and has optional provider/browser-session setup.
+- Impeccable: a separate UI-design, critique, and quality extension. It complements `frontend-ui-engineering` and is installed and updated through its own upstream CLI.
+- [Last30Days](https://github.com/mvanhorn/last30days-skill): a separate recent-community research engine, not a core coding skill. It uses its own Agent Skills installation and requires Python 3.12+; additional sources may require optional credentials or explicit browser-session consent.
+
+See the [installation guide](docs/installation.md) for the complete setup of both extensions.
 
 See docs/selection-rationale.md for trade-offs and rejected alternatives.
 
@@ -109,7 +119,7 @@ Each vendored skill is a self-contained directory with a SKILL.md and its requir
 
 Do not install every skill globally by default. Start with the everyday engineering skills; activate planning, architecture, testing, quality, and product specialists only when needed. The test-engineer persona is installed through the agent's persona/subagent mechanism, not the skill discovery directory.
 
-The content follows the Agent Skills SKILL.md convention and is intended to be agent-agnostic. Expected format compatibility is not the same as a runtime test. Current compatibility observations are recorded in registry/compatibility.yml. Claude Code, Codex, and OpenCode are marked expected-compatible at the format level but not runtime-tested. Persona routing and Chrome DevTools MCP availability are runtime-specific.
+The content follows the Agent Skills SKILL.md convention. Expected format compatibility is not the same as a runtime test: Claude Code, Codex, and OpenCode are marked expected-compatible at the format level but not runtime-tested in this repository. Check [registry/compatibility.yml](registry/compatibility.yml) and the [installation guide](docs/installation.md) before assuming runtime-specific discovery, persona routing, hooks, or MCP tools are available.
 
 ## Provenance and updates
 
