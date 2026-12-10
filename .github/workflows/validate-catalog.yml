@@ -33,5 +33,10 @@ jobs:
         run: |
           npm run check
           npm test
-      - name: Verify npm package contents
-        run: npm run verify:package
+      - name: Verify npm package output with npm 11 and npm 12
+        run: |
+          for version in 11.19.1 12.2.3; do
+            npm install --global "npm@${version}"
+            npm --version
+            npm run verify:package
+          done
