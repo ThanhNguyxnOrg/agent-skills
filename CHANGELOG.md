@@ -4,6 +4,11 @@ All notable catalog changes are recorded here.
 
 ## Unreleased
 
+### Upstream sync (2026-12-10)
+- skill diagnosing-bugs from mattpocock/skills at 1fffdf0c54d9.
+- skill idea-refine from addyosmani/agent-skills at 57d90c8b288b.
+- skill accessibility-engineering from addyosmani/agent-skills at 57d90c8b288b.
+
 ### Added
 - Added an npm package and zero-dependency CLI for listing, installing, and updating selected skill packages.
 - Added npm tarball verification compatible with npm 11 and npm 12, plus CLI tests.

@@ -1,94 +1,95 @@
+---
 schema_version: 1
 sources:
-  - id: mattpocock-skills
-    repository: https://github.com/mattpocock/skills
-    author: Matt Pocock
-    license: MIT
-    license_source_path: LICENSE
-    license_sha256: 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-    revision: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
-    selected:
-      - skills/engineering/diagnosing-bugs/SKILL.md
-      - skills/engineering/grill-with-docs/SKILL.md
-      - skills/productivity/grilling/SKILL.md
-      - skills/engineering/domain-modeling/SKILL.md
-    status: selected
-  - id: addy-osmani-agent-skills
-    repository: https://github.com/addyosmani/agent-skills
-    author: Addy Osmani
-    license: MIT
-    license_source_path: LICENSE
-    license_sha256: 6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7
-    revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
-    selected:
-      - skills/spec-driven-development/SKILL.md
-      - skills/planning-and-task-breakdown/SKILL.md
-      - skills/incremental-implementation/SKILL.md
-      - skills/test-driven-development/SKILL.md
-      - skills/code-review-and-quality/SKILL.md
-      - skills/shipping-and-launch/SKILL.md
-      - skills/idea-refine/SKILL.md
-      - skills/browser-testing-with-devtools/SKILL.md
-      - skills/security-and-hardening/SKILL.md
-      - skills/performance-optimization/SKILL.md
-      - skills/accessibility-engineering/SKILL.md
-      - skills/frontend-ui-engineering/SKILL.md
-    status: selected
-  - id: obra-superpowers
-    repository: https://github.com/obra/superpowers
-    author: Jesse Vincent
-    license: MIT
-    license_source_path: LICENSE
-    license_sha256: a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
-    revision: 22f0b463e7a5e579904dd6211a520321035526f7
-    selected:
-      - skills/verification-before-completion/SKILL.md
-    status: selected
-  - id: backnotprop-pstack
-    repository: https://github.com/backnotprop/pstack
-    author: Lauren Tan (Poteto); mirror maintained by backnotprop
-    license: MIT
-    license_source_path: LICENSE
-    license_sha256: bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
-    revision: e50509e965eba58aa59e04d09b065a942b79226d
-    selected:
-      - skills/architect/SKILL.md
-    status: selected
-  - id: ponytail
-    repository: https://github.com/DietrichGebert/ponytail
-    author: Dietrich Gebert
-    license: MIT
-    license_source_path: LICENSE
-    license_sha256: fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab
-    revision: ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10
-    selected:
-      - skills/ponytail/SKILL.md
-      - skills/ponytail-audit/SKILL.md
-    status: selected
-  - id: corey-haines-marketingskills
-    repository: https://github.com/coreyhaines31/marketingskills
-    author: Corey Haines
-    license: MIT
-    license_source_path: LICENSE
-    license_sha256: b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
-    revision: 911ac974ec2f6891e99622f6fa4b5233fde86878
-    selected:
-      - skills/customer-research/SKILL.md
-      - skills/copywriting/SKILL.md
-      - skills/seo-audit/SKILL.md
-      - skills/cro/SKILL.md
-    status: selected
-  - id: impeccable
-    repository: https://github.com/pbakaus/impeccable
-    author: pbakaus and contributors
-    license: Apache-2.0
-    status: evaluated-not-vendored
-    rationale: Optional UI-design extension; launcher binary and large reference/playbook tree require agent-specific setup validation before vendoring.
-  - id: mvanhorn-last30days
-    repository: https://github.com/mvanhorn/last30days-skill
-    author: Matt Van Horn
-    license: MIT
-    license_source_path: LICENSE
-    revision: 7b4eb89f74979945734c6c8601ef25f78e5ce476
-    status: evaluated-not-vendored
-    rationale: Standalone research engine with a Python 3.12 runtime, bundled scripts and references, optional provider credentials, and explicit browser-cookie consent; validate host setup and runtime integration before vendoring.
+- id: mattpocock-skills
+  repository: https://github.com/mattpocock/skills
+  author: Matt Pocock
+  license: MIT
+  license_source_path: LICENSE
+  license_sha256: 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+  revision: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
+  selected:
+  - skills/engineering/diagnosing-bugs/SKILL.md
+  - skills/engineering/grill-with-docs/SKILL.md
+  - skills/productivity/grilling/SKILL.md
+  - skills/engineering/domain-modeling/SKILL.md
+  status: selected
+- id: addy-osmani-agent-skills
+  repository: https://github.com/addyosmani/agent-skills
+  author: Addy Osmani
+  license: MIT
+  license_source_path: LICENSE
+  license_sha256: 6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7
+  revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+  selected:
+  - skills/spec-driven-development/SKILL.md
+  - skills/planning-and-task-breakdown/SKILL.md
+  - skills/incremental-implementation/SKILL.md
+  - skills/test-driven-development/SKILL.md
+  - skills/code-review-and-quality/SKILL.md
+  - skills/shipping-and-launch/SKILL.md
+  - skills/idea-refine/SKILL.md
+  - skills/browser-testing-with-devtools/SKILL.md
+  - skills/security-and-hardening/SKILL.md
+  - skills/performance-optimization/SKILL.md
+  - skills/accessibility-engineering/SKILL.md
+  - skills/frontend-ui-engineering/SKILL.md
+  status: selected
+- id: obra-superpowers
+  repository: https://github.com/obra/superpowers
+  author: Jesse Vincent
+  license: MIT
+  license_source_path: LICENSE
+  license_sha256: a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  revision: 22f0b463e7a5e579904dd6211a520321035526f7
+  selected:
+  - skills/verification-before-completion/SKILL.md
+  status: selected
+- id: backnotprop-pstack
+  repository: https://github.com/backnotprop/pstack
+  author: Lauren Tan (Poteto); mirror maintained by backnotprop
+  license: MIT
+  license_source_path: LICENSE
+  license_sha256: bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+  revision: e50509e965eba58aa59e04d09b065a942b79226d
+  selected:
+  - skills/architect/SKILL.md
+  status: selected
+- id: ponytail
+  repository: https://github.com/DietrichGebert/ponytail
+  author: Dietrich Gebert
+  license: MIT
+  license_source_path: LICENSE
+  license_sha256: fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab
+  revision: ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10
+  selected:
+  - skills/ponytail/SKILL.md
+  - skills/ponytail-audit/SKILL.md
+  status: selected
+- id: corey-haines-marketingskills
+  repository: https://github.com/coreyhaines31/marketingskills
+  author: Corey Haines
+  license: MIT
+  license_source_path: LICENSE
+  license_sha256: b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591
+  revision: 911ac974ec2f6891e99622f6fa4b5233fde86878
+  selected:
+  - skills/customer-research/SKILL.md
+  - skills/copywriting/SKILL.md
+  - skills/seo-audit/SKILL.md
+  - skills/cro/SKILL.md
+  status: selected
+- id: impeccable
+  repository: https://github.com/pbakaus/impeccable
+  author: pbakaus and contributors
+  license: Apache-2.0
+  status: evaluated-not-vendored
+  rationale: Optional UI-design extension; launcher binary and large reference/playbook tree require agent-specific setup validation before vendoring.
+- id: mvanhorn-last30days
+  repository: https://github.com/mvanhorn/last30days-skill
+  author: Matt Van Horn
+  license: MIT
+  license_source_path: LICENSE
+  revision: 7b4eb89f74979945734c6c8601ef25f78e5ce476
+  status: evaluated-not-vendored
+  rationale: Standalone research engine with a Python 3.12 runtime, bundled scripts and references, optional provider credentials, and explicit browser-cookie consent; validate host setup and runtime integration before vendoring.
