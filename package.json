@@ -15,7 +15,7 @@
     "docs/"
   ],
   "scripts": {
-    "check": "node --check bin/agent-skills.mjs && node --check scripts/prepare-release.mjs && node --check scripts/verify-npm-package.mjs",
+    "check": "node --check bin/agent-skills.mjs && node --check scripts/verify-npm-package.mjs",
     "test": "node --test tests/*.test.mjs",
     "verify:package": "node scripts/verify-npm-package.mjs"
   },

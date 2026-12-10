@@ -10,7 +10,7 @@ The current catalog contains:
 
 - **24 vendored skills** under `skills/`.
 - **1 separately tracked agent persona**, `test-engineer`, under `agents/`.
-- **6 selected upstream sources**, plus one evaluated source that is not vendored.
+- **6 selected upstream sources**, plus **2 evaluated sources** that are not vendored.
 - A registry that records purpose, activation guidance, provenance, pinned revisions, licenses, and runtime compatibility observations.
 
 A skill is a reusable instruction package that helps an AI agent handle a defined kind of work. It can describe a method, decision process, constraints, references, scripts, or expected outputs. The agent still uses the model, tools, repository context, and runtime supplied by the host environment.
@@ -162,6 +162,7 @@ The registry is the source of truth for the selected set and its metadata:
 
 - `registry/skills.yml` records each selected skill and its pinned upstream revision.
 - `registry/sources.yml` lists the upstream repositories and exact selected path allowlists. Discovering a new upstream skill does not automatically add it to this catalog.
+- Sources marked `evaluated-not-vendored` are research candidates only. Impeccable needs runtime validation for its launcher and supporting playbooks; [Last30Days](https://github.com/mvanhorn/last30days-skill) is a separate Python research engine with provider and consent requirements. Neither is copied into the npm package or updated by the sync workflow.
 - `registry/personas.yml` tracks the persona separately from the skill-only sync.
 - Upstream license notices are retained under `licenses/`; this repository does not grant a blanket license over third-party content.
 - The sync workflow opens or updates a reviewable PR rather than writing directly to `main`.

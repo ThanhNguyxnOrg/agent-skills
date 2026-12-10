@@ -6,7 +6,9 @@ All notable catalog changes are recorded here.
 
 ### Added
 - Added an npm package and zero-dependency CLI for listing, installing, and updating selected skill packages.
-- Added npm tarball verification, CLI tests, and a GitHub Actions release pipeline that aligns immutable vX.Y.Z tags with npm versions.
+- Added npm tarball verification compatible with npm 11 and npm 12, plus CLI tests.
+- Integrated npm publication with the organization Release Controller: the controller owns version/changelog/tag/GitHub Release creation; the repository workflow only publishes the already-published tag to npm.
+- Registered Last30Days as evaluated-not-vendored so its standalone research runtime is not confused with the portable skill catalog.
 - Added a complete catalog guide covering all 24 skills, package and registry structure, persona boundaries, runtime caveats, and practical skill combinations.
 - Expanded the curated catalog from 8 to 24 vendored skills across engineering, testing, architecture, security, performance, accessibility, UI, product research, marketing, and release.
 - Added the Addy Osmani test-engineer agent persona separately from the skill registry, with explicit test-strategy vs TDD ownership.
