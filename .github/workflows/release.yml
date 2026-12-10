@@ -15,7 +15,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: agent-skills-npm-publish-\${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  group: agent-skills-npm-publish-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
       contents: read
       id-token: write
     env:
-      RELEASE_TAG: \${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
       PACKAGE_NAME: "@thanhnguyxn/agent-skills"
     steps:
       - name: Initialize SHA-256 Git object format
@@ -39,7 +39,7 @@ jobs:
       - name: Check out the exact published release tag
         uses: actions/checkout@v7
         with:
-          ref: \${{ github.event.release.tag_name || inputs.tag || github.ref }}
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -70,21 +70,21 @@ jobs:
             exit 1
           fi
 
-          tag_commit="$(git rev-parse "\${RELEASE_TAG}^{commit}")"
+          tag_commit="$(git rev-parse "${RELEASE_TAG}^{commit}")"
           head_commit="$(git rev-parse HEAD)"
           if [[ "$tag_commit" != "$head_commit" ]]; then
-            echo "::error::The checkout is not the commit referenced by \${RELEASE_TAG}."
+            echo "::error::The checkout is not the commit referenced by ${RELEASE_TAG}."
             exit 1
           fi
 
-          tag_version="\${RELEASE_TAG#v}"
+          tag_version="${RELEASE_TAG#v}"
           package_version="$(node -p "require('./package.json').version")"
           if [[ "$package_version" != "$tag_version" ]]; then
-            echo "::error::Tag version \${tag_version} does not match package.json version \${package_version}."
+            echo "::error::Tag version ${tag_version} does not match package.json version ${package_version}."
             exit 1
           fi
 
-          echo "Verified \${RELEASE_TAG} at \${head_commit} for \${PACKAGE_NAME}@\${package_version}."
+          echo "Verified ${RELEASE_TAG} at ${head_commit} for ${PACKAGE_NAME}@${package_version}."
 
       - name: Validate the exact tagged catalog
         run: |
@@ -99,17 +99,17 @@ jobs:
         id: publish
         run: |
           set -euo pipefail
-          package_version="\${RELEASE_TAG#v}"
+          package_version="${RELEASE_TAG#v}"
 
-          if npm view "\${PACKAGE_NAME}@\${package_version}" version >/dev/null 2>&1; then
-            echo "\${PACKAGE_NAME}@\${package_version} already exists; skipping duplicate publish."
+          if npm view "${PACKAGE_NAME}@${package_version}" version >/dev/null 2>&1; then
+            echo "${PACKAGE_NAME}@${package_version} already exists; skipping duplicate publish."
             result="already-published"
           else
             npm publish --access public
             result="published"
           fi
 
-          published="$(npm view "\${PACKAGE_NAME}@\${package_version}" version)"
+          published="$(npm view "${PACKAGE_NAME}@${package_version}" version)"
           test "$published" = "$package_version"
 
           latest="$(npm view "$PACKAGE_NAME" dist-tags.latest)"
@@ -118,18 +118,18 @@ jobs:
           fi
 
           echo "result=$result" >> "$GITHUB_OUTPUT"
-          echo "Verified \${PACKAGE_NAME}@\${published}; npm latest is \${latest}."
+          echo "Verified ${PACKAGE_NAME}@${published}; npm latest is ${latest}."
 
       - name: Summarize npm publication
         if: always()
         env:
-          PUBLISH_RESULT: \${{ steps.publish.outputs.result }}
+          PUBLISH_RESULT: ${{ steps.publish.outputs.result }}
         run: |
           {
             echo "## Agent Skills npm publication"
             echo
-            echo "- GitHub Release tag: \${RELEASE_TAG}"
-            echo "- npm package: \${PACKAGE_NAME}@\${RELEASE_TAG#v}"
-            echo "- Result: \${PUBLISH_RESULT:-not published}"
+            echo "- GitHub Release tag: ${RELEASE_TAG}"
+            echo "- npm package: ${PACKAGE_NAME}@${RELEASE_TAG#v}"
+            echo "- Result: ${PUBLISH_RESULT:-not published}"
             echo "- Authentication: npm Trusted Publishing via GitHub Actions OIDC"
           } >> "$GITHUB_STEP_SUMMARY"
