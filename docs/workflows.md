@@ -108,7 +108,7 @@ If the answer is unclear, start with the normal engineering path and add the spe
 
 ## Upstream skill maintenance
 
-The daily caller in `.github/workflows/sync-upstream-skills.yml` invokes the central reusable workflow `sync-curated-agent-skills.yml@agent-v1` from `ThanhNguyxnOrg/.github`.
+The weekly caller in `.github/workflows/sync-upstream-skills.yml` invokes the central reusable workflow `sync-curated-agent-skills.yml@agent-v1` from `ThanhNguyxnOrg/.github`.
 
 - `registry/skills.yml` and each source's `selected` list form a strict two-way allowlist. A source repository is never scanned for additional skills.
 - The sync checks upstream default branches and copies only the exact selected skill directories, including their local references, scripts, and eval fixtures.

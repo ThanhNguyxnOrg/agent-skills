@@ -13,7 +13,7 @@ const skillDirectories = (await readdir(skillsRoot, { withFileTypes: true }))
   .map((entry) => entry.name)
   .sort();
 const registry = await readFile(path.join(ROOT, "registry", "skills.yml"), "utf8");
-const registryIds = [...registry.matchAll(/^  - id: ([a-z0-9-]+)$/gm)]
+const registryIds = [...registry.matchAll(/^(?:  )?- id: ["']?([a-z0-9-]+)["']?\s*$/gm)]
   .map((match) => match[1])
   .sort();
 
@@ -54,6 +54,7 @@ try {
 
   for (const required of [
     "bin/agent-skills.mjs",
+    "bin/skill-dependencies.mjs",
     "registry/skills.yml",
     "registry/sources.yml",
     "registry/compatibility.yml",
@@ -61,6 +62,7 @@ try {
     "licenses/THIRD-PARTY-MIT.txt",
     "docs/catalog-guide.md",
     "docs/workflows.md",
+    "docs/optional-extensions.md",
     "docs/agents.md",
     "agents/test-engineer.md"
   ]) {
