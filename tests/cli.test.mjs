@@ -41,7 +41,7 @@ test("dependency parser accepts Ruby YAML.dump block lists without leaking into 
     "first-dependency",
     "second-dependency",
     "third-dependency"
-  ]);
+  ].map((id) => ({ id })));
 
   assert.deepEqual(dependencies.get("parent-skill"), ["first-dependency", "second-dependency"]);
   assert.deepEqual(dependencies.get("next-skill"), ["third-dependency"]);
@@ -58,7 +58,7 @@ test("dependency parser continues to accept two-space YAML indentation", () => {
     "  - id: next-skill"
   ].join("\n");
 
-  const dependencies = parseSkillDependencies(yaml, ["parent-skill", "next-skill", "first-dependency", "second-dependency"]);
+  const dependencies = parseSkillDependencies(yaml, ["parent-skill", "next-skill", "first-dependency", "second-dependency"].map((id) => ({ id })));
   assert.deepEqual(dependencies.get("parent-skill"), ["first-dependency", "second-dependency"]);
   assert.deepEqual(dependencies.get("next-skill"), []);
 });

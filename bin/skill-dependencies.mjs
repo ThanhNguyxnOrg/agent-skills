@@ -23,7 +23,7 @@ export function parseSkillDependencies(registry, catalog) {
       continue;
     }
 
-    const declaration = section.match(/^( +)skill_dependencies:\s*(.*)$/m);
+    const declaration = section.match(/^( +)skill_dependencies:[ \\t]*(.*)$/m);
     if (!declaration) {
       dependencies.set(id, []);
       continue;
