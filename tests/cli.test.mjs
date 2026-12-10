@@ -55,6 +55,7 @@ test("dependency parser continues to accept two-space YAML indentation", () => {
     "skills:",
     "  - id: parent-skill",
     "    skill_dependencies:",
+    "    # Required implementation skill",
     "      - first-dependency",
     "      - second-dependency",
     "    notes: Sibling field after block list",
