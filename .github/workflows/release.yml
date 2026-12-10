@@ -1,0 +1,138 @@
+name: Release npm package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "agents/**"
+      - "registry/**"
+      - "licenses/**"
+      - "bin/**"
+      - "package.json"
+      - "README.md"
+      - "CHANGELOG.md"
+      - "docs/**"
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version increment for a deliberate manual release.
+        required: true
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: agent-skills-npm-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Initialize SHA-256 Git object format
+        run: git -c init.defaultObjectFormat=sha256 init "$GITHUB_WORKSPACE"
+
+      - name: Check out main snapshot
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Node.js and npm registry
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+
+      - name: Install the pinned npm CLI
+        run: |
+          npm install --global npm@12.2.3
+          node --version
+          npm --version
+
+      - name: Validate upstream sync and curated catalog
+        run: |
+          ruby scripts/test-sync-upstream-skills.rb
+          ruby scripts/validate-catalog.rb
+
+      - name: Test CLI and verify the npm tarball
+        run: |
+          npm run check
+          npm test
+          npm run verify:package
+
+      - name: Prepare the immutable release tag
+        id: prepare
+        env:
+          RELEASE_BUMP: ${{ inputs.bump || 'patch' }}
+        run: node scripts/prepare-release.mjs
+
+      - name: Check out the exact release snapshot
+        env:
+          RELEASE_TAG: ${{ steps.prepare.outputs.tag }}
+        run: git checkout --detach "$RELEASE_TAG"
+
+      - name: Re-test the tagged release snapshot
+        run: |
+          ruby scripts/validate-catalog.rb
+          npm run check
+          npm test
+          npm run verify:package
+          npm pack --dry-run
+
+      - name: Publish the exact tag to npm using OIDC
+        env:
+          PACKAGE_NAME: "@thanhnguyxn/agent-skills"
+          PACKAGE_VERSION: ${{ steps.prepare.outputs.version }}
+        run: |
+          if npm view "${PACKAGE_NAME}@${PACKAGE_VERSION}" version >/dev/null 2>&1; then
+            echo "${PACKAGE_NAME}@${PACKAGE_VERSION} is already published; skipping duplicate publish."
+          else
+            npm publish --access public
+          fi
+
+          published="$(npm view "${PACKAGE_NAME}@${PACKAGE_VERSION}" version)"
+          test "$published" = "$PACKAGE_VERSION"
+          echo "Verified npm package version: $published"
+          echo "Current npm latest dist-tag: $(npm view "$PACKAGE_NAME" dist-tags.latest)"
+
+      - name: Create the matching GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.prepare.outputs.tag }}
+        run: |
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "GitHub Release $RELEASE_TAG already exists."
+          else
+            gh release create "$RELEASE_TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$RELEASE_TAG" \
+              --verify-tag \
+              --generate-notes
+          fi
+
+      - name: Summarize release
+        env:
+          RELEASE_TAG: ${{ steps.prepare.outputs.tag }}
+          PACKAGE_VERSION: ${{ steps.prepare.outputs.version }}
+        run: |
+          {
+            echo "## Agent Skills release"
+            echo
+            echo "- Git tag: ${RELEASE_TAG}"
+            echo "- npm package: @thanhnguyxn/agent-skills@${PACKAGE_VERSION}"
+            echo "- npm dist-tag: latest (set by stable npm publish)"
+            echo "- Source: validated main snapshot represented by the release tag."
+          } >> "$GITHUB_STEP_SUMMARY"
