@@ -1,0 +1,28 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: cro
+-description: "When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landing and pricing pages, lead forms, or a URL shared for feedback. For signup flows, see signup. For activation, see onboarding. For popups, see popups. For running the test, see ab-testing."
++description: "When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landing and pricing pages, lead forms, or a URL shared for feedback."
+ metadata:
+   version: 2.0.6
+ ---
+@@ -16,7 +16,7 @@
+ | User intent | Load | Covers |
+ |---|---|---|
+ | Lead, contact, demo, or quote form abandonment; fields, validation, mobile forms | [form.md](references/form.md) | Field decisions, form layouts, errors, trust, measurement, and form-specific experiments |
+-| Experiment ideas for a homepage, pricing, demo, landing, feature, or resource page | [experiments.md](references/experiments.md) | Hypotheses organized by page type and cross-page tests; use **ab-testing** for test design and measurement |
++| Experiment ideas for a homepage, pricing, demo, landing, feature, or resource page | [experiments.md](references/experiments.md) | Hypotheses organized by page type and cross-page tests; use optional **ab-testing** if installed; otherwise state the hypothesis, primary metric, and comparison without running a test |
+
+ ## Initial Assessment
+
+@@ -184,6 +184,8 @@
+
+ ## Related Skills
+
++Except for **copywriting**, these are optional and not shipped here. If unavailable, document the observed friction and next measurable change; do not assume an experiment ran.
++
+ - **signup**: If the issue is in the signup process itself
+ - **popups**: If considering popups as part of the strategy
+ - **copywriting**: If the page needs a complete copy rewrite

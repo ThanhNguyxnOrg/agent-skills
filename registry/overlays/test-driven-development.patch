@@ -1,0 +1,28 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: test-driven-development
+-description: Use when implementing any feature or bugfix, before writing implementation code
++description: Use before writing implementation code for new or changed behavior and meaningful bug fixes. Skip documentation-only edits and static changes that do not affect behavior.
+ ---
+
+ # Test-Driven Development (TDD)
+@@ -18,7 +18,7 @@
+ **Always:**
+ - New features
+ - Bug fixes
+-- Refactoring
++- Refactoring that changes observable behavior
+ - Behavior changes
+
+ **Exceptions (ask your human partner):**
+@@ -34,7 +34,7 @@
+ NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
+ ```
+
+-Write code before the test? Delete it. Start over.
++If you wrote new code for this task before the test, restart that work from a failing test. Never discard pre-existing or user-authored changes.
+
+ **No exceptions:**
+ - Don't keep it as "reference"

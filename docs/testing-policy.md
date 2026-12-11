@@ -1,6 +1,6 @@
 # Testing policy
 
-This policy is the local guardrail for the Addy test-engineer persona and test-driven-development skill.
+This policy is the local guardrail for the Addy test-engineer persona and the Superpowers test-driven-development skill.
 
 ## Separate the jobs
 

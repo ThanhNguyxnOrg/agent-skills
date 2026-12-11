@@ -2,7 +2,7 @@
 
 This guide installs the complete toolset around this repository:
 
-1. **Agent Skills core** — 24 curated skills distributed by `@thanhnguyxn/agent-skills`.
+1. **Agent Skills core** — 26 curated skills distributed by `@thanhnguyxn/agent-skills`.
 2. **Impeccable** — the separate UI design, critique, and quality extension.
 3. **Last30Days** — the separate recent-community research engine.
 4. **test-engineer** — a separately tracked persona reference, not a twenty-fifth skill.
@@ -32,7 +32,7 @@ winget install Python.Python.3.12
 
 Restart the terminal after installation if the new executable is not yet on PATH. Last30Days requires Python 3.12 or newer when its research engine runs; Node alone is not enough.
 
-## 1. Install the 24 core skills
+## 1. Install the 26 core skills
 
 ### Quick start
 
@@ -45,7 +45,7 @@ npx --yes @thanhnguyxn/agent-skills@latest list
 # Install a small everyday set
 npx --yes @thanhnguyxn/agent-skills@latest install ponytail incremental-implementation test-driven-development
 
-# Or install all 24 curated skills
+# Or install all 26 curated skills
 npx --yes @thanhnguyxn/agent-skills@latest install --all
 
 # Refresh skills already managed by this installer
@@ -86,6 +86,8 @@ npx --yes @thanhnguyxn/agent-skills@latest install --all --path .claude/skills
 # User-level; available to your Claude Code projects
 npx --yes @thanhnguyxn/agent-skills@latest install --all --path "$HOME/.claude/skills"
 ```
+
+The installer applies Claude-only metadata at either `.claude/skills` destination. Use the CLI rather than a manual copy to preserve the manual-only flags on `architect` and `grill-with-docs`, and Ponytail's argument hint. Codex uses the packaged `agents/openai.yaml` policies. For OpenCode, the portable skill bodies specify explicit invocation; no host-level enforcement is assumed.
 
 **OpenCode**
 
@@ -217,7 +219,7 @@ Last30Days needs **Python 3.12+** for its research engine. The skill performs a 
 
 ## 4. Install the test-engineer persona (separately)
 
-The package also includes `agents/test-engineer.md`. This is an agent-role definition, **not** a skill in the 24-skill catalog, so the npm installer does not copy it into `.agents/skills`.
+The package also includes `agents/test-engineer.md`. This is an agent-role definition, **not** a skill in the 26-skill catalog, so the npm installer does not copy it into `.agents/skills`.
 
 Persona formats, discovery paths, and delegation behavior are host-specific. The repository tracks the source and intended role in [the persona guide](agents.md); it does not claim that this Markdown file is a tested subagent definition for every runtime. Do not install it as a skill or assume `/ship` can delegate to it on every host.
 

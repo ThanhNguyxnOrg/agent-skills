@@ -126,6 +126,33 @@ class AgentSkillsSyncTest < Minitest::Test
     assert_empty result[:changed_licenses]
   end
 
+  def test_overlay_is_applied_before_comparison_and_conflicts_keep_the_installed_skill
+    write("registry/overlays/example.patch", <<~PATCH)
+      --- a/SKILL.md
+      +++ b/SKILL.md
+      @@ -4,3 +4,3 @@
+       ---
+
+      -Version one.
+      +Local overlay.
+    PATCH
+    skill = File.join(@root, "skills/example/SKILL.md")
+
+    AgentSkillsSync.sync_catalog(root: @root, repository_url_resolver: method(:resolver), logger: StringIO.new)
+    assert_includes File.read(skill), "Local overlay."
+    result = AgentSkillsSync.sync_catalog(root: @root, repository_url_resolver: method(:resolver), logger: StringIO.new)
+    assert_empty result[:changed_skills]
+
+    write_upstream("skills/example/SKILL.md", "---\nname: example\ndescription: Example skill.\n---\n\nUpstream rewrote this.\n")
+    git("add", "skills/example/SKILL.md", chdir: @repo)
+    git("commit", "-q", "-m", "rewrite skill", chdir: @repo)
+    error = assert_raises(AgentSkillsSync::SyncError) do
+      AgentSkillsSync.sync_catalog(root: @root, repository_url_resolver: method(:resolver), logger: StringIO.new)
+    end
+    assert_match(/refresh the local overlay/, error.message)
+    assert_includes File.read(skill), "Local overlay."
+  end
+
   def test_license_change_fails_closed_before_replacing_skill_content
     write_upstream("skills/example/SKILL.md", "---\nname: example\ndescription: Example skill.\n---\n\nVersion two.\n")
     write_upstream("LICENSE", MIT_LICENSE + "\nAdditional terms.\n")

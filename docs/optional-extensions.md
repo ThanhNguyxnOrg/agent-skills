@@ -1,6 +1,6 @@
 # Optional extensions
 
-The npm package distributes the curated **24-skill core catalog**. Two evaluated tools are deliberately kept outside that package because they have their own runtimes, installers, permissions, and release cycles:
+The npm package distributes the curated **26-skill core catalog**. Two evaluated tools are deliberately kept outside that package because they have their own runtimes, installers, permissions, and release cycles:
 
 - [Impeccable](https://github.com/pbakaus/impeccable) — UI design direction, critique, audit, polish, and optional edit-time design hooks.
 - [Last30Days](https://github.com/mvanhorn/last30days-skill) — a standalone, multi-source engine for recent community research and trends.

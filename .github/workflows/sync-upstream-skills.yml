@@ -9,6 +9,7 @@ on:
     paths:
       - "registry/skills.yml"
       - "registry/sources.yml"
+      - "registry/overlays/**"
       - "scripts/sync-upstream-skills.rb"
       - ".github/workflows/sync-upstream-skills.yml"
 

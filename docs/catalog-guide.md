@@ -8,7 +8,7 @@ This repository is a curated collection of Agent Skills selected individually fr
 
 The current catalog contains:
 
-- **24 vendored skills** under `skills/`.
+- **26 vendored skills** under `skills/`.
 - **1 separately tracked agent persona**, `test-engineer`, under `agents/`.
 - **6 selected upstream sources**, plus **2 evaluated sources** that are not vendored.
 - A registry that records purpose, activation guidance, provenance, pinned revisions, licenses, and runtime compatibility observations.
@@ -63,13 +63,13 @@ Do not remove or rename referenced paths without updating the registry and valid
 
 ## Optional extensions (installed separately)
 
-Two evaluated projects complement the curated core but deliberately remain outside the 24-skill npm package:
+Two evaluated projects complement the curated core but deliberately remain outside the 26-skill npm package:
 
 - **Impeccable** provides UI design direction, critique, auditing, polish, and supported host hooks. It complements `frontend-ui-engineering`; install and update it with `npx impeccable install` and `npx impeccable update`.
 - **Last30Days** is a standalone multi-source research engine for recent community discussion and trends. Install it with the upstream Agent Skills CLI (`npx skills add mvanhorn/last30days-skill`) or use its native Claude Code marketplace route. Its engine requires Python 3.12+.
 
 Neither extension is included in `agent-skills install --all` or updated by `agent-skills update`. Each has its own installation, runtime requirements, permissions, and release cycle. See the [complete installation guide](installation.md) for Windows commands, Claude Code/Codex/OpenCode paths, first-run setup, and extension-specific updates, or the shorter [optional-extension reference](optional-extensions.md).
-## The 24 selected skills
+## The 26 selected skills
 
 The tables below describe the intended responsibility and activation boundary of each package. The authoritative, current metadata remains in `registry/skills.yml`; the complete operating procedure remains in each linked `SKILL.md`.
 
@@ -81,6 +81,7 @@ The tables below describe the intended responsibility and activation boundary of
 | [`incremental-implementation`](../skills/incremental-implementation/SKILL.md) | Deliver work in small, coherent, verifiable slices. | A feature or change spans multiple steps and should remain testable as it grows. | A one-line, isolated edit that has no meaningful implementation sequence. |
 | [`test-driven-development`](../skills/test-driven-development/SKILL.md) | Implement behavior with a RED → GREEN → REFACTOR loop. | Changing logic or externally observable behavior, or fixing a bug with a useful regression test. | Documentation-only changes or static configuration edits with no behavior change. |
 | [`code-review-and-quality`](../skills/code-review-and-quality/SKILL.md) | Review correctness, readability, architecture, security, and performance. | Reviewing a meaningful implementation or preparing a change for merge. | Tiny edits where a focused self-check is sufficient; it is not a substitute for specialist security or runtime testing. |
+| [`code-review`](../skills/code-review/SKILL.md) | Independently review repository standards and spec fidelity. | Explicit diff review when the host can run subagents. | Single-agent review, or a diff already reviewed by the other review skill. |
 | [`verification-before-completion`](../skills/verification-before-completion/SKILL.md) | Require fresh evidence before stating that a task, build, or test is complete. | Before meaningful completion claims, PRs, commits, or reports of successful checks. | Do not treat the skill as a test suite; run the relevant commands and inspect their actual results. |
 | [`shipping-and-launch`](../skills/shipping-and-launch/SKILL.md) | Prepare release readiness, rollout, monitoring, and rollback. | Deployment, version release, or public launch. | Routine local development that is not approaching a release. |
 
@@ -102,6 +103,7 @@ The tables below describe the intended responsibility and activation boundary of
 |---|---|---|---|
 | [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | Reproduce, isolate, and investigate difficult defects with a tight feedback loop and falsifiable hypotheses. | Bugs are hard to reproduce, intermittent, or associated with a performance regression. | The cause is obvious and a focused fix is low-risk. |
 | [`browser-testing-with-devtools`](../skills/browser-testing-with-devtools/SKILL.md) | Verify real browser behavior using DOM, console, network, screenshots, and performance data. | A change affects browser-rendered behavior or a browser-specific defect needs investigation. | Backend-only or non-browser work; requires Chrome DevTools MCP to be available. |
+| [`webapp-testing`](../skills/webapp-testing/SKILL.md) | Exercise local web app flows with Python Playwright. | Functional browser checks with Chromium installed. | Backend-only work or diagnostics already covered by the DevTools skill. |
 | [`security-and-hardening`](../skills/security-and-hardening/SKILL.md) | Threat-model and harden trust boundaries, authentication, authorization, input handling, storage, and integrations. | Work touches auth, sessions, user-controlled input, files, webhooks, PII, external services, or security-sensitive paths. | Low-risk changes with no relevant security boundary; generic review alone should not be mislabeled as a security assessment. |
 | [`performance-optimization`](../skills/performance-optimization/SKILL.md) | Measure, locate, fix, and re-measure actual performance bottlenecks. | A regression is measured, a performance budget exists, or a slow path/latency issue is reported. | Speculative micro-optimization without a measurement or user-visible performance problem. |
 | [`accessibility-engineering`](../skills/accessibility-engineering/SKILL.md) | Audit existing UI against WCAG 2.2 AA and remediate verified accessibility issues. | An existing interface needs an accessibility audit or remediation. | Building a new component from scratch; use `frontend-ui-engineering` for construction. |
@@ -119,7 +121,7 @@ The tables below describe the intended responsibility and activation boundary of
 
 ## A specialist persona, not a twenty-fifth skill
 
-[`test-engineer`](../agents/test-engineer.md) is an agent persona stored under `agents/`, not a package in the 24-skill catalog. The file is copied from Addy Osmani's `addyosmani/agent-skills/agents/test-engineer.md` at the pinned revision in `registry/personas.yml`; the upstream persona is not authored from scratch in this repository.
+[`test-engineer`](../agents/test-engineer.md) is an agent persona stored under `agents/`, not a package in the 26-skill catalog. The file is copied from Addy Osmani's `addyosmani/agent-skills/agents/test-engineer.md` at the pinned revision in `registry/personas.yml`; the upstream persona is not authored from scratch in this repository.
 
 Its job is to answer **what deserves testing**: inspect the changed system, identify risk, propose a concise test matrix, and prioritize coverage gaps. The `test-driven-development` skill answers **how to implement behavior test-first** through RED → GREEN → REFACTOR. They are complementary responsibilities, not interchangeable tools.
 
@@ -158,7 +160,7 @@ The collection follows the Agent Skills `SKILL.md` convention. In `registry/comp
 
 Some capabilities also have explicit environment requirements:
 
-- `browser-testing-with-devtools` requires Chrome DevTools MCP for the browser inspection workflow.
+- `browser-testing-with-devtools` requires Chrome DevTools MCP for browser inspection; `webapp-testing` requires Python Playwright and Chromium for local functional QA. Choose one for each task.
 - `test-engineer` persona routing depends on the host's agent/persona mechanism.
 - Local scripts and references must remain present at their relative paths.
 
@@ -191,6 +193,6 @@ npx --yes @thanhnguyxn/agent-skills@latest update
 
 The installer defaults to project-local **.agents/skills**. It can target another directory with **--path** or the user-level **~/.agents/skills** directory with **--global**. Its manifest tracks installed IDs and content hashes so local edits are preserved unless **--force** is explicit.
 
-The npm CLI installs the **24 core SKILL.md** packages only. It does not install Impeccable, Last30Days, or the **test-engineer** persona. The latter remains a separate agent definition under **agents/**; see [the persona guide](agents.md) and [complete installation guide](installation.md) for the distribution boundaries.
+The npm CLI installs the **26 core SKILL.md** packages only. It does not install Impeccable, Last30Days, or the **test-engineer** persona. The latter remains a separate agent definition under **agents/**; see [the persona guide](agents.md) and [complete installation guide](installation.md) for the distribution boundaries.
 
 See [releasing.md](releasing.md) for the relationship between upstream sync PRs, main, immutable Git tags, npm versions, and GitHub Releases.

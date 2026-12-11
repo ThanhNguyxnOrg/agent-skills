@@ -129,6 +129,28 @@ test("update preserves local edits unless --force is supplied", async () => {
   });
 });
 
+test("Claude install and update apply host metadata without changing portable skills", async () => {
+  await withTempDirectory(async (directory) => {
+    const claude = path.join(directory, ".claude", "skills");
+    const portable = path.join(directory, ".agents", "skills");
+    for (const target of [claude, portable]) {
+      const install = runCli(["install", "architect", "grill-with-docs", "ponytail", "--path", target]);
+      assert.equal(install.status, 0, install.stderr);
+    }
+    for (const id of ["architect", "grill-with-docs"]) {
+      assert.match(await readFile(path.join(claude, id, "SKILL.md"), "utf8"), /^disable-model-invocation: true$/m);
+      assert.doesNotMatch(await readFile(path.join(portable, id, "SKILL.md"), "utf8"), /^disable-model-invocation:/m);
+      assert.match(await readFile(path.join(portable, id, "agents/openai.yaml"), "utf8"), /allow_implicit_invocation: false/);
+    }
+    assert.match(await readFile(path.join(claude, "ponytail", "SKILL.md"), "utf8"), /^argument-hint: "\[lite\|full\|ultra\|off\]"$/m);
+    const update = runCli(["update", "architect", "--path", claude]);
+    assert.equal(update.status, 0, update.stderr);
+    assert.match(update.stdout, /Updated architect/);
+    const frontmatter = await readFile(path.join(claude, "architect", "SKILL.md"), "utf8");
+    assert.equal([...frontmatter.matchAll(/^disable-model-invocation:/gm)].length, 1);
+  });
+});
+
 test("install includes catalog-declared skill dependencies", async () => {
   await withTempDirectory(async (directory) => {
     const target = path.join(directory, "project-skills");

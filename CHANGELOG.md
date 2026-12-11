@@ -10,6 +10,8 @@ All notable catalog changes are recorded here.
 - skill accessibility-engineering from addyosmani/agent-skills at 57d90c8b288b.
 
 ### Added
+- Added Matt Pocock's two-axis diff review and Anthropic's Playwright web app testing skill.
+- Added opt-in Claude Code and Codex CI evals for the 43 marketing fixtures.
 - Added an npm package and zero-dependency CLI for listing, installing, and updating selected skill packages.
 - Added npm tarball verification compatible with npm 11 and npm 12, plus CLI tests.
 - Integrated npm publication with the organization Release Controller: the controller owns version/changelog/tag/GitHub Release creation; the repository workflow only publishes the already-published tag to npm.
@@ -23,11 +25,13 @@ All notable catalog changes are recorded here.
 - Added duplicate-YAML-key and cross-skill-dependency validation.
 
 ### Changed
+- Switched the existing TDD slot from Addy Osmani to Superpowers; no duplicate TDD skill is installed.
+- Split Claude metadata from portable skill frontmatter and preserve optional-dependency fallbacks through upstream sync.
 - Repositioned the project as a curated collection selected from independent authors and open-source projects, removing the unsupported solo-developer toolkit framing.
 - Expanded workflow documentation with task-based recipes and explicit specialist activation boundaries.
 
 ### Notes
-- Imported skill directories are verbatim from pinned upstream commits; local routing and proportionality rules live in repository guidance.
+- Imported skill directories come from pinned upstream commits. Local adaptations are tracked in `registry/overlays`.
 - The test-engineer persona is manually pinned and is not part of the skill-only automatic sync allowlist.
 - Impeccable remains an external optional extension pending launcher/runtime validation.
 - Agent runtime compatibility is not yet tested. The registry marks format expectations separately from runtime validation.
@@ -54,4 +58,3 @@ All notable catalog changes are recorded here.
 - chore(skills): sync selected upstream revisions ([ffc1a01](https://github.com/ThanhNguyxnOrg/agent-skills/commit/ffc1a01d8c5021cd47139266df27d5189352751ec37c2d88051d018e25341c09))
 - chore(deps): bump actions/setup-node (#10) ([c6be636](https://github.com/ThanhNguyxnOrg/agent-skills/commit/c6be636c08f4914ff30b4d495ec80db2377930bbf4fcb2630ecaf40c01f8e591))
 - merge: update upstream sync branch with latest main ([562be96](https://github.com/ThanhNguyxnOrg/agent-skills/commit/562be967f745bb768f63d3fb16d3de19b0fceaf4fb7cadac70cf9baefa51f05c))
-

@@ -1,0 +1,73 @@
+name: Evaluate skills on agent runtimes
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "skills/copywriting/**"
+      - "skills/cro/**"
+      - "skills/customer-research/**"
+      - "skills/seo-audit/**"
+      - "scripts/run-skill-evals.mjs"
+      - ".github/workflows/skill-evals.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    name: Evaluate with ${{ matrix.runner }}
+    if: github.repository == 'ThanhNguyxnOrg/agent-skills' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: claude
+            package: '@anthropic-ai/claude-code@2.1.341'
+            secret: ANTHROPIC_API_KEY
+          - runner: codex
+            package: '@openai/codex@0.177.0'
+            secret: OPENAI_API_KEY
+    steps:
+      - name: Check for a runtime API key
+        id: auth
+        env:
+          RUNTIME_KEY: ${{ secrets[matrix.secret] }}
+          KEY_NAME: ${{ matrix.secret }}
+        run: |
+          if [[ -z "$RUNTIME_KEY" ]]; then
+            echo "::notice::Skipping fixture evals: $KEY_NAME is not configured."
+            printf 'Fixture evals skipped: %s is not configured.\n' "$KEY_NAME" >> "$GITHUB_STEP_SUMMARY"
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Initialize SHA-256 Git object format
+        if: steps.auth.outputs.available == 'true'
+        run: git -c init.defaultObjectFormat=sha256 init "$GITHUB_WORKSPACE"
+      - name: Check out trusted main
+        if: steps.auth.outputs.available == 'true'
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        if: steps.auth.outputs.available == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install the runtime
+        if: steps.auth.outputs.available == 'true'
+        env:
+          RUNTIME_PACKAGE: ${{ matrix.package }}
+        run: npm install --global "$RUNTIME_PACKAGE"
+      - name: Run fixture evals
+        if: steps.auth.outputs.available == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ matrix.runner == 'claude' && secrets.ANTHROPIC_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ matrix.runner == 'codex' && secrets.OPENAI_API_KEY || '' }}
+          RUNTIME: ${{ matrix.runner }}
+        run: node scripts/run-skill-evals.mjs "$RUNTIME"
