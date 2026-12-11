@@ -1,0 +1,28 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: seo-audit
+-description: "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad. For pages at scale, see programmatic-seo. For structured data, see schema. For AI search, see ai-seo."
++description: "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad."
+ metadata:
+   version: 2.2.13
+ ---
+@@ -453,7 +453,7 @@
+ - [Title Tags](references/title-tags.md): Title patterns by page type, Google's rewrite triggers, low-CTR fixes, and the bulk-audit table
+ - [Local SEO](references/local-seo.md): Business Profiles, map pack diagnosis, citations, reviews, and location pages for local businesses (with profile and page details in two companion files)
+ - [Rankings Push](references/rankings-push.md): Moving positions 8–20 onto page one, fixing weak click-through, and the checklist for shipping a new page
+-- For AI search optimization (AEO, GEO, LLMO, AI Overviews), see the **ai-seo** skill
++- For AI search optimization (AEO, GEO, LLMO, AI Overviews), use optional **ai-seo** if installed; otherwise report evidence-backed findings without claiming AI search visibility
+
+ ---
+
+@@ -490,6 +490,8 @@
+
+ ## Related Skills
+
++Except for **cro**, these are optional and not shipped here. If unavailable, cite evidence, prioritize fixes, and flag work that needs separate implementation or measurement.
++
+ - **ai-seo**: For optimizing content for AI search engines (AEO, GEO, LLMO)
+ - **link-building**: For closing an authority gap with earned links and mentions
+ - **programmatic-seo**: For building SEO pages at scale

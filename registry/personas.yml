@@ -10,4 +10,4 @@ personas:
     license: MIT
     sync: manual
     activation: Invoke independently for test strategy, test-suite design, coverage-gap analysis, and test quality; /ship may delegate where the runtime supports persona routing.
-    notes: Persona, not a SKILL.md skill. Kept outside the 24-skill catalog and the skill-only sync allowlist.
+    notes: Persona, not a SKILL.md skill. Kept outside the skill catalog and the skill-only sync allowlist.

@@ -1,0 +1,11 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -6,5 +6,8 @@
++compatibility: The launcher needs sh or Windows cmd and a supported native engine. First-time engine download needs network access.
+ ---
+
++Catalog adaptation: Use Impeccable for design direction, critique, or polish. For production implementation of an approved design, use `frontend-ui-engineering` instead of running both workflows for that step.
++
+ This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the client and its users need, and exceptional craft.
+
+ Core principles:

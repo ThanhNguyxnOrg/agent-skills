@@ -7,12 +7,13 @@ sources:
   license: MIT
   license_source_path: LICENSE
   license_sha256: 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  revision: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
+  revision: de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e
   selected:
   - skills/engineering/diagnosing-bugs/SKILL.md
   - skills/engineering/grill-with-docs/SKILL.md
   - skills/productivity/grilling/SKILL.md
   - skills/engineering/domain-modeling/SKILL.md
+  - skills/engineering/code-review/SKILL.md
   status: selected
 - id: addy-osmani-agent-skills
   repository: https://github.com/addyosmani/agent-skills
@@ -25,7 +26,6 @@ sources:
   - skills/spec-driven-development/SKILL.md
   - skills/planning-and-task-breakdown/SKILL.md
   - skills/incremental-implementation/SKILL.md
-  - skills/test-driven-development/SKILL.md
   - skills/code-review-and-quality/SKILL.md
   - skills/shipping-and-launch/SKILL.md
   - skills/idea-refine/SKILL.md
@@ -44,6 +44,17 @@ sources:
   revision: 22f0b463e7a5e579904dd6211a520321035526f7
   selected:
   - skills/verification-before-completion/SKILL.md
+  - skills/test-driven-development/SKILL.md
+  status: selected
+- id: anthropics-skills
+  repository: https://github.com/anthropics/skills
+  author: Anthropic
+  license: Apache-2.0
+  license_source_path: skills/webapp-testing/LICENSE.txt
+  license_sha256: bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362
+  revision: c82f95bc9d46711013adb11f692bcd915f559ce0
+  selected:
+  - skills/webapp-testing/SKILL.md
   status: selected
 - id: backnotprop-pstack
   repository: https://github.com/backnotprop/pstack
@@ -83,8 +94,12 @@ sources:
   repository: https://github.com/pbakaus/impeccable
   author: pbakaus and contributors
   license: Apache-2.0
-  status: evaluated-not-vendored
-  rationale: Optional UI-design extension; launcher binary and large reference/playbook tree require agent-specific setup validation before vendoring.
+  license_source_path: LICENSE
+  license_sha256: 02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812
+  revision: bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382
+  selected:
+  - .agents/skills/impeccable/SKILL.md
+  status: selected
 - id: mvanhorn-last30days
   repository: https://github.com/mvanhorn/last30days-skill
   author: Matt Van Horn

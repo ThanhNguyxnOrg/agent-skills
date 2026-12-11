@@ -23,7 +23,7 @@ Use when the behavior is understood and the feature fits a coherent implementati
 1. Use `incremental-implementation` to create small, end-to-end slices.
 2. Use `test-driven-development` for behavior or logic changes where a test can express the contract.
 3. Ask the `test-engineer` persona for a risk-ranked test matrix when the feature has meaningful branches, boundaries, or failure modes.
-4. Use `code-review-and-quality` for a meaningful change before merge.
+4. Use `code-review-and-quality` for a meaningful change before merge, or `code-review` instead when an explicit standards/spec review and parallel subagents are available.
 5. Use `verification-before-completion` before reporting completion.
 
 The persona answers what deserves coverage; TDD describes how to implement behavior test-first. Do not use both as duplicate test generators. See [testing policy](testing-policy.md).
@@ -57,8 +57,8 @@ Do not invoke the specialist debugging process for an obvious one-line correctio
 
 ## 5. Frontend and browser-visible work
 
-1. Use `frontend-ui-engineering` to build or modify components within the project's design system and responsive requirements.
-2. Use `browser-testing-with-devtools` to inspect actual rendering, DOM, console, network, and interactions when Chrome DevTools MCP is available.
+1. Use `impeccable` to choose a visual direction or critique an existing surface when explicitly requested. Skip it for a straightforward implementation of an approved design. Then use `frontend-ui-engineering` to build or modify components within the project's design system and responsive requirements.
+2. Use `webapp-testing` for local functional checks with Python Playwright and Chromium. Use `browser-testing-with-devtools` instead when the check needs Chrome DevTools MCP.
 3. Use `accessibility-engineering` when auditing an existing interface or remediating accessibility issues. It complements UI implementation; it is not a replacement for building the component.
 4. Use `performance-optimization` only when there is a measured bottleneck, regression, or explicit performance budget.
 5. Verify the relevant browser behavior before claiming it works.
@@ -80,7 +80,7 @@ Do not assume a generic code review substitutes for a security-specific assessme
 
 ## 7. Product discovery and growth
 
-Use `customer-research` to synthesize interviews, reviews, surveys, and community signal before making claims about user needs.
+Use `customer-research` to synthesize interviews, reviews, and surveys before making claims about user needs. If the question specifically needs fresh public discussion, run separately installed Last30Days first for recent source collection, then hand the cited evidence to `customer-research` only if customer synthesis is needed.
 
 Then select only the relevant extension:
 
@@ -95,6 +95,10 @@ Research can inform messaging, but SEO and conversion optimization solve differe
 - Use `ponytail-audit` for an explicit, read-only repository audit. It reports ranked findings; it does not apply fixes.
 - Use `shipping-and-launch` when preparing deployment or public launch. Scale readiness checks, rollout, monitoring, and rollback planning to the release risk.
 - Use code review and final verification for the actual implementation being released.
+
+## Recommended everyday setup
+
+Install `ponytail`, `incremental-implementation`, `test-driven-development`, and `verification-before-completion` first. For a meaningful feature, build in small slices, use TDD for changes in behavior, and choose one review route: `code-review-and-quality` for a single agent or `code-review` for an explicit two-axis review with subagents. Finish with fresh verification. An obvious small fix does not need a spec, TDD ceremony, or specialist review. Add design or browser skills only when the work calls for them. See the [per-host setup](installation.md#choose-the-right-destination-for-your-agent).
 
 ## Selection rule
 

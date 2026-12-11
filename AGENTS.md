@@ -13,10 +13,12 @@ Maintain a carefully curated collection of Agent Skills selected from independen
 - Requirements discovery: use grill-with-docs / grilling for substantial ambiguity; use domain-modeling when terms, entities, or boundaries are changing.
 - Planning: use spec-driven-development and planning-and-task-breakdown only when scope warrants them.
 - Architecture: use architect before non-trivial changes that could lock in expensive coupling.
-- Testing: invoke the test-engineer persona to decide what to test and prioritize gaps; use Addy's test-driven-development for the red-green-refactor implementation loop.
-- Browser runtime: use browser-testing-with-devtools only for browser-rendered behavior and only when Chrome DevTools MCP is available.
+- Testing: invoke the test-engineer persona to decide what to test and prioritize gaps; use Superpowers test-driven-development for the red-green-refactor implementation loop.
+- Code review: use Matt's code-review for explicit two-axis reviews with subagents; use code-review-and-quality for a single-agent review. Do not run both on the same diff.
+- Browser runtime: use webapp-testing for local Playwright checks or browser-testing-with-devtools for Chrome DevTools MCP inspection. Choose one per task.
 - Quality specialists: invoke security, performance, accessibility, and ponytail-audit only when the change's risk or user request warrants them.
-- Product/growth: use customer-research, copywriting, SEO, and CRO only for product discovery or marketing tasks.
+- UI design: choose impeccable for direction, critique, or polish; use frontend-ui-engineering to implement an approved design.
+- Product/growth: use customer-research, copywriting, SEO, and CRO only for product discovery or marketing tasks. Use separately installed Last30Days for fresh public discussion, not as a substitute for customer evidence.
 - Release: use shipping-and-launch for deployment or public launch readiness.
 - Completion: use verification-before-completion before claiming a meaningful task is complete.
 

@@ -1,6 +1,6 @@
 # Selection rationale
 
-This document records why individual skills are included, deferred, or rejected. No source repository is adopted wholesale. The current catalog contains 24 vendored skills and one separately tracked agent persona.
+This document records why individual skills are included, deferred, or rejected. No source repository is adopted wholesale. The current catalog contains 27 vendored skills and one separately tracked agent persona.
 
 ## Capability owners
 
@@ -15,9 +15,9 @@ This document records why individual skills are included, deferred, or rejected.
 | Specification and planning | Addy spec-driven-development + planning-and-task-breakdown | One owner for spec and task breakdown; do not duplicate Matt's tracker-oriented to-spec / to-tickets. |
 | Implementation | Addy incremental-implementation | Small, coherent, verifiable slices that fit normal feature work. |
 | Test strategy | Addy test-engineer persona | Separately defines test scope, risk, and coverage gaps. It is an agent persona, not a skill. |
-| TDD | Addy test-driven-development | Single primary RED → GREEN → REFACTOR owner. Matt TDD and Superpowers TDD are not installed in parallel. |
-| Browser runtime | Addy browser-testing-with-devtools | Tests actual DOM, console, network, and runtime behavior; requires Chrome DevTools MCP. |
-| Code review | Addy code-review-and-quality | Portable quality review without tracker-specific or mandatory subagent assumptions. |
+| TDD | Superpowers test-driven-development | Requires observing the expected RED before writing the fix. Addy and Matt's variants are not installed alongside it. |
+| Browser runtime | Anthropic webapp-testing or Addy browser-testing-with-devtools | Playwright owns local functional checks; DevTools owns MCP-specific diagnostics. Route to one, not both. |
+| Code review | Matt code-review or Addy code-review-and-quality | Matt separates standards and spec with independent subagents; Addy is the single-agent alternative. Route to one per diff. |
 | Final verification | Superpowers verification-before-completion | Evidence-before-claims gate complements TDD by checking the completed result. |
 | Security, performance, accessibility | Addy specialists | Dedicated only when risk or scope warrants them; not mandatory for every task. |
 | UI implementation | Addy frontend-ui-engineering | Broad UI engineering guidance; framework-neutral in scope, with React examples. It is project-specialist, not global core. |
@@ -34,14 +34,13 @@ This document records why individual skills are included, deferred, or rejected.
 
 ## Why not stack overlapping alternatives
 
-- Matt TDD, Addy TDD, and Superpowers TDD: one TDD owner is enough. The selected Addy skill has explicit non-activation boundaries; proportionality guardrails address the risk of excessive unit tests and boilerplate.
+- One TDD owner is enough. The [Implicator fixture trial](https://www.implicator.ai/coding-agent-skills-tested-codex-claude-code/) observed a failing test first in 4/4 Superpowers runs versus 0/4 stock runs; a short explicit prompt tied the skill. This is process evidence, not proof of better fixes.
 - Matt to-spec / to-tickets: not selected because Addy owns portable specification and task breakdown without requiring tracker setup.
-- Matt's code-review flow: not selected as a second review owner; Addy's quality review is more portable.
-- Superpowers full workflow pack: not installed wholesale. Retain only the distinct evidence-based verification gate.
+- Superpowers full workflow pack: not installed wholesale. Retain only TDD and the distinct evidence-based verification gate.
 - PStack orchestration and agent-budget protocols: not part of the portable default; only architect is selected.
 - Ponytail additional protocols: only ponytail and the distinct read-only ponytail-audit are selected; no redundant review/TDD owner.
-- Impeccable: remains an external optional UI-design extension. Its launcher binary and broad reference/playbook tree require agent-specific setup validation before vendoring; copying only its SKILL.md would be incomplete.
-- Last30Days: evaluated but not vendored as a global catalog skill. It is a standalone Python 3.12 research engine with its own scripts, references, provider configuration, and explicit browser-cookie consent flow. Keep it as an optional external research tool until its full runtime and setup contract are validated across the target agent hosts.
+- Impeccable: vendor the complete portable skill for design direction, critique, and polish, not the host integrations. Its checked launcher resolves the engine; runtime compatibility is still unverified.
+- Last30Days: evaluated but not vendored as a global catalog skill. It is a standalone Python 3.12 research engine with its own runtime and provider configuration, including optional browser session credential access. Keep its installation separate from the catalog.
 - Framework-specific React skills: excluded from the global catalog. Project-specific framework extensions belong in a project layer.
 
 ## Community and evidence caveats
@@ -57,4 +56,5 @@ This document records why individual skills are included, deferred, or rejected.
 | Date | Decision | Rationale |
 |---|---|---|
 | 2026-12-10 | Expand the catalog to 24 skills and one persona | Cover product discovery through release while keeping a short everyday path and one owner per overlapping capability. |
+| 2026-12-11 | Select Superpowers TDD, Matt's two-axis review, and Anthropic browser QA | Keep one TDD and choose one review/browser workflow per task. |
 | 2026-12-10 | Record Last30Days as evaluated-not-vendored | Preserve source provenance without treating a standalone Python research engine and its provider/consent requirements as a portable skill package. |

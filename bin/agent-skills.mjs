@@ -319,6 +319,24 @@ function validateSelectedSkills(ids, catalog) {
   }
 }
 
+async function applyClaudeMetadata(staged, destinationDirectory) {
+  const target = path.dirname(destinationDirectory);
+  if (path.basename(target) !== "skills" || path.basename(path.dirname(target)) !== ".claude") {
+    return;
+  }
+  const id = path.basename(destinationDirectory);
+  const overlay = path.resolve(SKILLS_ROOT, "..", "registry", "overlays", id + ".claude.json");
+  if (!(await pathExists(overlay))) return;
+
+  const settings = JSON.parse(await readFile(overlay, "utf8"));
+  const frontmatter = Object.entries(settings)
+    .map(([key, value]) => key + ": " + JSON.stringify(value))
+    .join("\n");
+  const entrypoint = path.join(staged, "SKILL.md");
+  const content = await readFile(entrypoint, "utf8");
+  await writeFile(entrypoint, content.replace(/^---\r?\n/, "---\n" + frontmatter + "\n"));
+}
+
 async function replaceSkill(sourceDirectory, destinationDirectory) {
   await hashDirectory(sourceDirectory);
   await mkdir(path.dirname(destinationDirectory), { recursive: true });
@@ -330,6 +348,7 @@ async function replaceSkill(sourceDirectory, destinationDirectory) {
 
   try {
     await cp(sourceDirectory, staged, { recursive: true });
+    await applyClaudeMetadata(staged, destinationDirectory);
     const contentHash = await hashDirectory(staged);
 
     if (hadDestination) {

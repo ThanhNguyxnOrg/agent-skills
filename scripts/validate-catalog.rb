@@ -4,6 +4,7 @@
 require "yaml"
 require "uri"
 require "digest"
+require "json"
 require "pathname"
 
 ROOT = File.expand_path("..", __dir__)
@@ -20,11 +21,8 @@ rescue StandardError => e
   {}
 end
 
-def check_duplicate_yaml_keys(path)
-  full_path = File.join(ROOT, path)
-  return unless File.file?(full_path)
-
-  stream = Psych.parse_file(full_path)
+def check_duplicate_yaml_keys(path, yaml)
+  stream = Psych.parse_stream(yaml)
   visit = lambda do |node|
     case node
     when Psych::Nodes::Stream
@@ -53,7 +51,43 @@ rescue StandardError => e
 end
 
 %w[registry/skills.yml registry/sources.yml registry/compatibility.yml registry/personas.yml].each do |path|
-  check_duplicate_yaml_keys(path)
+  full_path = File.join(ROOT, path)
+  check_duplicate_yaml_keys(path, File.read(full_path)) if File.file?(full_path)
+end
+
+def validate_skill_frontmatter(id, skill_dir, yaml)
+  check_duplicate_yaml_keys("#{id} frontmatter", yaml)
+  fields = YAML.safe_load(yaml, permitted_classes: [], aliases: false)
+  return fail_with("#{id}: frontmatter must be a mapping") unless fields.is_a?(Hash)
+
+  unknown = fields.keys - %w[name description license compatibility metadata allowed-tools]
+  fail_with("#{id}: unexpected frontmatter fields #{unknown.inspect}") unless unknown.empty?
+
+  name = fields["name"]
+  unless name.is_a?(String) && name.length <= 64 && name.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) &&
+         name == id && name == File.basename(skill_dir)
+    fail_with("#{id}: frontmatter name must match the skill id and directory (lowercase kebab-case, at most 64 characters)")
+  end
+  description = fields["description"]
+  unless description.is_a?(String) && !description.strip.empty? && description.length <= 1024
+    fail_with("#{id}: description must be a non-empty string of at most 1024 characters")
+  end
+  %w[license compatibility allowed-tools].each do |key|
+    next unless fields.key?(key)
+
+    value = fields[key]
+    unless value.is_a?(String) && !value.strip.empty? && (key != "compatibility" || value.length <= 500)
+      fail_with("#{id}: #{key} must be a non-empty string#{' of at most 500 characters' if key == 'compatibility'}")
+    end
+  end
+  if fields.key?("metadata")
+    metadata = fields["metadata"]
+    unless metadata.is_a?(Hash) && metadata.all? { |key, value| key.is_a?(String) && value.is_a?(String) }
+      fail_with("#{id}: metadata must be a string-to-string mapping")
+    end
+  end
+rescue Psych::Exception => e
+  fail_with("#{id}: invalid frontmatter YAML: #{e.message}")
 end
 
 skills_doc = read_yaml("registry/skills.yml")
@@ -115,17 +149,13 @@ skills.each do |skill|
   next unless File.file?(skill_file)
 
   content = File.read(skill_file)
-  frontmatter = content.match(/\A---\s*\n(.*?)\n---\s*\n/m)
+  frontmatter = content.match(/\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\z)/m)
   unless frontmatter
     fail_with("#{id}: missing YAML frontmatter")
     next
   end
 
-  fm = frontmatter[1]
-  name = fm[/^name:\s*["']?([a-z0-9-]+)["']?\s*$/, 1]
-  description = fm[/^description:\s*(.+)$/m, 1]
-  fail_with("#{id}: frontmatter name must equal registry id") unless name == id
-  fail_with("#{id}: missing frontmatter description") if description.nil? || description.strip.empty?
+  validate_skill_frontmatter(id, skill_dir, frontmatter[1])
 
   Array(skill["dependencies"]).each do |dependency|
     full = File.expand_path(dependency, skill_dir)
@@ -172,6 +202,25 @@ skills.each do |skill|
   end
   revision = skill["upstream_revision"].to_s
   fail_with("#{id}: upstream_revision must be a 40-character commit SHA") unless revision.match?(/\A[0-9a-f]{40}\z/)
+end
+
+Dir.glob(File.join(ROOT, "registry/overlays/*.claude.json")).each do |file|
+  id = File.basename(file, ".claude.json")
+  data = JSON.parse(File.read(file))
+  unless ids.include?(id) && data.is_a?(Hash) && !data.empty? && data.all? { |key, value|
+    (key == "disable-model-invocation" && value == true) ||
+      (key == "argument-hint" && value.is_a?(String) && !value.strip.empty? && !value.match?(/[\r\n]/))
+  }
+    fail_with("#{id}: invalid Claude Code metadata overlay")
+    next
+  end
+  if data["disable-model-invocation"]
+    path = skills.find { |skill| skill["id"] == id }.fetch("path")
+    codex = read_yaml(File.join(path, "agents/openai.yaml"))
+    fail_with("#{id}: Codex must also require manual invocation") unless codex.dig("policy", "allow_implicit_invocation") == false
+  end
+rescue JSON::ParserError => e
+  fail_with("#{id}: invalid Claude Code metadata JSON: #{e.message}")
 end
 
 persona_ids = personas.map { |persona| persona["id"] }

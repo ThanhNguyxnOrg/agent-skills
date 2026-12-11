@@ -1,6 +1,22 @@
 ---
 schema_version: 1
 skills:
+- id: impeccable
+  path: skills/impeccable
+  category: design
+  tier: on-demand
+  purpose: Set visual and UX direction, critique existing interfaces, and polish design details.
+  upstream: pbakaus/impeccable
+  upstream_path: .agents/skills/impeccable/SKILL.md
+  upstream_revision: bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382
+  author: pbakaus and contributors
+  license: Apache-2.0
+  activation: Explicit design, redesign, critique, or polish; use frontend-ui-engineering to implement an already approved design.
+  dependencies:
+  - scripts/impeccable
+  - scripts/impeccable.cmd
+  - scripts/VERSION
+  - scripts/engine-checksums.txt
 - id: diagnosing-bugs
   path: skills/diagnosing-bugs
   category: debugging
@@ -56,15 +72,43 @@ skills:
   category: testing
   tier: core
   purpose: Use a red-green-refactor loop for behavior changes and meaningful bug fixes.
-  upstream: addyosmani/agent-skills
+  upstream: obra/superpowers
   upstream_path: skills/test-driven-development/SKILL.md
-  upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
-  author: Addy Osmani
+  upstream_revision: 22f0b463e7a5e579904dd6211a520321035526f7
+  author: Jesse Vincent
   license: MIT
   activation: Behavior or logic changes; skip docs-only and static configuration changes without behavior.
   dependencies:
-  - references/shared/testing-patterns.md
+  - writing-good-tests.md
   notes: Apply the local proportional-testing policy; do not optimize for test count or coverage percentage.
+- id: code-review
+  path: skills/code-review
+  category: review
+  tier: on-demand
+  purpose: Review a diff independently for repository standards and compliance with its originating spec.
+  upstream: mattpocock/skills
+  upstream_path: skills/engineering/code-review/SKILL.md
+  upstream_revision: de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e
+  author: Matt Pocock
+  license: MIT
+  activation: Explicit diff review with subagents; use code-review-and-quality instead when running a single-agent review.
+- id: webapp-testing
+  path: skills/webapp-testing
+  category: testing
+  tier: on-demand
+  purpose: Verify behavior in a local web application using Python Playwright.
+  upstream: anthropics/skills
+  upstream_path: skills/webapp-testing/SKILL.md
+  upstream_revision: c82f95bc9d46711013adb11f692bcd915f559ce0
+  author: Anthropic
+  license: Apache-2.0
+  activation: Local browser QA when Python Playwright and Chromium are available; choose one browser-testing skill per task.
+  dependencies:
+  - LICENSE.txt
+  - scripts/with_server.py
+  - examples/console_logging.py
+  - examples/element_discovery.py
+  - examples/static_html_automation.py
 - id: code-review-and-quality
   path: skills/code-review-and-quality
   category: review

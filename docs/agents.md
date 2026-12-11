@@ -6,15 +6,15 @@ A skill is a reusable **SKILL.md** instruction package. An agent persona defines
 
 ## Current persona
 
-**test-engineer** is maintained separately from the 24-skill catalog and recorded in **registry/personas.yml**.
+**test-engineer** is maintained separately from the 27-skill catalog and recorded in **registry/personas.yml**.
 
-It helps design risk-ranked test strategies, identify coverage gaps, and prioritize test cases. It is not a twenty-fifth skill and is not installed into **.agents/skills** by the npm CLI.
+It helps design risk-ranked test strategies, identify coverage gaps, and prioritize test cases. It is not a catalog skill and is not installed into **.agents/skills** by the npm CLI.
 
 Persona discovery and routing are host-specific. The repository records expected format and runtime testing separately; do not claim persona integration is supported until it has been exercised in that runtime.
 
 ## Installation boundary
 
-The core npm CLI installs only the 24 `SKILL.md` packages. It does not install this persona into a host's agent/subagent directory. The source file is included in the repository and npm package for inspection and manual integration.
+The core npm CLI installs only the 27 `SKILL.md` packages. It does not install this persona into a host's agent/subagent directory. The source file is included in the repository and npm package for inspection and manual integration.
 
 For Claude Code, a project-level custom agent definition belongs under `.claude/agents/`. After reviewing the persona, copy `agents/test-engineer.md` there as `.claude/agents/test-engineer.md`. For example, from a checkout of this repository:
 

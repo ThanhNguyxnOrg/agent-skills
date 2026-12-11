@@ -126,6 +126,50 @@ class AgentSkillsSyncTest < Minitest::Test
     assert_empty result[:changed_licenses]
   end
 
+  def test_overlay_is_applied_before_comparison_and_conflicts_skip_only_that_skill
+    write("registry/overlays/example.patch", <<~PATCH)
+      --- a/SKILL.md
+      +++ b/SKILL.md
+      @@ -4,3 +4,3 @@
+       ---
+
+      -Version one.
+      +Local overlay.
+    PATCH
+    skill = File.join(@root, "skills/example/SKILL.md")
+
+    AgentSkillsSync.sync_catalog(root: @root, repository_url_resolver: method(:resolver), logger: StringIO.new)
+    assert_includes File.read(skill), "Local overlay."
+    result = AgentSkillsSync.sync_catalog(root: @root, repository_url_resolver: method(:resolver), logger: StringIO.new)
+    assert_empty result[:changed_skills]
+
+    skills_path = File.join(@root, "registry/skills.yml")
+    skills = YAML.safe_load_file(skills_path)
+    skills["skills"] << {
+      "id" => "another",
+      "path" => "skills/another",
+      "upstream" => "example-org/example",
+      "upstream_path" => "skills/another/SKILL.md",
+      "upstream_revision" => @upstream_sha
+    }
+    write("registry/skills.yml", YAML.dump(skills))
+    sources = YAML.safe_load_file(File.join(@root, "registry/sources.yml"))
+    sources["sources"][0]["selected"] << "skills/another/SKILL.md"
+    write("registry/sources.yml", YAML.dump(sources))
+    write_upstream("skills/another/SKILL.md", "---\nname: another\ndescription: Another skill.\n---\n")
+    write_upstream("skills/example/SKILL.md", "---\nname: example\ndescription: Example skill.\n---\n\nUpstream rewrote this.\n")
+    git("add", "skills/example/SKILL.md", "skills/another/SKILL.md", chdir: @repo)
+    git("commit", "-q", "-m", "rewrite skill", chdir: @repo)
+    logger = StringIO.new
+    result = AgentSkillsSync.sync_catalog(root: @root, repository_url_resolver: method(:resolver), logger: logger)
+    assert_match(/Skipping example: refresh the local overlay/, logger.string)
+    assert_includes File.read(skill), "Local overlay."
+    assert_equal ["another"], result[:changed_skills].map { |entry| entry["id"] }
+    assert_includes File.read(File.join(@root, "skills/another/SKILL.md")), "Another skill."
+    revisions = YAML.safe_load_file(skills_path)["skills"].to_h { |entry| [entry["id"], entry["upstream_revision"]] }
+    assert_equal({ "example" => @upstream_sha, "another" => git("rev-parse", "HEAD", chdir: @repo) }, revisions)
+  end
+
   def test_license_change_fails_closed_before_replacing_skill_content
     write_upstream("skills/example/SKILL.md", "---\nname: example\ndescription: Example skill.\n---\n\nVersion two.\n")
     write_upstream("LICENSE", MIT_LICENSE + "\nAdditional terms.\n")
