@@ -35,7 +35,7 @@ jobs:
       - name: Check for a runtime API key
         id: auth
         env:
-          RUNTIME_KEY: ${{ secrets[matrix.secret] }}
+          RUNTIME_KEY: ${{ (matrix.runner == 'claude' && secrets.ANTHROPIC_API_KEY) || (matrix.runner == 'codex' && secrets.OPENAI_API_KEY) }}
           KEY_NAME: ${{ matrix.secret }}
         run: |
           if [[ -z "$RUNTIME_KEY" ]]; then
