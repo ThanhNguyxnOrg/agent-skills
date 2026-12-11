@@ -16,4 +16,4 @@ This index records the upstream projects reviewed during curation. Selected file
 
 Before importing an additional skill, inspect the exact file, its references/scripts, source revision, and applicable license. Do not infer licensing from a repository summary.
 
-Local changes are recorded as `registry/overlays/<skill>.patch` and applied before comparing or replacing the vendored directory on sync. If upstream rewrites the patched context, sync stops for review instead of overwriting the adaptation. The adjacent `<skill>.claude.json` files are applied only by Claude-targeted installation and never copied into portable frontmatter.
+Local changes are recorded as `registry/overlays/<skill>.patch` and applied before comparing or replacing the vendored directory on sync. If upstream rewrites the patched context, sync logs a warning and leaves that skill and its pinned revision unchanged while continuing with other skills. Refresh the patch before syncing the skipped skill. The adjacent `<skill>.claude.json` files are applied only by Claude-targeted installation and never copied into portable frontmatter.

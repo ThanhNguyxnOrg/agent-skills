@@ -72,7 +72,7 @@ module AgentSkillsSync
     File.write(path, YAML.dump(document, line_width: -1))
   end
 
-  def with_skill_overlay(root, skill_id, upstream_dir)
+  def with_skill_overlay(root, skill_id, upstream_dir, logger:)
     patch = File.join(root, "registry/overlays", "#{safe_relative_path(skill_id, 'skill id')}.patch")
     return yield upstream_dir unless File.file?(patch)
 
@@ -81,7 +81,8 @@ module AgentSkillsSync
       begin
         run!("git", "apply", "--whitespace=nowarn", patch, chdir: staged_dir)
       rescue SyncError => e
-        raise SyncError, "#{skill_id}: refresh the local overlay before updating upstream. #{e.message}"
+        logger.puts "[sync-warning] Skipping #{skill_id}: refresh the local overlay before updating upstream. #{e.message}"
+        return false
       end
       yield staged_dir
     end
@@ -171,7 +172,7 @@ module AgentSkillsSync
           upstream_dir = File.join(checkout, File.dirname(upstream_file))
           raise SyncError, "#{skill_id}: upstream skill entrypoint is missing: #{upstream_file}" unless File.file?(File.join(upstream_dir, "SKILL.md"))
           target_dir = File.join(root, safe_relative_path(skill.fetch("path"), "#{skill_id}.path"))
-          copied = with_skill_overlay(root, skill_id, upstream_dir) do |candidate|
+          copied = with_skill_overlay(root, skill_id, upstream_dir, logger: logger) do |candidate|
             next false if tree_manifest(candidate) == tree_manifest(target_dir)
             copy_directory(candidate, target_dir)
             true
