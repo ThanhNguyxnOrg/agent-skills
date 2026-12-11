@@ -1,6 +1,6 @@
 {
   "name": "@thanhnguyxn/agent-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A curated collection of Agent Skills selected from independent authors and open-source projects.",
   "type": "module",
   "bin": {
