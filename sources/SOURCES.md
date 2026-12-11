@@ -11,7 +11,7 @@ This index records the upstream projects reviewed during curation. Selected file
 | PStack | https://github.com/backnotprop/pstack | Selected | `architect` protocol only; no multi-agent orchestration pack. |
 | Ponytail | https://github.com/DietrichGebert/ponytail | Selected | `ponytail` minimal-change discipline and read-only `ponytail-audit`. |
 | marketingskills | https://github.com/coreyhaines31/marketingskills | Selected | `customer-research`, `copywriting`, `seo-audit`, and `cro` product-growth specialists. |
-| Impeccable | https://github.com/pbakaus/impeccable | Evaluated, not vendored | Optional UI-design extension; launcher binary and large reference/playbook tree require runtime validation before vendoring. |
+| Impeccable | https://github.com/pbakaus/impeccable | Selected | Complete portable `.agents/skills/impeccable` package; no host hooks or plugins. Upstream Apache 2.0 and included MIT notices are preserved. |
 | Last30Days | https://github.com/mvanhorn/last30days-skill | Evaluated, not vendored | Standalone Python 3.12 research engine with bundled scripts, optional provider credentials, and explicit browser-cookie consent. |
 
 Before importing an additional skill, inspect the exact file, its references/scripts, source revision, and applicable license. Do not infer licensing from a repository summary.

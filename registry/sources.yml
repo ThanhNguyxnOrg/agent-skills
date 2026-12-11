@@ -94,8 +94,12 @@ sources:
   repository: https://github.com/pbakaus/impeccable
   author: pbakaus and contributors
   license: Apache-2.0
-  status: evaluated-not-vendored
-  rationale: Optional UI-design extension; launcher binary and large reference/playbook tree require agent-specific setup validation before vendoring.
+  license_source_path: LICENSE
+  license_sha256: 02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812
+  revision: bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382
+  selected:
+  - .agents/skills/impeccable/SKILL.md
+  status: selected
 - id: mvanhorn-last30days
   repository: https://github.com/mvanhorn/last30days-skill
   author: Matt Van Horn

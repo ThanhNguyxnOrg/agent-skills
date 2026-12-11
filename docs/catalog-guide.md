@@ -8,9 +8,9 @@ This repository is a curated collection of Agent Skills selected individually fr
 
 The current catalog contains:
 
-- **26 vendored skills** under `skills/`.
+- **27 vendored skills** under `skills/`.
 - **1 separately tracked agent persona**, `test-engineer`, under `agents/`.
-- **6 selected upstream sources**, plus **2 evaluated sources** that are not vendored.
+- **8 selected upstream sources**, plus **1 evaluated source** that are not vendored.
 - A registry that records purpose, activation guidance, provenance, pinned revisions, licenses, and runtime compatibility observations.
 
 A skill is a reusable instruction package that helps an AI agent handle a defined kind of work. It can describe a method, decision process, constraints, references, scripts, or expected outputs. The agent still uses the model, tools, repository context, and runtime supplied by the host environment.
@@ -61,15 +61,11 @@ The registry distinguishes supporting files from relationships between skills:
 
 Do not remove or rename referenced paths without updating the registry and validating the affected package.
 
-## Optional extensions (installed separately)
+## Separate runtime integrations
 
-Two evaluated projects complement the curated core but deliberately remain outside the 26-skill npm package:
+Impeccable's design skill is bundled; native hooks and plugins are not. [Last30Days](https://github.com/mvanhorn/last30days-skill) is separately installed for recent community research. See the [per-host installation guide](installation.md) and [optional integrations](optional-extensions.md).
 
-- **Impeccable** provides UI design direction, critique, auditing, polish, and supported host hooks. It complements `frontend-ui-engineering`; install and update it with `npx impeccable install` and `npx impeccable update`.
-- **Last30Days** is a standalone multi-source research engine for recent community discussion and trends. Install it with the upstream Agent Skills CLI (`npx skills add mvanhorn/last30days-skill`) or use its native Claude Code marketplace route. Its engine requires Python 3.12+.
-
-Neither extension is included in `agent-skills install --all` or updated by `agent-skills update`. Each has its own installation, runtime requirements, permissions, and release cycle. See the [complete installation guide](installation.md) for Windows commands, Claude Code/Codex/OpenCode paths, first-run setup, and extension-specific updates, or the shorter [optional-extension reference](optional-extensions.md).
-## The 26 selected skills
+## The 27 selected skills
 
 The tables below describe the intended responsibility and activation boundary of each package. The authoritative, current metadata remains in `registry/skills.yml`; the complete operating procedure remains in each linked `SKILL.md`.
 
@@ -107,6 +103,7 @@ The tables below describe the intended responsibility and activation boundary of
 | [`security-and-hardening`](../skills/security-and-hardening/SKILL.md) | Threat-model and harden trust boundaries, authentication, authorization, input handling, storage, and integrations. | Work touches auth, sessions, user-controlled input, files, webhooks, PII, external services, or security-sensitive paths. | Low-risk changes with no relevant security boundary; generic review alone should not be mislabeled as a security assessment. |
 | [`performance-optimization`](../skills/performance-optimization/SKILL.md) | Measure, locate, fix, and re-measure actual performance bottlenecks. | A regression is measured, a performance budget exists, or a slow path/latency issue is reported. | Speculative micro-optimization without a measurement or user-visible performance problem. |
 | [`accessibility-engineering`](../skills/accessibility-engineering/SKILL.md) | Audit existing UI against WCAG 2.2 AA and remediate verified accessibility issues. | An existing interface needs an accessibility audit or remediation. | Building a new component from scratch; use `frontend-ui-engineering` for construction. |
+| [`impeccable`](../skills/impeccable/SKILL.md) | Set visual direction, critique, or polish. | A new or redesigned surface, a design critique, or a targeted polish pass. | Implementing an approved design; do not duplicate a dedicated WCAG or browser QA pass. |
 | [`frontend-ui-engineering`](../skills/frontend-ui-engineering/SKILL.md) | Build responsive, accessible, production-quality interfaces aligned with a project's design system. | Implementing or materially changing user-facing UI. | Backend-only work or an audit of an existing interface without a UI implementation task. |
 | [`ponytail-audit`](../skills/ponytail-audit/SKILL.md) | Produce a ranked, read-only audit of repository quality and technical debt. | The user asks for a repository-wide or scoped audit and wants findings rather than edits. | Routine pre-merge work; this is an audit, not an automatic cleanup operation. |
 
@@ -121,7 +118,7 @@ The tables below describe the intended responsibility and activation boundary of
 
 ## A specialist persona, not a twenty-fifth skill
 
-[`test-engineer`](../agents/test-engineer.md) is an agent persona stored under `agents/`, not a package in the 26-skill catalog. The file is copied from Addy Osmani's `addyosmani/agent-skills/agents/test-engineer.md` at the pinned revision in `registry/personas.yml`; the upstream persona is not authored from scratch in this repository.
+[`test-engineer`](../agents/test-engineer.md) is an agent persona stored under `agents/`, not a package in the 27-skill catalog. The file is copied from Addy Osmani's `addyosmani/agent-skills/agents/test-engineer.md` at the pinned revision in `registry/personas.yml`; the upstream persona is not authored from scratch in this repository.
 
 Its job is to answer **what deserves testing**: inspect the changed system, identify risk, propose a concise test matrix, and prioritize coverage gaps. The `test-driven-development` skill answers **how to implement behavior test-first** through RED → GREEN → REFACTOR. They are complementary responsibilities, not interchangeable tools.
 
@@ -137,7 +134,7 @@ A combination is useful when each member has a distinct responsibility. Do not a
 | Normal behavior feature | `incremental-implementation` + TDD for behavior changes → review for meaningful changes → verification. |
 | Large/unclear feature | `idea-refine` if direction is open; `grilling` if decisions are unresolved; then spec → planning → architect only if design choices are consequential → incremental implementation and tests. |
 | Hard/intermittent bug | `diagnosing-bugs` → test-engineer persona if test scope is unclear → TDD/regression test → verification. |
-| Frontend feature | `frontend-ui-engineering` → browser testing when DevTools MCP is available → accessibility audit when warranted. |
+| Frontend feature | `impeccable` if design direction is unresolved → `frontend-ui-engineering` for implementation → one browser testing skill → accessibility audit when warranted. |
 | Security-sensitive API | Architect if boundaries are unclear → `security-and-hardening` → test matrix → targeted tests → review and verification. |
 | Product messaging | `customer-research` → `copywriting`; add SEO or CRO only when the corresponding search or conversion problem exists. |
 | Release | Relevant engineering checks → `shipping-and-launch` for readiness, rollout, monitoring, and rollback. |
@@ -172,7 +169,7 @@ The registry is the source of truth for the selected set and its metadata:
 
 - `registry/skills.yml` records each selected skill and its pinned upstream revision.
 - `registry/sources.yml` lists the upstream repositories and exact selected path allowlists. Discovering a new upstream skill does not automatically add it to this catalog.
-- Sources marked `evaluated-not-vendored` are optional external extensions, not part of the core catalog. [Impeccable](https://github.com/pbakaus/impeccable) is installed through its own installer; [Last30Days](https://github.com/mvanhorn/last30days-skill) is a separate Python research engine installed through the Skills CLI. Neither is copied into the npm package or updated by this repository's sync workflow; see [optional-extension installation](optional-extensions.md).
+- `evaluated-not-vendored` marks outside tools, not npm packages. Last30Days has its own installer and update cycle.
 - `registry/personas.yml` tracks the persona separately from the skill-only sync.
 - Upstream license notices are retained under `licenses/`; this repository does not grant a blanket license over third-party content.
 - The sync workflow opens or updates a reviewable PR rather than writing directly to `main`.
@@ -193,6 +190,6 @@ npx --yes @thanhnguyxn/agent-skills@latest update
 
 The installer defaults to project-local **.agents/skills**. It can target another directory with **--path** or the user-level **~/.agents/skills** directory with **--global**. Its manifest tracks installed IDs and content hashes so local edits are preserved unless **--force** is explicit.
 
-The npm CLI installs the **26 core SKILL.md** packages only. It does not install Impeccable, Last30Days, or the **test-engineer** persona. The latter remains a separate agent definition under **agents/**; see [the persona guide](agents.md) and [complete installation guide](installation.md) for the distribution boundaries.
+The npm CLI installs the **27 core SKILL.md** packages only. It includes Impeccable's portable skill, not its host hooks or plugins. It does not install Last30Days or the **test-engineer** persona. The latter remains a separate agent definition under **agents/**; see [the persona guide](agents.md) and [complete installation guide](installation.md) for the distribution boundaries.
 
 See [releasing.md](releasing.md) for the relationship between upstream sync PRs, main, immutable Git tags, npm versions, and GitHub Releases.

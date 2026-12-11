@@ -1,6 +1,6 @@
 # Selection rationale
 
-This document records why individual skills are included, deferred, or rejected. No source repository is adopted wholesale. The current catalog contains 26 vendored skills and one separately tracked agent persona.
+This document records why individual skills are included, deferred, or rejected. No source repository is adopted wholesale. The current catalog contains 27 vendored skills and one separately tracked agent persona.
 
 ## Capability owners
 
@@ -39,8 +39,8 @@ This document records why individual skills are included, deferred, or rejected.
 - Superpowers full workflow pack: not installed wholesale. Retain only TDD and the distinct evidence-based verification gate.
 - PStack orchestration and agent-budget protocols: not part of the portable default; only architect is selected.
 - Ponytail additional protocols: only ponytail and the distinct read-only ponytail-audit are selected; no redundant review/TDD owner.
-- Impeccable: remains an external optional UI-design extension. Its launcher binary and broad reference/playbook tree require agent-specific setup validation before vendoring; copying only its SKILL.md would be incomplete.
-- Last30Days: evaluated but not vendored as a global catalog skill. It is a standalone Python 3.12 research engine with its own scripts, references, provider configuration, and explicit browser-cookie consent flow. Keep it as an optional external research tool until its full runtime and setup contract are validated across the target agent hosts.
+- Impeccable: vendor the complete portable skill for design direction, critique, and polish, not the host integrations. Its checked launcher resolves the engine; runtime compatibility is still unverified.
+- Last30Days: evaluated but not vendored as a global catalog skill. It is a standalone Python 3.12 research engine with its own runtime and provider configuration, including optional browser session credential access. Keep its installation separate from the catalog.
 - Framework-specific React skills: excluded from the global catalog. Project-specific framework extensions belong in a project layer.
 
 ## Community and evidence caveats

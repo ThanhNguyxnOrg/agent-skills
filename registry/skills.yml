@@ -1,6 +1,22 @@
 ---
 schema_version: 1
 skills:
+- id: impeccable
+  path: skills/impeccable
+  category: design
+  tier: on-demand
+  purpose: Set visual and UX direction, critique existing interfaces, and polish design details.
+  upstream: pbakaus/impeccable
+  upstream_path: .agents/skills/impeccable/SKILL.md
+  upstream_revision: bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382
+  author: pbakaus and contributors
+  license: Apache-2.0
+  activation: Explicit design, redesign, critique, or polish; use frontend-ui-engineering to implement an already approved design.
+  dependencies:
+  - scripts/impeccable
+  - scripts/impeccable.cmd
+  - scripts/VERSION
+  - scripts/engine-checksums.txt
 - id: diagnosing-bugs
   path: skills/diagnosing-bugs
   category: debugging

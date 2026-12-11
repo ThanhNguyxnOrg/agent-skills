@@ -33,7 +33,7 @@ All notable catalog changes are recorded here.
 ### Notes
 - Imported skill directories come from pinned upstream commits. Local adaptations are tracked in `registry/overlays`.
 - The test-engineer persona is manually pinned and is not part of the skill-only automatic sync allowlist.
-- Impeccable remains an external optional extension pending launcher/runtime validation.
+- Impeccable's portable design skill is now bundled, including its references and checksum-verifying launcher. Native hooks and plugins stay upstream.
 - Agent runtime compatibility is not yet tested. The registry marks format expectations separately from runtime validation.
 
 ## [0.1.0] - 2026-12-10
