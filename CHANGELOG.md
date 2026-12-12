@@ -58,3 +58,27 @@ All notable catalog changes are recorded here.
 - chore(skills): sync selected upstream revisions ([ffc1a01](https://github.com/ThanhNguyxnOrg/agent-skills/commit/ffc1a01d8c5021cd47139266df27d5189352751ec37c2d88051d018e25341c09))
 - chore(deps): bump actions/setup-node (#10) ([c6be636](https://github.com/ThanhNguyxnOrg/agent-skills/commit/c6be636c08f4914ff30b4d495ec80db2377930bbf4fcb2630ecaf40c01f8e591))
 - merge: update upstream sync branch with latest main ([562be96](https://github.com/ThanhNguyxnOrg/agent-skills/commit/562be967f745bb768f63d3fb16d3de19b0fceaf4fb7cadac70cf9baefa51f05c))
+
+## [0.2.0] - 2026-12-11
+
+### Features
+
+- curate skills and add opt-in runtime evals ([c5189ee](https://github.com/ThanhNguyxnOrg/agent-skills/commit/c5189ee613a2849fc251ee09083f19889a60e653a9ff138ccad7ddf5f98023c5))
+- add portable Impeccable design skill ([d787076](https://github.com/ThanhNguyxnOrg/agent-skills/commit/d787076ee65e20d59467fa668959ccd32737e3d7d65229d3a377f83cb5e003f3))
+
+### Bug Fixes and Performance
+
+- isolate conflicting skill overlays ([2a0947d](https://github.com/ThanhNguyxnOrg/agent-skills/commit/2a0947d7344de4ffba7a78d2e2ee8d7336079f6fe6470454eb843e3dac36a316))
+- let Impeccable inherit upstream version changes ([7860f12](https://github.com/ThanhNguyxnOrg/agent-skills/commit/7860f12514890d2f1d1b1609f801e21d70e0704cee9f3b587060e7821b036886))
+
+### Other changes
+
+- docs: add complete multi-agent installation guide ([02e0351](https://github.com/ThanhNguyxnOrg/agent-skills/commit/02e0351e20fcd2d15153451f36d9f1f9c83c81d76c48cfc630363f23b714aed5))
+- docs: refresh README installation quick start ([aa2708c](https://github.com/ThanhNguyxnOrg/agent-skills/commit/aa2708c79b09afd8eba355cbb3917893f93262f2c12a119632809eb58cd46f7b))
+- docs: expand optional extension installation ([7c99078](https://github.com/ThanhNguyxnOrg/agent-skills/commit/7c99078eaa00ab98f9c824b41b4a20f76638d46f504095772afce41150e2440b))
+- docs: link catalog guide to complete installer ([5558b95](https://github.com/ThanhNguyxnOrg/agent-skills/commit/5558b954d1b7b721c6e9f13686b55eb39964a622b21136e26c9da7c47dc46a71))
+- docs: correct npm bootstrap and consumer install guidance ([8c7b935](https://github.com/ThanhNguyxnOrg/agent-skills/commit/8c7b935408ae2beeb88f0bd802eb3376cc516e4b7a89e480f25117e2b71421e6))
+- docs: clarify persona installation boundary ([4e9fb28](https://github.com/ThanhNguyxnOrg/agent-skills/commit/4e9fb287cbc00213cd7f7833845659b72929ded4cb46a33920cc4ebd19c9fe4f))
+- docs: link release notes to installation guide ([4a213e9](https://github.com/ThanhNguyxnOrg/agent-skills/commit/4a213e9dfe4a21baa44546ba0e2c5c6d5ea5fbb0cfb85a8f5d1494a6464096c7))
+- fix(ci): scope runtime eval secret references ([984067c](https://github.com/ThanhNguyxnOrg/agent-skills/commit/984067c5a3a8d2543b4c60896591748e769e3e8b349bc9876155afa30c783e42))
+
