@@ -7,7 +7,7 @@ skills:
   tier: on-demand
   purpose: Set visual and UX direction, critique existing interfaces, and polish design details.
   upstream: pbakaus/impeccable
-  upstream_path: .agents/skills/impeccable/SKILL.md
+  upstream_path: ".agents/skills/impeccable/SKILL.md"
   upstream_revision: bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382
   author: pbakaus and contributors
   license: Apache-2.0
@@ -88,7 +88,7 @@ skills:
   purpose: Review a diff independently for repository standards and compliance with its originating spec.
   upstream: mattpocock/skills
   upstream_path: skills/engineering/code-review/SKILL.md
-  upstream_revision: de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e
+  upstream_revision: 665a2d04a818b88e57e5f535f958794134857c25
   author: Matt Pocock
   license: MIT
   activation: Explicit diff review with subagents; use code-review-and-quality instead when running a single-agent review.
