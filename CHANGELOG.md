@@ -85,3 +85,9 @@ All notable catalog changes are recorded here.
 - docs: link release notes to installation guide ([4a213e9](https://github.com/ThanhNguyxnOrg/agent-skills/commit/4a213e9dfe4a21baa44546ba0e2c5c6d5ea5fbb0cfb85a8f5d1494a6464096c7))
 - fix(ci): scope runtime eval secret references ([984067c](https://github.com/ThanhNguyxnOrg/agent-skills/commit/984067c5a3a8d2543b4c60896591748e769e3e8b349bc9876155afa30c783e42))
 
+## [0.2.1] - 2026-12-15
+
+### Other changes
+
+- chore(skills): sync selected upstream revisions ([d169176](https://github.com/ThanhNguyxnOrg/agent-skills/commit/d1691761a0459d4429e61f13648e88f4141861b05616d390a335ae2969b4eea5))
+
