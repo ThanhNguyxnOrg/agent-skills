@@ -4,6 +4,9 @@ All notable catalog changes are recorded here.
 
 ## Unreleased
 
+### Upstream sync (2026-12-14)
+- skill code-review from mattpocock/skills at 665a2d04a818.
+
 ### Upstream sync (2026-12-10)
 - skill diagnosing-bugs from mattpocock/skills at 1fffdf0c54d9.
 - skill idea-refine from addyosmani/agent-skills at 57d90c8b288b.

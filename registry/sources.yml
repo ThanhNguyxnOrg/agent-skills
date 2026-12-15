@@ -7,7 +7,7 @@ sources:
   license: MIT
   license_source_path: LICENSE
   license_sha256: 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  revision: de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e
+  revision: 665a2d04a818b88e57e5f535f958794134857c25
   selected:
   - skills/engineering/diagnosing-bugs/SKILL.md
   - skills/engineering/grill-with-docs/SKILL.md
@@ -98,7 +98,7 @@ sources:
   license_sha256: 02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812
   revision: bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382
   selected:
-  - .agents/skills/impeccable/SKILL.md
+  - ".agents/skills/impeccable/SKILL.md"
   status: selected
 - id: mvanhorn-last30days
   repository: https://github.com/mvanhorn/last30days-skill
