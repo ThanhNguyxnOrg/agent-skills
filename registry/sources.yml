@@ -21,7 +21,7 @@ sources:
   license: MIT
   license_source_path: LICENSE
   license_sha256: 6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7
-  revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+  revision: 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
   selected:
   - skills/spec-driven-development/SKILL.md
   - skills/planning-and-task-breakdown/SKILL.md
@@ -96,7 +96,7 @@ sources:
   license: Apache-2.0
   license_source_path: LICENSE
   license_sha256: 02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812
-  revision: bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382
+  revision: 509ebf43a9540fce3ce67f904ce05768db76649d
   selected:
   - ".agents/skills/impeccable/SKILL.md"
   status: selected
