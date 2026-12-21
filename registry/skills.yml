@@ -8,7 +8,7 @@ skills:
   purpose: Set visual and UX direction, critique existing interfaces, and polish design details.
   upstream: pbakaus/impeccable
   upstream_path: ".agents/skills/impeccable/SKILL.md"
-  upstream_revision: bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382
+  upstream_revision: 509ebf43a9540fce3ce67f904ce05768db76649d
   author: pbakaus and contributors
   license: Apache-2.0
   activation: Explicit design, redesign, critique, or polish; use frontend-ui-engineering to implement an already approved design.
@@ -116,7 +116,7 @@ skills:
   purpose: Review correctness, readability, architecture, security, and performance before merge.
   upstream: addyosmani/agent-skills
   upstream_path: skills/code-review-and-quality/SKILL.md
-  upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+  upstream_revision: 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
   author: Addy Osmani
   license: MIT
   activation: Before merging meaningful code changes or when explicitly asked to review.
@@ -142,7 +142,7 @@ skills:
   purpose: Prepare a release with readiness checks, rollout, monitoring, and rollback considerations.
   upstream: addyosmani/agent-skills
   upstream_path: skills/shipping-and-launch/SKILL.md
-  upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+  upstream_revision: 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
   author: Addy Osmani
   license: MIT
   activation: Release, deployment, public launch, or significant operational change.
@@ -180,7 +180,7 @@ skills:
   purpose: Threat-model and harden untrusted input, authentication, authorization, storage, integrations, and dependencies.
   upstream: addyosmani/agent-skills
   upstream_path: skills/security-and-hardening/SKILL.md
-  upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+  upstream_revision: 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
   author: Addy Osmani
   license: MIT
   activation: Auth, user input, sessions, files, webhooks, external services, PII, or security review.
@@ -202,7 +202,7 @@ skills:
   purpose: Audit existing user interfaces against WCAG 2.2 AA and remediate verified violations.
   upstream: addyosmani/agent-skills
   upstream_path: skills/accessibility-engineering/SKILL.md
-  upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+  upstream_revision: 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
   author: Addy Osmani
   license: MIT
   activation: User-facing UI audits or a11y remediation; use frontend-ui-engineering for component construction.
@@ -215,7 +215,7 @@ skills:
   purpose: Build responsive, accessible, production-quality interfaces following the project's design system.
   upstream: addyosmani/agent-skills
   upstream_path: skills/frontend-ui-engineering/SKILL.md
-  upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+  upstream_revision: 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
   author: Addy Osmani
   license: MIT
   activation: User-facing UI implementation; framework-neutral guidance with React examples, not a framework-specific core skill.

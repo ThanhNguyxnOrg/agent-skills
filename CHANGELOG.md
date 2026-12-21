@@ -4,6 +4,14 @@ All notable catalog changes are recorded here.
 
 ## Unreleased
 
+### Upstream sync (2026-12-21)
+- skill code-review-and-quality from addyosmani/agent-skills at 6d9652ef3c1d.
+- skill shipping-and-launch from addyosmani/agent-skills at 6d9652ef3c1d.
+- skill security-and-hardening from addyosmani/agent-skills at 6d9652ef3c1d.
+- skill accessibility-engineering from addyosmani/agent-skills at 6d9652ef3c1d.
+- skill frontend-ui-engineering from addyosmani/agent-skills at 6d9652ef3c1d.
+- skill impeccable from pbakaus/impeccable at 509ebf43a954.
+
 ### Upstream sync (2026-12-14)
 - skill code-review from mattpocock/skills at 665a2d04a818.
 
