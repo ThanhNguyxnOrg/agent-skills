@@ -7,7 +7,7 @@ sources:
   license: MIT
   license_source_path: LICENSE
   license_sha256: 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  revision: 665a2d04a818b88e57e5f535f958794134857c25
+  revision: a4351dd7ce7ab86cc94a183efb05abaccbae2470
   selected:
   - skills/engineering/diagnosing-bugs/SKILL.md
   - skills/engineering/grill-with-docs/SKILL.md
@@ -21,7 +21,7 @@ sources:
   license: MIT
   license_source_path: LICENSE
   license_sha256: 6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7
-  revision: 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
+  revision: 702dac3bb2282d8c88c003acb15070e21331cd08
   selected:
   - skills/spec-driven-development/SKILL.md
   - skills/planning-and-task-breakdown/SKILL.md
@@ -96,7 +96,7 @@ sources:
   license: Apache-2.0
   license_source_path: LICENSE
   license_sha256: 02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812
-  revision: 509ebf43a9540fce3ce67f904ce05768db76649d
+  revision: 4216d6b1d942f86182a098b63badabaff4019138
   selected:
   - ".agents/skills/impeccable/SKILL.md"
   status: selected

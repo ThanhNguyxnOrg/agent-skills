@@ -8,7 +8,7 @@ skills:
   purpose: Set visual and UX direction, critique existing interfaces, and polish design details.
   upstream: pbakaus/impeccable
   upstream_path: ".agents/skills/impeccable/SKILL.md"
-  upstream_revision: 509ebf43a9540fce3ce67f904ce05768db76649d
+  upstream_revision: 4216d6b1d942f86182a098b63badabaff4019138
   author: pbakaus and contributors
   license: Apache-2.0
   activation: Explicit design, redesign, critique, or polish; use frontend-ui-engineering to implement an already approved design.
@@ -37,7 +37,7 @@ skills:
   purpose: Define outcomes, constraints, scope, and acceptance criteria before significant implementation.
   upstream: addyosmani/agent-skills
   upstream_path: skills/spec-driven-development/SKILL.md
-  upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+  upstream_revision: 702dac3bb2282d8c88c003acb15070e21331cd08
   author: Addy Osmani
   license: MIT
   activation: New, ambiguous, multi-module, or architecturally significant work; not tiny fixes.
@@ -180,7 +180,7 @@ skills:
   purpose: Threat-model and harden untrusted input, authentication, authorization, storage, integrations, and dependencies.
   upstream: addyosmani/agent-skills
   upstream_path: skills/security-and-hardening/SKILL.md
-  upstream_revision: 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
+  upstream_revision: 702dac3bb2282d8c88c003acb15070e21331cd08
   author: Addy Osmani
   license: MIT
   activation: Auth, user input, sessions, files, webhooks, external services, PII, or security review.
@@ -191,7 +191,7 @@ skills:
   purpose: Measure, identify, fix, and re-measure real performance bottlenecks.
   upstream: addyosmani/agent-skills
   upstream_path: skills/performance-optimization/SKILL.md
-  upstream_revision: 57d90c8b288b6d87787e6451f24af6e095ef4488
+  upstream_revision: 702dac3bb2282d8c88c003acb15070e21331cd08
   author: Addy Osmani
   license: MIT
   activation: Measured regression, explicit performance budget, slow path, or reported latency.
@@ -251,7 +251,7 @@ skills:
   purpose: Sharpen domain terms, bounded contexts, glossaries, and architectural decisions.
   upstream: mattpocock/skills
   upstream_path: skills/engineering/domain-modeling/SKILL.md
-  upstream_revision: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
+  upstream_revision: a4351dd7ce7ab86cc94a183efb05abaccbae2470
   author: Matt Pocock
   license: MIT
   activation: Domain terminology or model changes, glossary work, or ADR decisions.

@@ -4,6 +4,13 @@ All notable catalog changes are recorded here.
 
 ## Unreleased
 
+### Upstream sync (2026-12-28)
+- skill domain-modeling from mattpocock/skills at a4351dd7ce7a.
+- skill spec-driven-development from addyosmani/agent-skills at 702dac3bb228.
+- skill security-and-hardening from addyosmani/agent-skills at 702dac3bb228.
+- skill performance-optimization from addyosmani/agent-skills at 702dac3bb228.
+- skill impeccable from pbakaus/impeccable at 4216d6b1d942.
+
 ### Upstream sync (2026-12-21)
 - skill code-review-and-quality from addyosmani/agent-skills at 6d9652ef3c1d.
 - skill shipping-and-launch from addyosmani/agent-skills at 6d9652ef3c1d.
