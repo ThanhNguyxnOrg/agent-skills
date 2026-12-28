@@ -113,3 +113,9 @@ All notable catalog changes are recorded here.
 - ci: use sync workflow agent-v2 without whitespace check ([cdd85e5](https://github.com/ThanhNguyxnOrg/agent-skills/commit/cdd85e5e6f17909fddaf03a1a466140c7e30366c3543af8012773d40f0ac9298))
 - chore(skills): sync selected upstream revisions ([c5784ce](https://github.com/ThanhNguyxnOrg/agent-skills/commit/c5784ce590823144ecf954acc1d225652e4ef04006e24c5563601360f24d2362))
 
+## [0.2.3] - 2026-12-28
+
+### Other changes
+
+- chore(skills): sync selected upstream revisions ([cf53cf4](https://github.com/ThanhNguyxnOrg/agent-skills/commit/cf53cf45533ddaead425f187c7d36d19870a36e5e6e16d78e34994663532cb13))
+
